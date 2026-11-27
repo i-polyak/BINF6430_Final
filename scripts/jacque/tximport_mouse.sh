@@ -13,7 +13,7 @@
 
 conda deactivate 2>/dev/null || true
 
-source "$SLRUM_SUBMIT_DIR/scripts/run_R421.sh"
+source "$SLURM_SUBMIT_DIR/scripts/env_r441.sh"
 
 mkdir -p results/jacque/tximport
 
