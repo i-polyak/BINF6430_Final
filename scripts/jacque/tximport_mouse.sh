@@ -6,13 +6,16 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=32G
 #SBATCH --time=01:00:00
-#SBATCH --output=tximport_%j.out
+#SBATCH --output=logs/jacque/tximport_%j.out
+
+# Submit from the repo root: sbatch scripts/jacque/tximport_mouse.sh
+# Override any path by exporting it before sbatach is run
 
 conda deactivate 2>/dev/null || true
 
-source /scratch/caldwell.ja/final_project/scripts/run_R421.sh
+source "$SLRUM_SUBMIT_DIR/scripts/run_R421.sh"
 
-mkdir -p /scratch/caldwell.ja/final_project/results
+mkdir -p results/jacque/tximport
 
-rscript_r421 /scratch/caldwell.ja/final_project/scripts/tximport_mouse.R
+Rscript scripts/jacque/tximport_mouse.R
 
