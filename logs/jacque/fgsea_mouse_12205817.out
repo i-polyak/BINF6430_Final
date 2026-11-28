@@ -1,0 +1,27 @@
+== Run record
+Fri Nov 27 08:10:54 PM EST 2026
+host: c3014   job: 12205817   name: fgsea_mouse
+PROJECT_ROOT=/scratch/caldwell.ja/final_project/src/BINF6430_Final
+DATA_ROOT=/scratch/caldwell.ja/final_project
+R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+QUANT_DIR=/scratch/caldwell.ja/final_project/kallisto/quant
+OUT_DIR=/scratch/caldwell.ja/final_project/results_r441
+git commit: b1b4440b3edbb719a257979c21378d111407704c
+uncommitted changes in scripts/jacque (blank = none):
+Currently Loaded Modulefiles:
+ 1) explorer/1.0   2) R/4.4.1  
+Rscript: /shared/EL9/explorer/R/4.4.1/bin/Rscript
+Rscript (R) version 4.4.1 (2024-06-14)
+libPaths:
+  /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+  /shared/EL9/explorer/R/4.4.1/lib64/R/library
+== End run record
+Run: matched sv1 stat | gene sets: 50 
+Error in .stopf("Duplicate values in %s not allowed", universeArg) : 
+  Duplicate values in names(stats) not allowed
+Calls: fgsea ... preparePathwaysAndStats -> preparePathways -> .stopf
+In addition: Warning message:
+In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.21% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Execution halted

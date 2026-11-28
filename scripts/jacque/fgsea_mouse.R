@@ -61,8 +61,16 @@ for (nm in names(contrasts)) {
                   stat     = de$stat,
                   lfc_bm10 = ifelse(de$baseMean >= 10, de$log2FoldChange, NA),
                   signp    = sign(de$log2FoldChange) * -log10(de$pvalue))
+#  keep  <- !is.na(score) & is.finite(score)
+#  ranks <- sort(setNames(score[keep], de$gene_name[keep]), decreasing = TRUE)
   keep  <- !is.na(score) & is.finite(score)
-  ranks <- sort(setNames(score[keep], de$gene_name[keep]), decreasing = TRUE)
+  sc    <- score[keep]
+  gn    <- de$gene_name[keep]
+  # fgsea 1.32 rejects duplicate names: keep the entry with the largest |score| per symbol
+  o     <- order(-abs(sc))
+  dup   <- duplicated(gn[o])
+  ranks <- sort(setNames(sc[o][!dup], gn[o][!dup]), decreasing = TRUE)
+  cat(nm, ": dropped", sum(dup), "duplicate gene-symbol entries\n")
 
   set.seed(6430)
   res <- fgsea(pathways = pathways, stats = ranks,
