@@ -52,16 +52,27 @@ Personal notebooks: docs/<name>/notebook.md
 - **Note:** Download of data files will not be run, but the rest of the pipeline will be run end to end (inlcuding the kallisto runs).
 
 ### 2026-11-27 Switch from the R 4.2.1 container to Explorer's standard R
-- **Status:** proposed
+- **Status:** decided
 - **Decision:** Use Explorer's standard R module (version to be filled in after
 	module avail R) instead of the R 4.2.1 container with a /scratch 
 	directory ; R version will be 4.4.1
 - **Evidence:** Marcus' recommendation of standard installs over individually
 	built stacks; his review notes that the /scratch library is purged
 	storage and the container was recorded by tag, not digest.
-- **Who:** Jacque
+- **Who:** Jacque will re-run to compare results
 - **Affects:**  All R wrappers and scripts in Jacque's directory; every
 	downstream DESeq2/fgsea table; possibly compare with Ildiko's (R 4.2.3) and Anaita's (R 4.2.1) results
 - **Supersedes:** original plan to match the paper's R 4.2.1.  Retires scripts in directory: scripts/jacque/{pull_down_r421.sh, run_R421.sh, start_R421.sh}
 
 - **NOTE:** No longer a version-matched reproduction. The existing 4.2.1 seed-6430 results (tag in github pre-marcus-review) stay as the baseline for a continuous comparison (Wald stat, NES) after rerun.
+
+### 2027-11-27 R 4.4.1 rerun outputs go under results/<stage>/jacque/r441
+- **Status:** decided
+- **Decision:**:** R4.4.1 rerun will be placed in repo under"
+	results/<stage>/jacque/r441
+- **Evidence:** Marcus's recommendation to trial rerun under most recent tools
+- **Who:** Jacque will rerun results on Explorer with results to above
+- **Affects:**  New results in that directory
+- **Supercedes**: None, placed in new directory
+
+

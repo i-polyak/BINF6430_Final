@@ -98,4 +98,62 @@ Context: working through comments from Marcus' 11/16 review ("What I'd do before
   container — likely QC did not run from these conda envs (not yet confirmed).
   QC rerun from the clone will record versions in the job log.
 
- 
+### Summary: This section created the directory docs/ in our repo, and the file decision_log.md file within that, it also allows creation of subdirectories of that directory with <name> to allow a place for notebooks to exist, and I created mine there.   Lastly it helped me prepare for the next section, which will be to edit all the R scripts, Bash scrips of their hardcoded pathnames, as well as changing my environment to a updated and currrent environment running the installed R on Explorer.
+
+## 2026-11-27
+
+- Decision to use R 4.4.1 which is installed on the system.
+
+- Created list of tools that I will need to get in order to get this going:
+	DESeq2 fgsea ggplot2 isva readxl SmartSVA tximport BiocManager:: scales::
+
+- Will install each of these packages into my coureses directory on Explorer, 
+as they are less transient than /scratch:  
+	/courses/BINF6430.202710/students/caldwell.ja/6430
+linked  /home/caldwell.ja/courses/6430
+
+- created script script/jacque/install_r441.R ; then:
+1. module load R/4.4.1
+2. export R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj
+3. cd to repo root
+4. Rscript scripts/jacque/install_r441.R 2>&1 | tee logs/jacque/install_r441_$(date +%Y%m%d).log
+
+- R library installed at /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20: Bioconductor 3.20, CRAN snapshot 2025-04-01; versions in environment/jacque/r441_bioc320_packages.tsv; log logs/jacque/install_r441_<date>.log.
+
+- BiocManager::valid() returned TRUE (install log line 5040).
+
+- tximport rerun 12199835 COMPLETED run R4.4.1 / tximport 1.34.0; samples tx2gene, genes and matrix dimensions identical to baseline 11840148.  Total counds 1,667,349,112.  Failed attempts 12199171 (old wrapper), 12199621 (wrong path to env file), 12199754 (R library path incorrect).
+
+- sva rerun 12204566 (R 4.4.1, sva 3.54.0, SmartSVA 0.1.3): genes used 42,672 (matched)
+  and 43,092 (allGEO), identical to baseline. SV1 vs baseline: matched cor 0.99994,
+  max |diff| 0.0065; allGEO cor 1.0000, max |diff| 3.2e-5. Possibly BLAS difference
+  (OpenBLAS vs reference BLAS in container).
+
+- authors_sv1.sh was run and our new SV1 agrees to 0.99994.
+
+- DESeq2 -- added check for low counts while we were here -- in each of the
+DESeq2 script check, saves a second rerun.  It will record how many p-values
+were set to NA (the outlier check), how many DEGs have baseMean below 5 and 
+below 1, and how much of DEG's reads sit in a single sample.  will be placed
+in a small lowcount_audit.txt next to the DEG summary.
+	outputs go:	dds.rds (large) -> OUT_DIR/DE_<run>/	#outside of git
+	DE tables:, DEG summary, audit -> results/deseq2/jacque/r441/DE_<run>
+							# in repo; next to prior
+
+- deseq2 rerun (R 4.4.1, DESeq2 1.46.0), 7 runs. Genes after filter identical to
+  baseline (42,165 for 30-sample sets; 42,559 for 33).
+
+- Protein-coding DEGs identical to baseline for allGEO_none, allGEO_batch,
+  authorsSV1_sv1. Differ by 1–2 genes only for runs using recomputed SV1
+  (matched_sv1: 17/58/24/42 vs 17/57/24/44; allGEO_sv1: 23/78/37/57 vs 22/78/37/57).
+
+- Low-count audit: SV1 designs have 0 NA p-values (Cook's outlier check inactive)
+  and most DEGs have baseMean < 5; factor designs have 31–88 NA p-values and
+  0–2 low-count DEGs. Supports Marcus's explanation of fragile DEG counts. 
+
+- compare_to_paper rerun 12205250: comparison tables identical to baseline for
+  matched_none, matched_batch, allGEO_non, allGEO_batch, authorsSV1_sv1.
+  matched_sv1 and allGEO_sv1 differ only in 3rd decimal of correlations
+  (max 0.004) and by 1-2 DEGs, consistent with SV1 recomputation.
+
+
