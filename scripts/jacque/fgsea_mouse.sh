@@ -5,22 +5,23 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
-#SBATCH --time=01:00:00
-#SBATCH --output=/scratch/caldwell.ja/final_project/results/logs/fgsea_mouse_%j.out
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/jacque/fgsea_mouse_%j.out
 
-conda deactivate 2>/dev/null || true
+source "$SLURM_SUBMIT_DIR/scripts/jacque/env_r441.sh"
 
-SCRIPT_PATH=/scratch/caldwell.ja/final_project/src/BINF6430_Final/scripts/jacque
-source $SCRIPT_PATH/run_R421.sh
-
+# our DESeq2 runs, two rankings each
 for set in matched allGEO; do
   for design in sv1 none batch; do
     for r in stat lfc; do
-      rscript_r421 $SCRIPT_PATH/fgsea_mouse.R $set $design $r
+      Rscript scripts/jacque/fgsea_mouse.R "$set" "$design" "$r"
     done
   done
 done
+Rscript scripts/jacque/fgsea_mouse.R authorsSV1 sv1 stat
+Rscript scripts/jacque/fgsea_mouse.R authorsSV1 sv1 lfc
 
-rscript_r421 $SCRIPT_PATH/fgsea_mouse.R authorsSV1 sv1 stat
-rscript_r421 $SCRIPT_PATH/fgsea_mouse.R authorsSV1 sv1 lfc
-
+# the authors' Table S2, four rankings
+for r in lfc stat lfc_bm10 signp; do
+  Rscript scripts/jacque/fgsea_mouse.R paperS2 none "$r"
+done
