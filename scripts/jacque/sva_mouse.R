@@ -1,13 +1,21 @@
+# SVA (SmartSVA) on the mouse data, following the authors' human-data recipe.
+# Usage (via sva_mouse.sh):  Rscript scripts/jacque/sva_mouse.R matched|allGEO
+# Paths come from environment variables set in env_r441.sh.
+
 library(SmartSVA)
 library(isva)
 
 args <- commandArgs(trailingOnly = TRUE)
 set_name <- if (length(args) > 0) args[1] else "matched"   # "matched" or "allGEO"
 
-proj <- "/scratch/caldwell.ja/final_project"
+proj   <- Sys.getenv("PROJECT_ROOT")
+outdir <- Sys.getenv("OUT_DIR")                                # large intermediates (txi.rds)
+stopifnot(nzchar(proj), nzchar(outdir))
+svdir  <- file.path(proj, "results/deseq2/jacque/r441/sva")   # small outputs, committed
+dir.create(svdir, recursive = TRUE, showWarnings = FALSE)
 
-txi <- readRDS(file.path(proj, "results/txi.rds"))
-samples <- read.delim(file.path(proj, "samplekey.txt"), header = TRUE)
+txi <- readRDS(file.path(outdir, "txi.rds"))
+samples <- read.delim(file.path(proj, "scripts/jacque/samplekey.txt"), header = TRUE)
 stopifnot(identical(colnames(txi$counts), samples$sample))
 
 # choose sample set
@@ -41,11 +49,11 @@ sv <- as.data.frame(sv.obj$sv)
 colnames(sv) <- paste0("SV", 1:n.sv)
 out <- cbind(samples, sv)
 
-write.table(out, file.path(proj, "results", paste0("sampleTable_SVs_", set_name, ".txt")),
+write.table(out, file.path(svdir, paste0("sampleTable_SVs_", set_name, ".txt")),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
 # diagnostics: what does SV1 track?
-sink(file.path(proj, "results", paste0("SV1_diagnostics_", set_name, ".txt")), split = TRUE)
+sink(file.path(svdir, paste0("SV1_diagnostics_", set_name, ".txt")), split = TRUE)
 cat("Seed: 6430 | n.sv:", n.sv, "\n")
 r2 <- function(f) round(summary(lm(f, data = out))$r.squared, 3)
 cat("\nR-squared of SV1 explained by:\n")
@@ -55,3 +63,5 @@ cat("  condition:", r2(SV1 ~ condition), "\n")
 cat("\nSV1 mean by condition:\n"); print(round(tapply(out$SV1, out$condition, mean), 3))
 sink()
 
+cat("\n== sessionInfo\n")
+print(sessionInfo())
