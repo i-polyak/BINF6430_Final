@@ -1,0 +1,54 @@
+== Run record
+Fri Nov 27 07:17:16 PM EST 2026
+host: d0144   job: 12204808   name: authors_sv1
+PROJECT_ROOT=/scratch/caldwell.ja/final_project/src/BINF6430_Final
+DATA_ROOT=/scratch/caldwell.ja/final_project
+R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+QUANT_DIR=/scratch/caldwell.ja/final_project/kallisto/quant
+OUT_DIR=/scratch/caldwell.ja/final_project/results_r441
+git commit: 0ff2f530bbf7a3059da5281177536b524f8ce2d2
+uncommitted changes in scripts/jacque (blank = none):
+Currently Loaded Modulefiles:
+ 1) explorer/1.0   2) R/4.4.1  
+Rscript: /shared/EL9/explorer/R/4.4.1/bin/Rscript
+Rscript (R) version 4.4.1 (2024-06-14)
+libPaths:
+  /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+  /shared/EL9/explorer/R/4.4.1/lib64/R/library
+== End run record
+AUTHORS_REPO=/scratch/caldwell.ja/final_project/src/hypo_menopauseNavarro
+authors' repo commit: c220d3566603e50cc9fb91304766115874bd16e7
+Authors' samples: 33 
+Authors' samples matched to an SRR: 30 
+Authors' samples with no SRR: L16_5443_S1, L16_5452_S10, L534_3_S3 
+
+matched           shared: 30 | condition labels agree: 30 | Pearson r: 0.943 | Spearman: 0.899
+allGEO            shared: 30 | condition labels agree: 30 | Pearson r: -0.909 | Spearman: -0.871
+
+Wrote: /scratch/caldwell.ja/final_project/src/BINF6430_Final/results/deseq2/jacque/r441/sva/sampleTable_SVs_authorsSV1.txt with 30 samples
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.4.1
