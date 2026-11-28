@@ -156,4 +156,131 @@ in a small lowcount_audit.txt next to the DEG summary.
   matched_sv1 and allGEO_sv1 differ only in 3rd decimal of correlations
   (max 0.004) and by 1-2 DEGs, consistent with SV1 recomputation.
 
+- fgsea rerun 12206417 (fgsea 1.32.4, dedup 18 entries/contrast), 18 runs.
+  Stat ranking: NES Spearman vs Table S1 within ~0.01 of baseline; sig counts ±1–2
+  (largest: allGEO_sv1 POA_14d 5 -> 9).
+  paperS2 (identical input) isolates version+dedup effect: NES Spearman shifts
+  <= 0.015 for stat/signp/lfc_bm10; borderline sig calls moved (lfc_bm10
+  PH_4m_vs_intact 2 -> 11).
+  LFC ranking: larger shifts in a few comparisons (allGEO_sv1 PH_4m_vs_14d
+  0.688 -> 0.593; POA_14d 0.362 -> 0.263); still ~0 significant pathways.
+  PH 14d split between GitHub-set runs (0.86–0.90) and GEO-set runs/Table S2
+  (0.47–0.60) unchanged.
 
+- Evidence: results/comparisons/jacque/r441/comparison_diff_vs_baseline.txt
+	results/fgsea/jacque/r441/gsea_summary_diff_vs_baseline.txt
+
+### Summary: 
+#### What was done
+* Full R pipeline was rerun from the repo clone under R 4.41/Bioconductor 3.20
+(Explorer module plus a dated CRAN snapshot): tximport -> SVA -> authors'SV1->DESeq2 (7 runs) -> comparison to Table 2 -> fgsea (18 runs).
+* See Rerun environment for version numbers and parameters below.
+* Every job logs its commit hash, enviornment and sessionInfo().
+* Download, QC and kallisto where not rerun (decision_log entry). The R stages used the existing kallisto output.
+
+#### Rerun environment and parameters (R 4.4.1)
+
+##### Environment (R stages)
+
+| Item | Version |
+|---|---|
+| R | 4.4.1 (Explorer module `R/4.4.1`, Rocky Linux 9.3) |
+| Bioconductor | 3.20 (BiocManager 1.30.25) |
+| CRAN | Posit Package Manager snapshot, 2025-04-01 (RHEL9) |
+| tximport | 1.34.0 (with rhdf5 2.50.2) |
+| SmartSVA / isva / sva | 0.1.3 / 1.9 / 3.54.0 (RSpectra 0.16-2) |
+| DESeq2 | 1.46.0 |
+| fgsea | 1.32.4 (data.table 1.17.0) |
+| readxl | 1.4.5 |
+
+Full list: `environment/jacque/r441_bioc320_packages.tsv`; `sessionInfo()` at the end of each job log.
+
+##### Parameters, by tool
+
+| Tool | Input | Parameters |
+|---|---|---|
+| tximport | kallisto `abundance.h5`, 33 samples | `type = "kallisto"`, `ignoreAfterBar = TRUE`, other arguments default (`countsFromAbundance = "no"`); tx2gene from GENCODE vM30 GTF transcript lines, versioned IDs (149,419 transcripts, 56,691 genes) |
+| SVA (SmartSVA) | `txi$counts` (unrounded), `rowSums > 1`, `log2(counts + 1)` | full model `~ condition`, null `~ 1`; n.sv = `EstDimRMT(residuals)$dim + 1` (= 19); `smartsva.cpp(B = 1000, alpha = 1)`; `set.seed(6430)`; sets: matched (30), allGEO (33) |
+| Authors' SV1 | authors' GitHub `sampleTable_SVs.txt` (repo commit `c220d35`) | mapped library name to SRR via `metadata/sample_mapping_GSE288245.tsv`; 30 shared samples |
+| DESeq2 | `DESeqDataSetFromTximport()` | designs `~ SV1 + condition`, `~ condition`, `~ batch + condition`; prefilter `rowSums(counts(dds)) > 1`; `DESeq()` defaults (Wald, parametric fit, default Cook's and independent filtering); `results(alpha = 0.05)`, 6 contrasts; DEG = `padj < 0.05` |
+| Comparison to paper | Table S2 (`jci.insight.207270.sdt2.xlsx`), version-stripped Ensembl IDs | Spearman and Pearson for baseMean, log2FC, Wald stat; LFC Pearson also at paper baseMean ≥ 10; protein-coding DEG overlap vs `padj < 0.05` and vs `significant = "yes"` |
+| fgsea | `mh.all.v2023.1.Mm.symbols.gmt` (50 Hallmark sets) | protein-coding genes with a symbol; rankings `stat`, `lfc` (paperS2 also `lfc_bm10`, `signp`); one entry per symbol, largest \|score\| (18 dropped per contrast); `fgsea(eps = 0, minSize = 15, maxSize = 500)`; `set.seed(6430)` before each call; compared to Table S1 (`sdt1.xlsx`), names matched by `adist()` (`pathway_name_map.txt`) |
+
+##### Upstream (not rerun; R 4.4.1 stages used these outputs)
+
+#### Upstream (not rerun; R 4.4.1 stages used these outputs)
+
+| Tool | Version / setting | Source |
+|---|---|---|
+| kallisto | 0.48.0, build h15996b6_2 | Marcus's review; `environment/jacque/kallisto_48.yml`; `run_info.json` ("kallisto_version") |
+| Index | `kallisto index -i gencode.vM30.k31.idx gencode.vM30.transcripts.clean.fa.gz` (default k = 31; headers cut to transcript IDs); 897,905 contigs / 123,081,114 k-mers | `scripts/jacque/index.sbatch`; `logs/jacque/kallisto/kal_index_*.out` |
+| Quantification | `kallisto quant -i gencode.vM30.k31.idx -b 100 -t 4 <R1> <R2>`: paired-end, unstranded (no strand option), 100 bootstraps, 4 threads | `results/jacque/kallisto/<SRR>/run_info.json` ("call") |
+| FastQC / MultiQC | 0.12.1 / 1.26 | MultiQC report (not the yml files) |
+
+#### What matched the R 4.2.1 baseline exactly
+* tximport: samples, transcripts, genes, matrix dimentions
+* Genes used for SVA (42,672/43,092), and genes after the DESeq2 filter (42,165/42,559).
+* Authors' SV1 correlations, to the third decimal.
+* DESeq2 DEG counts and every comparison-to-paper number, for all runs whose
+inputs didn't change: matched_none, matched_batch, allGEO_none, allGEO_batch, authorsSV1_sv1
+
+#### What differed, and why
+* Recomputed SV1: correlation 0.99994 (matched) and 1.00000 (allGEO) with the
+baseline.   Cause of the tiny different unconfirmed.
+* Runs using recomputed SV1:DEG counts differ by 1-2 genes, and correlations with Table S2 move in the third decimal.
+* fgsea: version 1.22 -> 1.32 required deduplicating gene symbols (18 per
+contrast).  Stat-ranking NES Separman stays within about 0.01. The LFC ranking
+moved more in a few comparisons, and borderline significance calls shifted.  The paperS2 runs (identical input) isolate this version effect.
+
+#### What it shows
+* Change the software enivonment changed nothing that didn't trace back to a
+specific identifiable cuase (SV1 recomputation, fgsea's duplicate rule).  This
+is Marcus's "cake" point demonstrated.
+* The low-count audit confirms Marcus's explanation of fragile DEG counts.  
+SV1 designs have 0 NA p-values (Cook's check off), and most DEGs have 
+baseMean below 5.  Factor designs have 31-88 NA p-values and almost no-low
+count DEGs.
+* The findings about the authors' materials hold under the new environment: the
+GEO sample set matches Table S2 better than the GitHub set does, the LFC 
+ranking still find about 0 significant pathways, anmd the PH14d split between
+sample sets is unchanged.
+
+#### Evidence files
+* results/comparisons/jacque/r441/comparison_diff_vs_baseline.txt
+* results/fgsea/jacque/r441/gsea_summary_diff_vs_baseline.txt
+* The lowcount_audit.txt in each results/deseq2/jacque/r441/DE_*/ folder
+* Job logs in logs/jacque/ (tximport12199835, sva12204566, authors_sv1 12204808, deseq2 12220525, compare 12205250, fgsea 12206417)
+
+#### Open items (stated not conculuted)
+* allGEO_none agrees with Table S2 slightly better than allGEO_sv1 on stat Spearman.
+* The PH 14d hypothesis, which is the test that is still to run (removing SRR32153997 from the list).
+
+## 2026-11-27 Sensitivity test: Table S1 PH 14d hypothesis (Marcus item 9)
+
+### Before running
+- **Hypothesis:**  Marcus's prediction: the two PH 14-day comparison move 
+towards table S1 and the other four stay the same.
+In my words: This particular sample is an outlier, and is causing SV1 to be 
+more important than it is.  Our suspicion is that the data from S1 (all 33 
+files), and the one that generated the files for S2 are not the same set, and
+that it's possibly the 30 listed.  
+- **The baseline table** (stat ranking, NES Spearman with Table S1)
+| Run | PH 14d vs intact | PH 4mo vs 14d |
+|---|---|---|
+| matched (GitHub set): sv1 / none / batch | 0.900 / 0.869 / 0.859 | 0.960 / 0.980 / 0.969 |
+| allGEO (33): sv1 / none / batch | 0.600 / 0.492 / 0.467 | 0.815 / 0.823 / 0.766 |
+| authors' Table S2 (paperS2) | 0.46 | 0.789 |
+
+- **Why:** SR32153997; the SV1 of this particular sample is 0.415 which is different from the ranges of the others. It also has the lowest pseudoalignment rate and a GC warning.
+- **Test Design:**  Remove the dataset from the test design and rerun the
+the data set.  
+- **Related Check:** Download GSE288245_Navarro_counts.txt.gz
+
+### Download Related Check
+- script/jacque/download_geo_counts.sh # for downloading
+- logs/jacque/download_geo_counts_20261127.log
+- stored locally on /scratch/caldwell.ja/6430/final_project/geo
+
+
+
+- 
