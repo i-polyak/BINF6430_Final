@@ -519,4 +519,29 @@ an observation made after the run.
     (POA 4mo vs 14d) tracks the recomputed SV1
 - Still to do: PR to upstream; notify team; write interpretation
 
+### Interpretation from results done 11/28/2026
+#### Interpretation
 
+- Removing SRR32153997 (L534_5_S5) moved our results toward Table S1 for both
+  contrasts that use the PH 14d group, in all three designs (stat ranking:
+  PH 14d vs intact +0.22 to +0.36; PH 4mo vs 14d +0.15 to +0.20). The same removal
+  moved the same two contrasts away from Table S2. The four contrasts that don't use
+  the PH 14d group were essentially unchanged against both tables (none and batch
+  designs).
+- That opposite movement is the key observation. It is what we'd expect if Table S2
+  came from an analysis that included L534_5_S5 (the authors' GEO counts file does
+  include it) and Table S1's PH 14d results came from an analysis that did not, as
+  in the authors' GitHub sample set.
+- Status: the hypothesis that two supplementary tables from the same paper were built
+  on different sample sets moves from "untested" to "supported". It is not proven:
+  without the authors' GSEA code or sample list for Table S1, other explanations
+  can't be ruled out.
+- Against the pre-run thresholds the result is partial: PH 14d vs intact cleared
+  +0.20 in every design; PH 4mo vs 14d did not (ceiling noted after the run);
+  stability held for none and batch but not sv1, where the change tracks the
+  recomputed SV1.
+- PH 14d vs intact (0.82–0.84) still falls short of the GitHub-set runs (0.86–0.90).
+  The GitHub set also differs in its PH intact controls, which this test did not
+  change; that may account for the gap (untested).
+- SV1 without the sample kept the same character (region/condition, not batch), so
+  the sample's effect on Table S1 agreement does not run through SV1.
