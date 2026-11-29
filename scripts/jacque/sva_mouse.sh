@@ -12,5 +12,13 @@ conda deactivate 2>/dev/null || true
 
 source "$SLURM_SUBMIT_DIR/scripts/jacque/env_r441.sh"
 
-Rscript scripts/jacque/sva_mouse.R matched
-Rscript scripts/jacque/sva_mouse.R allGEO
+# Sample sets come from the sbatch command line; default is the original two.
+SETS=("$@")
+if [ ${#SETS[@]} -eq 0 ]; then
+  SETS=(matched allGEO)
+fi
+
+for s in "${SETS[@]}"; do
+  Rscript scripts/jacque/sva_mouse.R "$s"
+done
+

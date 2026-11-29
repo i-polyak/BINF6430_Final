@@ -1,5 +1,5 @@
 # SVA (SmartSVA) on the mouse data, following the authors' human-data recipe.
-# Usage (via sva_mouse.sh):  Rscript scripts/jacque/sva_mouse.R matched|allGEO
+# Usage (via sva_mouse.sh):  Rscript scripts/jacque/sva_mouse.R matched|allGEO|allGEO_no97
 # Paths come from environment variables set in env_r441.sh.
 
 library(SmartSVA)
@@ -19,10 +19,17 @@ samples <- read.delim(file.path(proj, "scripts/jacque/samplekey.txt"), header = 
 stopifnot(identical(colnames(txi$counts), samples$sample))
 
 # choose sample set
+# choose sample set
+drop_no97 <- "SRR32153997"   # L534_5_S5, PH 14d; decision log 2026-11-28
 if (set_name == "matched") {
   keep <- samples$in_authors_analysis
-} else {
+} else if (set_name == "allGEO") {
   keep <- rep(TRUE, nrow(samples))
+} else if (set_name == "allGEO_no97") {
+  stopifnot(sum(samples$sample == drop_no97) == 1)
+  keep <- samples$sample != drop_no97
+} else {
+  stop("Unknown sample set: ", set_name)
 }
 samples <- samples[keep, ]
 counts  <- txi$counts[, keep]
