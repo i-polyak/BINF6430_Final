@@ -38,3 +38,7 @@ abundance.tsv
 # Ildiko's SLURM logs: ignore all, except the index build log
 logs/ildiko/*.out
 !logs/ildiko/kallisto_index_*.out
+
+# Ignore Jacque's vi swap files:
+*.swp
+

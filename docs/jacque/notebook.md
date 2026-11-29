@@ -284,4 +284,9 @@ gene_id
 L16_5444_S2 L16_5445_S3 L16_5446_S4 L16_5447_S5 L16_5448_S6 L16_5449_S7 L16_5450_S8
 L16_5451_S9 L16_5453_S11 L16_5454_S12 L16_5455_S13 L16_5456_S14 L16_5457_S15 L16_5458_S16 L16_5459_S17 L16_5460_S18 L534_10_S10 L534_11_S11 L534_12_S12 L534_13_S13 L534_14_S14 L534_15_S15 L534_16_S16 L534_17_S17 L534_18_S18 L534_1_S1 L534_2_S2 L534_4_S4 L534_5_S5 L534_6_S6 L534_7_S7 L534_8_S8 L534_9_S9 L534_8_S8 L534_9_S9 data rows: 42823
 
-- 
+### Sensitivity Check
+- First make sure everything is in github, and merge branch, so we can created sensitivity test on a branch.
+- Upstream main moved from 482cf4f to 1b9966b (this is the merge commit for the PR)
+- I am now working on the no97-test branch. (Fork main syned to 1b9966b, and no97-test fast-forwarded onto it.
+- Pre-run commit f9848f7 contains the plan, thresholds, decision-log entry, and the GEO download script and log.  It was pushed to origin/no97-test before any no97 run.
+
