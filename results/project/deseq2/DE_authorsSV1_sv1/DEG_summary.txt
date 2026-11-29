@@ -1,0 +1,7 @@
+contrast	DEGs_all	DEGs_protein_coding	paper_protein_coding
+PH_14dOVX_vs_intact	87	23	13
+PH_4mOVX_vs_intact	180	75	82
+POA_14dOVX_vs_intact	100	30	14
+POA_4mOVX_vs_intact	132	55	70
+PH_4mOVX_vs_14dOVX	95	30	NA
+POA_4mOVX_vs_14dOVX	85	26	NA
