@@ -258,29 +258,30 @@ sample sets is unchanged.
 ## 2026-11-27 Sensitivity test: Table S1 PH 14d hypothesis (Marcus item 9)
 
 ### Before running
-- **Hypothesis:**  Marcus's prediction: the two PH 14-day comparison move 
-towards table S1 and the other four stay the same.
-In my words: This particular sample is an outlier, and is causing SV1 to be 
-more important than it is.  Our suspicion is that the data from S1 (all 33 
-files), and the one that generated the files for S2 are not the same set, and
-that it's possibly the 30 listed.  
+- **Hypothesis:**  (Marcus's prediction). Table S1's PH 14-day results came
+from the GitHub (30 sample files) sample set, which doesn't inlcude L534_5_s5.  Table 2 came from the 33 GEO samples.  If so, removing SRR32153997 should move the two PH14-day comparisons (PH14d vs intact, PH 4 mo vs 14d) twoard Table S1, while the other four comparisons stay put. 
+- **My extension of this**: stated as testable (add).  SR32153997 is distorting SV1. We can test this by comparing the new SV1's R^2 with region, condition and batch against allGEO's (0.698/0.754/0.003).
 - **The baseline table** (stat ranking, NES Spearman with Table S1)
 | Run | PH 14d vs intact | PH 4mo vs 14d |
 |---|---|---|
 | matched (GitHub set): sv1 / none / batch | 0.900 / 0.869 / 0.859 | 0.960 / 0.980 / 0.969 |
 | allGEO (33): sv1 / none / batch | 0.600 / 0.492 / 0.467 | 0.815 / 0.823 / 0.766 |
 | authors' Table S2 (paperS2) | 0.46 | 0.789 |
-
 - **Why:** SR32153997; the SV1 of this particular sample is 0.415 which is different from the ranges of the others. It also has the lowest pseudoalignment rate and a GC warning.
 - **Test Design:**  Remove the dataset from the test design and rerun the
 the data set.  
 - **Related Check:** Download GSE288245_Navarro_counts.txt.gz
+- **What counts as a result** For the first part (Marcus's hypothesis) -- as stated above, a movement towards the results in Table S1 in the PH 14d vs intact, PH4 mo vs 14d), while all comparisons stay the same.  Threshold for moving twoards the GiHub-set range (0.86-0.90) and (0.95-0.98), my threshold would be a conservative 0.2 increase from prior, and the others staying the same would be less than 0.05. 
 
 ### Download Related Check
 - script/jacque/download_geo_counts.sh # for downloading
 - logs/jacque/download_geo_counts_20261127.log
 - stored locally on /scratch/caldwell.ja/6430/final_project/geo
-
-
+- Observations:  files is txt.gz file; data rows 42823 (genes); 34 columns in header; with header being gene_id.
+columns in header: 34
+header:
+gene_id
+L16_5444_S2 L16_5445_S3 L16_5446_S4 L16_5447_S5 L16_5448_S6 L16_5449_S7 L16_5450_S8
+L16_5451_S9 L16_5453_S11 L16_5454_S12 L16_5455_S13 L16_5456_S14 L16_5457_S15 L16_5458_S16 L16_5459_S17 L16_5460_S18 L534_10_S10 L534_11_S11 L534_12_S12 L534_13_S13 L534_14_S14 L534_15_S15 L534_16_S16 L534_17_S17 L534_18_S18 L534_1_S1 L534_2_S2 L534_4_S4 L534_5_S5 L534_6_S6 L534_7_S7 L534_8_S8 L534_9_S9 L534_8_S8 L534_9_S9 data rows: 42823
 
 - 

@@ -1,0 +1,46 @@
+date: Fri Nov 27 10:42:44 PM EST 2026
+url:  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288245/suppl/GSE288245_Navarro_counts.txt.gz
+--2026-11-27 22:42:44--  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288245/suppl/GSE288245_Navarro_counts.txt.gz
+Connecting to 10.99.0.130:3128... connected.
+Proxy request sent, awaiting response... 304 Not Modified
+File ‘/scratch/caldwell.ja/final_project/geo/GSE288245_Navarro_counts.txt.gz’ not modified on server. Omitting download.
+
+-rw-r--r-- 1 caldwell.ja users 8126757 Jan 28  2025 /scratch/caldwell.ja/final_project/geo/GSE288245_Navarro_counts.txt.gz
+d5758fe0bac709e19081b59b89ce41c9  /scratch/caldwell.ja/final_project/geo/GSE288245_Navarro_counts.txt.gz
+columns in header: 34
+header:
+gene_id
+L16_5444_S2
+L16_5445_S3
+L16_5446_S4
+L16_5447_S5
+L16_5448_S6
+L16_5449_S7
+L16_5450_S8
+L16_5451_S9
+L16_5453_S11
+L16_5454_S12
+L16_5455_S13
+L16_5456_S14
+L16_5457_S15
+L16_5458_S16
+L16_5459_S17
+L16_5460_S18
+L534_10_S10
+L534_11_S11
+L534_12_S12
+L534_13_S13
+L534_14_S14
+L534_15_S15
+L534_16_S16
+L534_17_S17
+L534_18_S18
+L534_1_S1
+L534_2_S2
+L534_4_S4
+L534_5_S5
+L534_6_S6
+L534_7_S7
+L534_8_S8
+L534_9_S9
+data rows: 42823

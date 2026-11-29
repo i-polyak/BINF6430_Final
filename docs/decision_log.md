@@ -114,3 +114,10 @@ results in results/fgsea/jacque/r441/; GSEA results are no longer expected to
 be identical to the baseline
 - **Supersedes:** baseline practice of keeping every entry (R4.2.1/fgsea 1.22)
 
+### 2026-11-28 Add a sensitivity set allGEO_no97
+- **Status:** decided (Jacque will implement and run)
+- **Decision:** Add a sensitivity set allGEO_no97: the 33 GEO samples minus SRR32153997 (L534_5_S5), run through SVA, DESeq2 (three designs), comparison and fgsea with the same settings as allGEO. This is a sensitivity analysis and does not replace the primary analysis.
+- **Evidence:** Marcus's 11/16 review, item 9, SRR32153997 SV1 outlier value, low pseudoalignment and GC warning, The PH 14-day split between the GitHub-set runs and the GEO-set runs, the GEO counts file confirms that L534_5_s5 is in the author's deposited set.
+- **Who:** Jacque
+- **Affects:** the sample-set filter (wherever matched and allGEO are defined), the sva, deseq2, compare and fgsea scripts, and new results foldres for allGEO_no97
+- **Supersedes:** none.
