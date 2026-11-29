@@ -679,4 +679,19 @@ pulled to Explorer (main at 18b4b8b)
   - Removed empty stray folder results/comparisons/jacque/r441/DE_allGEO_no97_sv
     (from cancelled job 12226841; untracked) and an empty file readme-updates.
 
+### Status after PR #9 (main at 955188b)
 
+Done:
+- Marcus item 9: Table S1 test (no97), Gm28040/Kiss1 strand check, GEO counts file check
+- READMEs: scripts/jacque (one file), results/{deseq2,comparisons,fgsea}/jacque,
+  environment/jacque, logs/jacque, docs/ (new)
+- Notebook: GEO path and deseq2 job ID corrected
+
+Open:
+- 33-sample --rf-stranded quantification (optional; not needed for the headline gene)
+- SVA recipe (rounded/unrounded, single/doubled intercept): group decision; current
+  scripts use unrounded counts with single matrices
+- collect_gsea.R and nes_heatmap.R still point at baseline paths; GSEA_all_runs_stat.txt
+  and the NES heatmaps not regenerated for r441
+- Optional cleanup: delete merged branches (decision-log, phase-c-rerun, no97-test,
+  readme-updates)
