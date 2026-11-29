@@ -1,0 +1,7 @@
+contrast	NES_spearman	same_sign_pct	sig_ours	sig_paper	sig_both
+PH_14dOVX_vs_intact	0.869	88	14	4	4
+PH_4mOVX_vs_14dOVX	0.98	94	22	19	16
+PH_4mOVX_vs_intact	0.958	96	27	25	23
+POA_14dOVX_vs_intact	0.638	72	6	10	4
+POA_4mOVX_vs_14dOVX	0.869	86	4	4	4
+POA_4mOVX_vs_intact	0.708	74	15	16	11

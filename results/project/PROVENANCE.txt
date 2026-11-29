@@ -1,0 +1,29 @@
+Collected:      2026-11-29T14:39:29-05:00
+Repo commit:    c7e4b0e609570a3bfbf8c01b06676397adbc29c7
+Produced by:    scripts/jacque/ (R 4.4.1 / Bioconductor 3.20 runs), copied without rerunning
+Source folders: results/jacque/tximport, results/deseq2/jacque/r441, results/comparisons/jacque/r441, results/fgsea/jacque/r441
+Job logs:       logs/jacque/
+
+DESeq2 runs:
+  DE_allGEO_batch
+  DE_allGEO_no97_batch
+  DE_allGEO_no97_none
+  DE_allGEO_no97_sv1
+  DE_allGEO_none
+  DE_allGEO_sv1
+  DE_authorsSV1_sv1
+  DE_matched_batch
+  DE_matched_none
+  DE_matched_sv1
+fgsea runs:
+  DE_allGEO_batch
+  DE_allGEO_no97_batch
+  DE_allGEO_no97_none
+  DE_allGEO_no97_sv1
+  DE_allGEO_none
+  DE_allGEO_sv1
+  DE_authorsSV1_sv1
+  DE_matched_batch
+  DE_matched_none
+  DE_matched_sv1
+  paperS2

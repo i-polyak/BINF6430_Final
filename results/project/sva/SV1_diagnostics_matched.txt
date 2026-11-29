@@ -1,0 +1,10 @@
+Seed: 6430 | n.sv: 19 
+
+R-squared of SV1 explained by:
+  batch:     0.002 
+  region:    0.757 
+  condition: 0.815 
+
+SV1 mean by condition:
+ PH_14dOVX   PH_4mOVX  PH_intact POA_14dOVX  POA_4mOVX POA_intact 
+    -0.153     -0.187     -0.164      0.184      0.074      0.207 

@@ -1,0 +1,7 @@
+contrast	NA_pvalues	DEGs_all	DEGs_baseMean_lt5	DEGs_baseMean_lt1	DEGs_pc	DEGs_pc_baseMean_lt5	median_top_share
+PH_14dOVX_vs_intact	0	59	47	37	15	7	0.269
+PH_4mOVX_vs_intact	0	174	92	76	80	18	0.248
+POA_14dOVX_vs_intact	0	85	63	53	26	12	0.385
+POA_4mOVX_vs_intact	0	129	57	51	60	11	0.207
+PH_4mOVX_vs_14dOVX	0	55	28	15	22	3	0.201
+POA_4mOVX_vs_14dOVX	0	84	59	45	28	10	0.38

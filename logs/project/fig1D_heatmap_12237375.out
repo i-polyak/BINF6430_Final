@@ -1,0 +1,49 @@
+== Run record
+Sun Nov 29 03:30:51 PM EST 2026
+host: c0617   job: 12237375   name: fig1D_heatmap
+PROJECT_ROOT=/home/lashley.an/BINF6430_Final
+DATA_ROOT=/scratch/caldwell.ja/final_project
+R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+QUANT_DIR=/scratch/caldwell.ja/final_project/kallisto/quant
+OUT_DIR=/scratch/caldwell.ja/final_project/results_r441
+git commit: c7e4b0e609570a3bfbf8c01b06676397adbc29c7
+uncommitted changes in scripts/project (blank = none):
+?? scripts/project/00_env_r441.sh
+?? scripts/project/00_install_r441.R
+?? scripts/project/00c_install_figure_deps.R
+?? scripts/project/01_download_fqdump.sbatch
+?? scripts/project/02_fastqc.sh
+?? scripts/project/03_multiqc_setup.sh
+?? scripts/project/04_build_kallisto_index.sbatch
+?? scripts/project/05_kallisto_quant.sbatch
+?? scripts/project/05b_mapping_rate.sh
+?? scripts/project/06_import.R
+?? scripts/project/06_import.sh
+?? scripts/project/07_sv1.R
+?? scripts/project/07_sv1.sh
+?? scripts/project/07b_authors_sv1.R
+?? scripts/project/07b_authors_sv1.sh
+?? scripts/project/08_deseq2.R
+?? scripts/project/08_deseq2.sh
+?? scripts/project/09_fgsea.R
+?? scripts/project/09_fgsea.sh
+?? scripts/project/10_fig1D_heatmap.R
+?? scripts/project/10_fig1D_heatmap.sh
+?? scripts/project/11_fig2_volcano.R
+?? scripts/project/11_fig2_volcano.sh
+?? scripts/project/12_compare_supplement.R
+?? scripts/project/12_compare_supplement.sh
+?? scripts/project/README.md
+?? scripts/project/checks/
+?? scripts/project/collect_final_results.sh
+?? scripts/project/run_all.sbatch
+Currently Loaded Modulefiles:
+ 1) explorer/1.0   2) R/4.4.1  
+Rscript: /shared/EL9/explorer/R/4.4.1/bin/Rscript
+Rscript (R) version 4.4.1 (2024-06-14)
+libPaths:
+  /shared/EL9/explorer/R/4.4.1/lib64/R/library
+== End run record
+Error: package or namespace load failed for ‘ggplot2’ in loadNamespace(i, c(lib.loc, .libPaths()), versionCheck = vI[[i]]):
+ there is no package called ‘rlang’
+Execution halted

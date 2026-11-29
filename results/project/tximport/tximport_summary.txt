@@ -1,0 +1,7 @@
+date: 2026-11-27 15:54:19
+quant dir: /scratch/caldwell.ja/final_project/kallisto/quant
+samples: 33
+transcripts in tx2gene: 149419
+genes in annotation: 56691
+gene x sample count matrix: 56691 x 33
+total counts: 1,667,349,112
