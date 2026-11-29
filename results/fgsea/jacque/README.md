@@ -1,5 +1,20 @@
 # Hallmark GSEA (Jacque)
 
+## Current results: `r441/` (R 4.4.1 rerun, fgsea 1.32.4)
+- `r441/DE_<set>_<design>/GSEA_<rank>/`: files as described below, including
+  pathway_name_map.txt (Table S1 name -> Hallmark set, with edit distance). Runs as in
+  deseq2/jacque/r441, including allGEO_no97 (stat and lfc).
+- `r441/paperS2/<rank>/`: GSEA on Table S2 under fgsea 1.32.4
+- `r441/gsea_summary_diff_vs_baseline.txt`: R 4.4.1 vs baseline
+- fgsea 1.32 rejects duplicate gene names, so one entry per symbol is kept
+  (largest |score|; 18 dropped per contrast).
+- Not yet regenerated for r441: GSEA_all_runs_stat.txt and figures/ (collect_gsea.R and
+  nes_heatmap.R still use baseline paths).
+
+## Baseline (R 4.2.1 container, fgsea 1.22)
+The run folders at this level, paperS2/, GSEA_all_runs_stat.txt and figures/ are the
+original runs; the description below applies to both.
+
 Made by fgsea_mouse.R: fgsea against the 50 MSigDB mouse Hallmark gene sets
 (mh.all.v2023.1.Mm.symbols.gmt, from the authors' repo), protein-coding genes,
 eps = 0, minSize = 15, maxSize = 500, seed 6430. Results are compared with the

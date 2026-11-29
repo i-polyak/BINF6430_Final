@@ -1,6 +1,6 @@
 # Hallmark GSEA (fgsea) on one DESeq2 run, or on the authors' Table S2; compare to Table S1.
 # Usage (via fgsea_mouse.sh):  Rscript scripts/jacque/fgsea_mouse.R <set> <design> <rank>
-#   set:    matched | allGEO | authorsSV1 | paperS2   (design ignored for paperS2)
+#   set:    matched | allGEO | allGEO_no97 | authorsSV1 | paperS2   (design ignored for paperS2)
 #   rank:   lfc | stat | lfc_bm10 | signp
 # Paths come from environment variables set in env_r441.sh.
 

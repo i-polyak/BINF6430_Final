@@ -249,7 +249,7 @@ sample sets is unchanged.
 * results/comparisons/jacque/r441/comparison_diff_vs_baseline.txt
 * results/fgsea/jacque/r441/gsea_summary_diff_vs_baseline.txt
 * The lowcount_audit.txt in each results/deseq2/jacque/r441/DE_*/ folder
-* Job logs in logs/jacque/ (tximport12199835, sva12204566, authors_sv1 12204808, deseq2 12220525, compare 12205250, fgsea 12206417)
+* Job logs in logs/jacque/ (tximport12199835, sva12204566, authors_sv1 12204808, deseq2 12205025 (corrected 2026-11-29; originally recorded as 12220525), compare 12205250, fgsea 12206417)
 
 #### Open items (stated not conculuted)
 * allGEO_none agrees with Table S2 slightly better than allGEO_sv1 on stat Spearman.
@@ -663,5 +663,20 @@ Observations:
 - Not explained: the ~4× scale relative to Table S2 baseMean, and the absence of
   zeros (minimum 9.94). Not documented on GEO as far as checked.
 - Interpretation:
+
+### 2026-11-29 (cont.)  Merge, READMEs
+
+- PR #8 (no97-test) approved and merged upstream as 18b4b8b; fork synced on GitHub; pulled
+pulled to Explorer (main at 18b4b8b)
+- Branch readme-updates from main:
+ - scripts/jacque: one README.md for the R 4.4.1 pipeline (wrappers, set:design[:rank]
+    arguments, outputs, upstream as-ran stages, one-off checks, retired scripts);
+    readme.md removed (listed after_kallisto_backup.sh, not in repo). Usage comments
+    fixed: deseq2_mouse.R (allGEOno_97 -> allGEO_no97), fgsea_mouse.R (added allGEO_no97). 315b69d
+  - results/{deseq2,comparisons,fgsea}/jacque READMEs: "Current results: r441/" section
+    added at top; existing text labeled baseline (R 4.2.1). d8576f8 replaced the
+    baseline text by mistake; restored in 0b91b94 (diff vs original: insertions only).
+  - Removed empty stray folder results/comparisons/jacque/r441/DE_allGEO_no97_sv
+    (from cancelled job 12226841; untracked) and an empty file readme-updates.
 
 

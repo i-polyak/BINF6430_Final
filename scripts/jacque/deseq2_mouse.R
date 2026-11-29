@@ -1,6 +1,6 @@
 # DESeq2 on the mouse data: one sample set x design per call.
 # Usage (via deseq2_mouse.sh):  Rscript scripts/jacque/deseq2_mouse.R <set> <design>
-#   set:    matched | allGEO | allGEOno_97 | authorsSV1
+#   set:    matched | allGEO | allGEO_no97 | authorsSV1
 #   design: sv1 | none | batch 
 # Paths come from environment variables set in env_r441.sh.
 
