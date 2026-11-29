@@ -360,4 +360,100 @@ Low-count audit (allGEO_no97):
   compare dispersions() between allGEO and allGEO_no97 dds.rds.
 - Interpretation: Changes possibly significant between PH 4mo vs intact, batch and none.  Will need to check dispersion rates.
 
+- github: pushed as d92824a  DE tables added about 38 MB, which is in line with how the other r441 runes are stored and well under GitHubs per-file limits.
+
+- next up compare_to_paper.sh and compare_to_paper.R.
+
+
+### compare_to_paper run: allGEO_no97
+
+- Changes to compare_to_paper.sh were committed and pushed as 465e842
+
+- Job 12226843 (2026-11-28), COMPLETED, 35 s, exit 0; commit 465e842
+- Job 12226841 cancelled: typo in submit command (allGEO_no97:sv instead of sv1)
+- Compared against Table S2 (jci.insight.207270.sdt2.xlsx); 42,328 genes shared;
+  baseMean Spearman 0.999 for every contrast
+- Outputs: results/comparisons/jacque/r441/DE_allGEO_no97_{sv1,none,batch}/comparison_to_paper.txt
+
+Agreement with Table S2 (sv1 / none / batch):
+
+| Contrast | stat Spearman | LFC Spearman | LFC Pearson (paper baseMean ≥ 10) |
+|---|---|---|---|
+| PH 14d vs intact | 0.752 / 0.754 / 0.700 | 0.761 / 0.761 / 0.739 | 0.769 / 0.614 / 0.627 |
+| PH 4mo vs intact | 0.886 / 0.903 / 0.901 | 0.856 / 0.860 / 0.855 | 0.751 / 0.644 / 0.729 |
+| POA 14d vs intact | 0.912 / 0.917 / 0.882 | 0.906 / 0.909 / 0.890 | 0.590 / 0.583 / 0.602 |
+| POA 4mo vs intact | 0.906 / 0.879 / 0.829 | 0.890 / 0.894 / 0.870 | 0.647 / 0.644 / 0.699 |
+| PH 4mo vs 14d
+Protein-coding DEG overlap (ours / shared with Table S2 padj < 0.05 / shared with significant = yes):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 15 / 6 / 5 | 1 / 1 / 1 | 2 / 1 / 1 |
+| PH 4mo vs intact | 80 / 49 / 46 | 41 / 34 / 34 | 94 / 51 / 51 |
+| POA 14d vs intact | 26 / 16 / 13 | 5 / 5 / 5 | 9 / 8 / 8 |
+| POA 4mo vs intact | 60 / 33 / 32 | 40 / 33 / 32 | 62 / 43 / 43 |
+| PH 4mo vs 14d | 22 / 14 / 13 | 9 / 7 / 7 | 25 / 19 / 19 |
+| POA 4mo vs 14d | 28 / 10 / 8 | 11 / 8 / 8 | 20 / 12 / 12 |
+
+Table S2 reference counts (padj < 0.05 / significant = yes): 26/13, 101/82, 27/14, 77/70, 43/35, 26/15.
+
+- Comparison with allGEO r441 values: not yet lined up
+- Interpretation: pending comparison with prior comparisons
+
+### Comparison to Table S2: allGEO (33) vs allGEO_no97 (32)
+
+Source: results/comparisons/jacque/r441/DE_allGEO_{sv1,none,batch}/ and
+DE_allGEO_no97_{sv1,none,batch}/comparison_to_paper.txt.
+Genes shared with Table S2: allGEO 42,500; allGEO_no97 42,328. baseMean Spearman 0.999 for all.
+
+Wald stat Spearman with Table S2 (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 0.876 → 0.752 | 0.909 → 0.754 | 0.904 → 0.700 |
+| PH 4mo vs intact | 0.896 → 0.886 | 0.902 → 0.903 | 0.901 → 0.901 |
+| POA 14d vs intact | 0.909 → 0.912 | 0.917 → 0.917 | 0.891 → 0.882 |
+| POA 4mo vs intact | 0.813 → 0.906 | 0.879 → 0.879 | 0.841 → 0.829 |
+| PH 4mo vs 14d | 0.973 → 0.802 | 0.985 → 0.846 | 0.980 → 0.803 |
+| POA 4mo vs 14d | 0.764 → 0.794 | 0.948 → 0.948 | 0.940 → 0.936 |
+
+LFC Spearman with Table S2 (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 0.839 → 0.761 | 0.869 → 0.761 | 0.863 → 0.739 |
+| PH 4mo vs intact | 0.855 → 0.856 | 0.859 → 0.860 | 0.854 → 0.855 |
+| POA 14d vs intact | 0.900 → 0.906 | 0.908 → 0.909 | 0.891 → 0.890 |
+| POA 4mo vs intact | 0.838 → 0.890 | 0.894 → 0.894 | 0.873 → 0.870 |
+| PH 4mo vs 14d | 0.965 → 0.859 | 0.981 → 0.874 | 0.973 → 0.852 |
+| POA 4mo vs 14d | 0.824 → 0.846 | 0.949 → 0.949 | 0.939 → 0.938 |
+
+Protein-coding DEGs (allGEO → allGEO_no97); Table S2 padj < 0.05 in brackets:
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact [26] | 23 → 15 | 2 → 1 | 4 → 2 |
+| PH 4mo vs intact [101] | 78 → 80 | 30 → 41 | 47 → 94 |
+| POA 14d vs intact [27] | 37 → 26 | 7 → 5 | 8 → 9 |
+| POA 4mo vs intact [77] | 57 → 60 | 31 → 40 | 43 → 62 |
+| PH 4mo vs 14d [43] | 41 → 22 | 21 → 9 | 47 → 25 |
+| POA 4mo vs 14d [26] | 30 → 28 | 6 → 11 | 14 → 20 |
+
+Observations:
+- Removing SRR32153997 lowers agreement with Table S2 for the two contrasts that
+  include the PH 14d group (stat Spearman about 0.88–0.99 → 0.70–0.85, all designs).
+- The four contrasts without the PH 14d group are essentially unchanged under the
+  none and batch designs (within 0.012). Under sv1, POA 4mo vs intact (0.813 → 0.906)
+  and POA 4mo vs 14d (0.764 → 0.794) also moved, which tracks the recomputed SV1.
+- Caveat: dropping a sample from a group changes the contrasts that use that group
+  by itself, so some drop is expected; the size of the drop is the informative part.
+- Independent fact: the GEO counts file (GSE288245_Navarro_counts.txt.gz) includes
+  L534_5_S5 (SRR32153997).
+- Expected direction: Table S2 includes SRR32153997, so removing it should lower
+  agreement with S2 for the PH 14d contrasts and leave the others unchanged.
+  Observed: yes. The hypothesis itself (improved agreement with Table S1) is
+  tested at the fgsea step.
+
+- Interpretation: this run was consisten with our expectations of this run, but we are still waiting to see what the comparison to the 30sample test (github samples).
+
 
