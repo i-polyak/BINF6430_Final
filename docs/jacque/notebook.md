@@ -276,7 +276,7 @@ the data set.
 ### Download Related Check
 - script/jacque/download_geo_counts.sh # for downloading
 - logs/jacque/download_geo_counts_20261127.log
-- stored locally on /scratch/caldwell.ja/6430/final_project/geo
+- stored locally on /scratch/caldwell.ja/final_project/geo (path corrected 11-29; orginially recorded as /scratch/caldwell.ja/6430/final_project/geo)
 - Observations:  files is txt.gz file; data rows 42823 (genes); 34 columns in header; with header being gene_id.
 columns in header: 34
 header:
@@ -545,3 +545,123 @@ an observation made after the run.
   change; that may account for the gap (untested).
 - SV1 without the sample kept the same character (region/condition, not batch), so
   the sample's effect on Table S1 agreement does not run through SV1.
+
+
+### Gm28040 / Kiss1 strand check (Marcus item 9)
+
+Source: /scratch/caldwell.ja/final_project/refs/gencode.vM30.annotation.gtf.gz (gene rows)
+
+| Gene | Chr | Start | End | Strand |
+|---|---|---|---|---|
+| Gm28040 (entry 1) | chr1 | 133,237,565 | 133,257,460 | + |
+| Gm28040 (entry 2) | chr1 | 133,237,565 | 133,257,639 | + |
+| Kiss1 | chr1 | 133,249,613 | 133,257,639 | + |
+
+- Same strand: Kiss1 lies within the Gm28040 span; Kiss1's end matches Gm28040
+  entry 2's end (133,257,639).
+- Strand information cannot separate reads between these two genes, so
+  stranded vs unstranded quantification should not change how reads are split
+  between Gm28040 and Kiss1. Their split depends on transcript structure (kallisto's EM),
+  not strand.
+- So for the paper's headline gene, the --rf-stranded run is not expected to
+  matter. It could still matter for antisense-overlapping genes elsewhere.
+- Two gene rows named Gm28040: gene IDs not yet checked.
+
+- ran the command: `zcat /scratch/caldwell.ja/final_project/refs/gencode.vM30.annotation.gtf.gz | awk -F'\t' '$3=="gene" && $9 ~ /gene_name "Gm28040";/' | grep -o 'gene_id "[^"]*"\|gene_type "[^"]*"'
+gene_id "ENSMUSG00000115958.2"
+gene_type "protein_coding"
+gene_id "ENSMUSG00000098306.10"
+gene_type "protein_coding"`
+
+| Gene ID | Type | Chr | Start | End | Strand |
+|---|---|---|---|---|---|
+| ENSMUSG00000115958.2 | protein_coding | chr1 | 133,237,565 | 133,257,460 | + |
+| ENSMUSG00000098306.10 | protein_coding | chr1 | 133,237,565 | 133,257,639 | + |
+| Kiss1 (ID not printed) | | chr1 | 133,249,613 | 133,257,639 | + |
+
+- Two distinct GENCODE vM30 genes are both named Gm28040; both overlap Kiss1 on the same strand.
+- ENSMUSG00000098306 shares its end coordinate with Kiss1.
+
+- Now we need to check to see which of the two IDs the paper's headline gene.
+- Ran the `grep -E "ENSMUSG00000115958|ENSMUSG00000098306|Kiss1" results/deseq2/jacque/r441/DE_allGEO_sv1/DEtable_PH_4mOVX_vs_intact.txt | cut -f1-3,6-8
+ENSMUSG00000035773.7	241.501308007968	-0.0414857017667057	0.857441680120607	Kiss1r
+ENSMUSG00000098306.10	1.81476729682783	0.600532921549831	0.763744129489665	Gm28040
+ENSMUSG00000115958.2	67.7703204216394	3.3387828900549	9.75245911057282e-12	7.98182514013209e-09	Gm28040
+ENSMUSG00000116158.2	2.10567944706111	2.51765678378152	0.220642040730979	Kiss1
+`
+Gm28040 / Kiss1 in our allGEO_sv1 run, PH 4mo vs intact (R 4.4.1):
+
+| Gene ID | Name | baseMean | log2FC | padj |
+|---|---|---|---|---|
+| ENSMUSG00000115958.2 | Gm28040 | 67.8 | 3.34 | 8.0e-09 |
+| ENSMUSG00000098306.10 | Gm28040 | 1.8 | 0.60 | not significant |
+| ENSMUSG00000116158.2 | Kiss1 | 2.1 | 2.52 | not significant |
+
+- The significant Gm28040 is ENSMUSG00000115958, which overlaps Kiss1
+  (chr1:133,249,613–133,257,460) on the same strand.
+- Kiss1 itself has very few reads (baseMean 2.1).
+- Same-strand overlap means strand can't separate reads between Gm28040 and
+  Kiss1; their split rests on kallisto's EM over transcript structure.
+- Still to confirm: the Gm28040 gene ID used in Table S2.
+- NB:the grep also matched Kiss1r, but it's a different gene, so I ignored it.
+
+Table S2 (PH4mOVXvsPHintact) vs our allGEO_sv1 run:
+
+| Gene ID | Name | Paper baseMean / log2FC / padj / significant | Ours baseMean / log2FC / padj |
+|---|---|---|---|
+| ENSMUSG00000115958 | Gm28040 | 64.0 / 3.71 / 3.2e-16 / yes | 67.8 / 3.34 / 8.0e-09 |
+| ENSMUSG00000098306 | Gm28040 | 1.8 / 1.12 / 1.0 / no | 1.8 / 0.60 / ns |
+| ENSMUSG00000116158 | Kiss1 | 2.4 / 0.69 / 1.0 / no | 2.1 / 2.52 / ns |
+
+- The paper's headline Gm28040 is ENSMUSG00000115958; our run finds the same gene
+  significant, in the same direction.
+- It overlaps Kiss1 on the same strand (+), so stranded vs unstranded
+  quantification cannot change how reads are split between them.
+- Kiss1 itself is barely expressed in both analyses (baseMean ~2).
+- Conclusion for item 9: the strand check is done; the --rf-stranded run is not
+  needed for the headline gene.
+
+
+### 2026-11-29; GEO counts evaluation using the count matrix from the author's deposit with GEO.
+
+Three steps will be to:
+1. Row count.  Does the files 42,823 match Table S2's number of genes?
+2. Values.  Are they whole numbers (counts) or fractional (kallisto estimates)?
+3. Agreement. How closely do they match your txi$counts for the same smaples?
+
+- File for GEO counts was not where it was supposed to be, we need to update that in the documentation.
+- /scratch/caldwell.ja/final_project/geo/GSE288245_Navarro_counts.txt.gz
+
+- Script: scripts/jacque/check_geo_counts.R, commit 3257110 (clean); log
+  logs/jacque/check_geo_counts_20261129.log. First run (ac27957) matched on Ensembl
+  IDs and found nothing: the file's gene_id column holds gene symbols.
+- File: /scratch/caldwell.ja/final_project/geo/GSE288245_Navarro_counts.txt.gz
+  (notebook path with /6430/ was wrong)
+
+1. Rows and genes
+- 42,824 rows, 33 samples. Table S2 also has 42,824 rows (earlier "42,823" was a miscount).
+- Same gene set as Table S2: 1,368 duplicated names in both; the only mismatch is
+  one row with a missing name (blank in GEO, NA in S2).
+
+2. Values: not raw counts
+- Not whole numbers; no zeros; minimum 9.94.
+- Median-of-ratios size factors 0.975–1.000, so the columns are already normalized.
+- Column totals 44.4M–72.9M (median 50.1M).
+
+3a. vs Table S2 baseMean (41,456 uniquely named genes)
+- Spearman 0.9991; GEO values are ~4.08× Table S2 baseMean (median ratio).
+
+3b. vs our txi$counts (39,491 shared genes, all 33 samples matched)
+- Spearman 0.978–0.990 per sample; essentially no genes within ±1 of our counts.
+- Sum ratio GEO/ours 0.73–1.72 per sample; L534_5_S5 (SRR32153997) is the extreme:
+  1.72 (lowest Spearman, 0.9783).
+
+Observations:
+- The file is the GEO 33-sample set, with the same gene universe as Table S2.
+- Its values are normalized, not raw counts, so it can't serve as an independent
+  raw-count check of our quantification.
+- Not explained: the ~4× scale relative to Table S2 baseMean, and the absence of
+  zeros (minimum 9.94). Not documented on GEO as far as checked.
+- Interpretation:
+
+
