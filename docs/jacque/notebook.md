@@ -290,3 +290,34 @@ L16_5451_S9 L16_5453_S11 L16_5454_S12 L16_5455_S13 L16_5456_S14 L16_5457_S15 L16
 - I am now working on the no97-test branch. (Fork main syned to 1b9966b, and no97-test fast-forwarded onto it.
 - Pre-run commit f9848f7 contains the plan, thresholds, decision-log entry, and the GEO download script and log.  It was pushed to origin/no97-test before any no97 run.
 
+- Changed sva_mouse.sh and sva_mouse.R to use a new set allGEO_no97; committed as 37db458
+- Ran SVA via sbatch on Explorer via job-id 12225914
+
+### SVA run: allGEO_no97
+
+- Job 12225914 (2026-11-28), commit 37db458, no uncommitted changes in scripts/jacque
+- Ran allGEO_no97 only; matched and allGEO not rerun (no regression diff)
+- R 4.4.1; sva 3.54.0, SmartSVA 0.1.3, isva 1.9, RSpectra 0.16-2
+- BLAS: reference (libRblas.so); LAPACK: FlexiBLAS OpenBLAS-OpenMP, LAPACK 3.9.0
+- Outputs: results/deseq2/jacque/r441/sva/sampleTable_SVs_allGEO_no97.txt,
+  SV1_diagnostics_allGEO_no97.txt
+
+| | matched (30) | allGEO (33) | allGEO_no97 (32) |
+|---|---|---|---|
+| Genes used for SVA | 42,672 | 43,092 | 42,907 |
+| n.sv | 19 | 19 | 19 |
+| SV1 R²: batch | 0.003 | 0.003 | 0.003 |
+| SV1 R²: region | 0.751 | 0.698 | 0.768 |
+| SV1 R²: condition | 0.811 | 0.754 | 0.813 |
+
+matched/allGEO R² from earlier diagnostics; R 4.4.1 rerun reproduced allGEO SV1 at r = 1.0000.
+
+SV1 mean by condition (allGEO_no97):
+
+| PH_14dOVX | PH_4mOVX | PH_intact | POA_14dOVX | POA_4mOVX | POA_intact |
+|---|---|---|---|---|---|
+| 0.152 | 0.183 | 0.154 | -0.183 | -0.078 | -0.181 |
+
+- Caveat: removing SRR32153997 (SV1 = 0.415 in allGEO) lowers within-group
+  spread, which raises R² by itself.
+- Interpretation: SV1 for allGEO_no97 is the same kind of variable as before, it still mostly reflects region and condition (R^2 0.868 and 0.813), and batch is still near zero (0.003).   The R^2 values went up slkightly compared with allGEO.  Part of that rise is expected simply because an extreme sample was removed.  So, removing SR32153997 didn't change what SV1 represents.  These numbers don't show in the sample distorting SV1.  What is still open: the main test, whether the PH 14-day comparisons move toward Table S1.  Pending DESeq2/fgsea.
