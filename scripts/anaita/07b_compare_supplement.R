@@ -1,186 +1,187 @@
+# =============================================================================
 # 07b_compare_supplement.R
-# BINF 6430 reproducibility project — compare our 33-sample results directly
-# against the authors' published supplemental tables S1 (GSEA) and S2 (DESeq2),
-# not just the headline counts quoted in Fig 1D / Fig 2.
+# Compare this run's results with the authors' supplemental tables:
+#   Part A - fgsea results (both rankings) vs Table S1 (GSEA)
+#   Part B - DESeq2 results vs Table S2 (DESeq2)
 #
-# Run as an sbatch job -- see 07b_submit_compare.sbatch
+# Both Spearman and Pearson correlations are reported. Spearman works on ranks,
+# so it is not dominated by the very large fold changes of low-count genes;
+# Pearson is kept so results can be compared with earlier reports.
+#
+# Inputs:  WORK_DIR/fgsea_results.rds, res_list.rds; sdt1.xlsx, sdt2.xlsx
+# Outputs: results/comparisons/anaita/
+#            gsea_vs_S1_summary.tsv, gsea_vs_S1_pathways.tsv,
+#            s1_pathway_name_corrections.tsv, deseq2_vs_S2_summary.tsv
+#
+# Submit: sbatch -J an_07b_compare_supplement scripts/anaita/run_r_step.sbatch 07b_compare_supplement.R
+# =============================================================================
+
+source(file.path(Sys.getenv("PROJECT_ROOT", getwd()), "scripts/anaita/config.R"))
 
 suppressPackageStartupMessages({
   library(readxl)
   library(dplyr)
 })
 
-## =========================================================================
-## PART A: GSEA comparison (our fgsea_results.rds vs. Supplemental Table S1)
-## =========================================================================
+cor2 <- function(x, y, method) {
+  ok <- is.finite(x) & is.finite(y)
+  if (sum(ok) < 3) return(NA_real_)
+  round(cor(x[ok], y[ok], method = method), 4)
+}
 
-fgsea_results <- readRDS("~/binf6430_repro_env/fgsea_results.rds")
+# =============================================================================
+# Part A: GSEA vs Table S1
+# =============================================================================
+fgsea_results <- readRDS(file.path(WORK_DIR, "fgsea_results.rds"))
+s1 <- read_excel(SUPP_S1, sheet = "TableS1")
 
-s1 <- read_excel("~/binf6430_repro_env/supplement_S1_GSEA.xlsx", sheet = "TableS1")
-cat(sprintf("S1: %d rows, %d columns\n", nrow(s1), ncol(s1)))
-
-# IMPORTANT: the authors' own Comparison column has inconsistent whitespace
-# -- e.g. "POA 14d vs  intact" with a double space, confirmed by inspection.
-# Collapse repeated whitespace on both sides of the match so a literal typo
-# in their file doesn't silently break (or worse, silently fail to match
-# without complaint) our comparison.
+# S1's Comparison labels contain irregular spacing (e.g. "POA 14d vs  intact").
 s1$Comparison_norm <- gsub("\\s+", " ", trimws(s1$Comparison))
-cat("Unique Comparison values in S1 (after whitespace normalization):\n")
-print(unique(s1$Comparison_norm))
-
-comparison_map <- c(
+s1_labels <- c(
   PH_14d_vs_intact  = "PH 14d vs intact",
   PH_4m_vs_intact   = "PH 4m vs intact",
   POA_14d_vs_intact = "POA 14d vs intact",
   POA_4m_vs_intact  = "POA 4m vs intact"
 )
-stopifnot(all(comparison_map %in% s1$Comparison_norm))  # fails loudly if still wrong after normalizing
+stopifnot(all(s1_labels %in% s1$Comparison_norm))
 
-# Pathway names differ in format: our gmt uses MSigDB style (HALLMARK_ADIPOGENESIS),
-# the authors' table uses title case with spaces (Adipogenesis). Normalize both
-# to the same canonical form (uppercase, underscores/spaces collapsed) to match.
-#
-# Beyond formatting, the authors' S1 table has genuine typos in several
-# pathway names -- confirmed by inspection, not guessed: ANGIOGENSIS,
-# BILD_ACID_METABOLISM, INFLAMMATORY_REPONSE, P53_PATHWAYS,
-# PI3K_ATK_MTOR_SIGNALING, TNF_ALPHA_SIGNALING_VIA_NK_B, and most notably
-# MTORC2_SIGNALING -- there is no Hallmark "MTORC2" gene set, only MTORC1, so
-# this one is a real mislabel in their published supplement, not just a
-# formatting difference. These are corrected here ONLY so the numeric
-# comparison can proceed; they are NOT silently fixed and forgotten -- see
-# the typo_pathways list below, which is reported separately in the output
-# so the mislabeling stays visible and citable rather than disappearing into
-# a quietly-higher match rate.
+# Bring MSigDB names (HALLMARK_G2M_CHECKPOINT) and S1's title-case names
+# (G2/M Checkpoint) to one form for matching.
 normalize_pathway <- function(x) {
   x <- toupper(x)
   x <- sub("^HALLMARK_", "", x)
-  x <- gsub("-", "", x)                    # "ESTROGEN_RESPONSE_-_EARLY" style
-  x <- gsub("/", "", x)                    # "G2/M_CHECKPOINT" style
-  x <- gsub("_DOWN$", "_DN", x)            # MSigDB's official short form
-  x <- gsub("[ _]+", "_", x)
-  x
+  x <- gsub("[-/]", "", x)
+  x <- gsub("_DOWN$", "_DN", x)
+  gsub("[ _]+", "_", x)
 }
 
-# Confirmed typos in the authors' S1 file (left as their literal strings on
-# the right, normalized form on the left, for the report's pitfalls section):
-typo_pathways <- c(
-  "ANGIOGENSIS"                  = "ANGIOGENESIS",
-  "BILD_ACID_METABOLISM"         = "BILE_ACID_METABOLISM",
-  "INFLAMMATORY_REPONSE"         = "INFLAMMATORY_RESPONSE",
-  "P53_PATHWAYS"                 = "P53_PATHWAY",
-  "PI3K_ATK_MTOR_SIGNALING"      = "PI3K_AKT_MTOR_SIGNALING",
-  "TNF_ALPHA_SIGNALING_VIA_NK_B" = "TNFA_SIGNALING_VIA_NFKB",
-  "MTORC2_SIGNALING"             = "MTORC1_SIGNALING"  # genuine mislabel, not just a typo -- there is no Hallmark MTORC2 set
+# Spelling errors in S1's pathway names, identified by inspection. They are
+# corrected only for matching and written out so they stay visible. S1 also
+# lists "MTORC2_SIGNALING", which is not a Hallmark set; it is mapped to
+# MTORC1_SIGNALING, the only mTORC Hallmark set.
+s1_corrections <- c(
+  ANGIOGENSIS                  = "ANGIOGENESIS",
+  BILD_ACID_METABOLISM         = "BILE_ACID_METABOLISM",
+  INFLAMMATORY_REPONSE         = "INFLAMMATORY_RESPONSE",
+  P53_PATHWAYS                 = "P53_PATHWAY",
+  PI3K_ATK_MTOR_SIGNALING      = "PI3K_AKT_MTOR_SIGNALING",
+  TNF_ALPHA_SIGNALING_VIA_NK_B = "TNFA_SIGNALING_VIA_NFKB",
+  MTORC2_SIGNALING             = "MTORC1_SIGNALING"
 )
-cat("\nAuthors' S1 pathway-name typos being corrected for matching purposes (reported, not hidden):\n")
-print(typo_pathways)
+write_tsv(data.frame(as_written_normalized = names(s1_corrections),
+                     matched_to = unname(s1_corrections)),
+          file.path(OUT_COMP, "s1_pathway_name_corrections.tsv"))
 
-normalize_pathway_s1 <- function(x) {
-  x_norm <- normalize_pathway(x)
-  ifelse(x_norm %in% names(typo_pathways), typo_pathways[x_norm], x_norm)
+normalize_s1 <- function(x) {
+  x <- normalize_pathway(x)
+  ifelse(x %in% names(s1_corrections), s1_corrections[x], x)
 }
 
-gsea_comparison_results <- list()
+gsea_summary  <- list()
+gsea_pathways <- list()
 
-for (our_name in names(comparison_map)) {
-  their_name <- comparison_map[[our_name]]
-
-  ours <- fgsea_results[[our_name]]$stat  # stat ranking: the one that approximates their figure
-  ours_df <- data.frame(
-    pathway_norm = normalize_pathway(ours$pathway),
-    our_NES  = ours$NES,
-    our_padj = ours$padj
-  )
-
+for (name in names(s1_labels)) {
   theirs <- s1 %>%
-    filter(Comparison_norm == their_name) %>%
-    transmute(
-      pathway_norm = normalize_pathway_s1(Pathway),  # typo-corrected, for matching
-      pathway_raw  = Pathway,                        # kept as-written, for reporting
-      their_NES  = `Normalized Enrichment Score`,
-      their_padj = adjusted_pvalue
+    filter(Comparison_norm == s1_labels[[name]]) %>%
+    transmute(pathway   = normalize_s1(Pathway),
+              S1_name   = Pathway,
+              S1_NES    = `Normalized Enrichment Score`,
+              S1_padj   = adjusted_pvalue)
+
+  for (label in c("stat", "log2fc")) {
+    ours <- fgsea_results[[name]][[label]]
+    ours <- data.frame(pathway = normalize_pathway(ours$pathway),
+                       our_NES = ours$NES, our_padj = ours$padj)
+    m <- inner_join(ours, theirs, by = "pathway")
+
+    unmatched_ours   <- setdiff(ours$pathway, m$pathway)
+    unmatched_theirs <- setdiff(theirs$pathway, m$pathway)
+    if (length(unmatched_theirs) > 0) {
+      cat(sprintf("%s / %s: S1 pathways not matched: %s\n",
+                  name, label, paste(unmatched_theirs, collapse = ", ")))
+    }
+
+    our_sig   <- !is.na(m$our_padj) & m$our_padj < ALPHA
+    their_sig <- !is.na(m$S1_padj)  & m$S1_padj  < ALPHA
+
+    gsea_summary[[paste(name, label)]] <- data.frame(
+      contrast          = name,
+      ranking           = label,
+      pathways_matched  = nrow(m),
+      NES_spearman      = cor2(m$our_NES, m$S1_NES, "spearman"),
+      NES_pearson       = cor2(m$our_NES, m$S1_NES, "pearson"),
+      sig_ours          = sum(our_sig),
+      sig_S1            = sum(their_sig),
+      sig_both          = sum(our_sig & their_sig),
+      sig_S1_only       = sum(!our_sig & their_sig),
+      sig_ours_only     = sum(our_sig & !their_sig)
     )
-
-  merged <- inner_join(ours_df, theirs, by = "pathway_norm")
-  cat(sprintf("\n%s: %d of our %d pathways matched to %d of their %d pathways\n",
-              our_name, nrow(merged), nrow(ours_df), nrow(merged), nrow(theirs)))
-
-  if (nrow(merged) < nrow(ours_df) || nrow(merged) < nrow(theirs)) {
-    cat("  NOTE: not all pathways matched -- check for naming mismatches:\n")
-    cat("  Ours not matched:   ", paste(setdiff(ours_df$pathway_norm, merged$pathway_norm), collapse = ", "), "\n")
-    cat("  Theirs not matched: ", paste(setdiff(theirs$pathway_norm, merged$pathway_norm), collapse = ", "), "\n")
+    gsea_pathways[[paste(name, label)]] <- data.frame(contrast = name, ranking = label, m)
   }
-
-  nes_cor <- cor(merged$our_NES, merged$their_NES)
-  our_sig   <- merged$our_padj   < 0.05
-  their_sig <- merged$their_padj < 0.05
-  agree_table <- table(ours_significant = our_sig, theirs_significant = their_sig)
-
-  cat(sprintf("  NES correlation: %.4f\n", nes_cor))
-  cat("  Agreement on significance (padj<0.05):\n")
-  print(agree_table)
-
-  gsea_comparison_results[[our_name]] <- list(merged = merged, nes_cor = nes_cor, agree_table = agree_table)
 }
 
-## =========================================================================
-## PART B: DESeq2 comparison (our res_list.rds vs. Supplemental Table S2)
-## =========================================================================
+gsea_summary <- do.call(rbind, gsea_summary)
+write_tsv(gsea_summary, file.path(OUT_COMP, "gsea_vs_S1_summary.tsv"))
+write_tsv(do.call(rbind, gsea_pathways), file.path(OUT_COMP, "gsea_vs_S1_pathways.tsv"))
+log_step("GSEA vs Table S1")
+print(gsea_summary, row.names = FALSE)
 
-res_list <- readRDS("~/binf6430_repro_env/res_list.rds")
+# =============================================================================
+# Part B: DESeq2 vs Table S2
+# =============================================================================
+res_list <- readRDS(file.path(WORK_DIR, "res_list.rds"))
 
-s2_sheet_map <- c(
+s2_sheets <- c(
   PH_14d_vs_intact  = "PH14dOVXvsPHintact",
   PH_4m_vs_intact   = "PH4mOVXvsPHintact",
   POA_14d_vs_intact = "POA14dOVXvsPOAintact",
   POA_4m_vs_intact  = "POA4mOVXvsPOAintact"
 )
+stopifnot(all(s2_sheets %in% excel_sheets(SUPP_S2)))
 
-deseq2_comparison_results <- list()
+deseq2_summary <- list()
 
-for (our_name in names(s2_sheet_map)) {
-  sheet <- s2_sheet_map[[our_name]]
-  theirs <- read_excel("~/binf6430_repro_env/supplement_S2_DESeq2.xlsx", sheet = sheet)
+for (name in names(s2_sheets)) {
+  theirs <- as.data.frame(read_excel(SUPP_S2, sheet = s2_sheets[[name]]))
+  theirs$gene <- sub("\\..*", "", theirs$ensembl)          # drop version for joining
+  ours <- as.data.frame(res_list[[name]])
+  ours$gene <- sub("\\..*", "", rownames(ours))
 
-  # Check whether 'ensembl' carries a version suffix like our rownames do --
-  # printed once so this can be caught rather than silently failing to join.
-  if (our_name == names(s2_sheet_map)[1]) {
-    cat("\nExample 'ensembl' values from S2 (checking for version suffix):\n")
-    print(head(theirs$ensembl))
-    cat("Example rownames from our res_list (same check):\n")
-    print(head(rownames(res_list[[our_name]])))
-  }
+  keep_cols <- intersect(c("gene", "baseMean", "log2FoldChange", "stat", "padj",
+                           "gene_type", "significant"), colnames(theirs))
+  m <- merge(ours[, c("gene", "baseMean", "log2FoldChange", "stat", "padj")],
+             theirs[, keep_cols], by = "gene", suffixes = c("_ours", "_S2"))
+  # merge() only suffixes columns present in both; S2-only columns keep their names.
+  pc <- !is.na(m$gene_type) & m$gene_type == "protein_coding"
 
-  ours <- as.data.frame(res_list[[our_name]])
-  ours$ensembl_bare <- sub("\\..*", "", rownames(ours))  # strip version, just in case
-  theirs$ensembl_bare <- sub("\\..*", "", theirs$ensembl)
+  our_deg <- pc & !is.na(m$padj_ours) & m$padj_ours < ALPHA
+  s2_deg  <- pc & !is.na(m$padj_S2)   & m$padj_S2   < ALPHA
+  has_sig <- "significant" %in% colnames(m)
+  s2_flag <- if (has_sig) pc & tolower(m$significant) == "yes" else rep(NA, nrow(m))
 
-  merged <- merge(
-    ours[, c("ensembl_bare", "log2FoldChange", "stat", "padj")],
-    theirs[, c("ensembl_bare", "log2FoldChange", "stat", "padj", "gene_type")],
-    by = "ensembl_bare", suffixes = c("_ours", "_theirs")
-  )
-  cat(sprintf("\n%s: %d genes matched (ours: %d genes, theirs: %d genes)\n",
-              our_name, nrow(merged), nrow(ours), nrow(theirs)))
-
-  stat_cor   <- cor(merged$stat_ours, merged$stat_theirs, use = "complete.obs")
-  log2fc_cor <- cor(merged$log2FoldChange_ours, merged$log2FoldChange_theirs, use = "complete.obs")
-
-  our_sig   <- merged$padj_ours   < 0.05
-  their_sig <- merged$padj_theirs < 0.05
-  agree_table <- table(ours_significant = our_sig, theirs_significant = their_sig)
-
-  cat(sprintf("  stat correlation:   %.4f\n", stat_cor))
-  cat(sprintf("  log2FC correlation: %.4f\n", log2fc_cor))
-  cat("  Agreement on significance (padj<0.05):\n")
-  print(agree_table)
-
-  deseq2_comparison_results[[our_name]] <- list(
-    merged = merged, stat_cor = stat_cor, log2fc_cor = log2fc_cor, agree_table = agree_table
+  bm_ok <- "baseMean_S2" %in% colnames(m)
+  deseq2_summary[[name]] <- data.frame(
+    contrast                 = name,
+    genes_matched            = nrow(m),
+    baseMean_spearman        = if (bm_ok) cor2(m$baseMean_ours, m$baseMean_S2, "spearman") else NA,
+    stat_spearman            = cor2(m$stat_ours, m$stat_S2, "spearman"),
+    stat_pearson             = cor2(m$stat_ours, m$stat_S2, "pearson"),
+    lfc_spearman             = cor2(m$log2FoldChange_ours, m$log2FoldChange_S2, "spearman"),
+    lfc_pearson              = cor2(m$log2FoldChange_ours, m$log2FoldChange_S2, "pearson"),
+    lfc_pearson_S2bm_ge10    = if (bm_ok) cor2(m$log2FoldChange_ours[m$baseMean_S2 >= 10],
+                                               m$log2FoldChange_S2[m$baseMean_S2 >= 10], "pearson") else NA,
+    pc_stat_spearman         = cor2(m$stat_ours[pc], m$stat_S2[pc], "spearman"),
+    pc_deg_ours              = sum(our_deg),
+    pc_deg_S2_padj           = sum(s2_deg),
+    pc_deg_both_padj         = sum(our_deg & s2_deg),
+    pc_deg_S2_significant    = if (has_sig) sum(s2_flag, na.rm = TRUE) else NA,
+    pc_deg_both_significant  = if (has_sig) sum(our_deg & s2_flag, na.rm = TRUE) else NA
   )
 }
 
-## --- save everything ---
-saveRDS(gsea_comparison_results, "~/binf6430_repro_env/gsea_vs_supplement.rds")
-saveRDS(deseq2_comparison_results, "~/binf6430_repro_env/deseq2_vs_supplement.rds")
-cat("\nSaved gsea_vs_supplement.rds and deseq2_vs_supplement.rds.\n")
+deseq2_summary <- do.call(rbind, deseq2_summary)
+write_tsv(deseq2_summary, file.path(OUT_COMP, "deseq2_vs_S2_summary.tsv"))
+log_step("DESeq2 vs Table S2")
+print(deseq2_summary, row.names = FALSE)
+
+sessionInfo()

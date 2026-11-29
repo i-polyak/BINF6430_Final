@@ -1,88 +1,72 @@
+# =============================================================================
 # 08_heatmap.R
-# BINF 6430 reproducibility project — recreate the Fig 1D-style NES heatmap
-# from our own 33-sample fgsea results (stat ranking).
+# Fig. 1D-style heatmap of Hallmark NES (stat ranking) for the four contrasts,
+# with asterisks for adjusted p-value thresholds.
 #
-# Run as an sbatch job -- see 08_submit_heatmap.sbatch
+# Based on the authors' plotting code (GeneSetEnrichmentAnalysis.Rmd), with two
+# changes:
+#   - Colour scale: theirs, colorRamp2(c(0, 1.25, 2.5), ...), starts at 0, so
+#     every negative NES is drawn in the same colour as NES = 0. A symmetric
+#     scale centred on 0 is used so negative enrichment is visible.
+#   - Axis titles: theirs label the rows "Condition" after transposing the
+#     matrix to pathways-as-rows; titles here match the orientation.
+# The group's presentation figure follows the design agreed in the decision log.
 #
-# Built from the authors' own plotting code (GeneSetEnrichmentAnalysis.Rmd,
-# jcbloom/hypo_menopauseNavarro), with one deliberate correction:
-#   Their colorRamp2(c(0, 1.25, 2.5), c("blue", "white", "red")) only covers
-#   NES = 0 to 2.5. NES is signed (can be negative), and circlize clamps
-#   out-of-range values to the nearest breakpoint color -- so any negative
-#   enrichment in their own heatmap would render as solid blue, visually
-#   identical to NES = 0. That's a real flaw in their own figure, not
-#   something to replicate. This script uses a symmetric diverging scale
-#   centered at 0, sized to the actual range of our NES values, so negative
-#   and positive enrichment are both visible.
+# Inputs:  WORK_DIR/fgsea_results.rds
+# Outputs: results/fgsea/anaita/Heatmap_Mouse_GSEA_Hallmark_33sample.pdf
 #
-#   Their Heatmap() call also labels row_title = "Condition" on a matrix
-#   they had already transposed to pathways-as-rows -- the axis titles don't
-#   match the transposed orientation in their own code. Not replicated here;
-#   labels below match the actual matrix orientation.
+# Submit: sbatch -J an_08_heatmap scripts/anaita/run_r_step.sbatch 08_heatmap.R
+# =============================================================================
+
+source(file.path(Sys.getenv("PROJECT_ROOT", getwd()), "scripts/anaita/config.R"))
 
 suppressPackageStartupMessages({
   library(ComplexHeatmap)
   library(circlize)
 })
 
-fgsea_results <- readRDS("~/binf6430_repro_env/fgsea_results.rds")
+fgsea_results <- readRDS(file.path(WORK_DIR, "fgsea_results.rds"))
+column_labels <- c(PH_14d_vs_intact = "PH 14d", PH_4m_vs_intact = "PH 4m",
+                   POA_14d_vs_intact = "POA 14d", POA_4m_vs_intact = "POA 4m")
 
-comparisons <- c("PH_14d_vs_intact", "PH_4m_vs_intact", "POA_14d_vs_intact", "POA_4m_vs_intact")
-comparison_labels <- c("PH 14d", "PH 4m", "POA 14d", "POA 4m")  # for column headers
-
-# Build the NES and padj matrices: rows = pathways, columns = comparisons.
-# Using the STAT ranking results, since that's the one that approximates
-# the authors' own published figure (see 06_fgsea.R notes: their own
-# log2FC-ranked code does not reproduce their own figure).
+# ---- NES and padj matrices: rows = pathways, columns = contrasts -------------
 pathways <- fgsea_results[[1]]$stat$pathway
-nes_mat  <- matrix(NA, nrow = length(pathways), ncol = length(comparisons),
-                    dimnames = list(pathways, comparison_labels))
-padj_mat <- matrix(NA, nrow = length(pathways), ncol = length(comparisons),
-                    dimnames = list(pathways, comparison_labels))
-
-for (i in seq_along(comparisons)) {
-  res <- fgsea_results[[comparisons[i]]]$stat
+nes  <- matrix(NA_real_, length(pathways), length(column_labels),
+               dimnames = list(pathways, column_labels))
+padj <- nes
+for (name in names(column_labels)) {
+  res <- fgsea_results[[name]]$stat
   res <- res[match(pathways, res$pathway), ]
-  nes_mat[, i]  <- res$NES
-  padj_mat[, i] <- res$padj
+  nes[, column_labels[[name]]]  <- res$NES
+  padj[, column_labels[[name]]] <- res$padj
+}
+rownames(nes) <- rownames(padj) <- gsub("_", " ", sub("^HALLMARK_", "", pathways))
+cat(sprintf("%d pathways x %d contrasts; NES range %.2f to %.2f\n",
+            nrow(nes), ncol(nes), min(nes, na.rm = TRUE), max(nes, na.rm = TRUE)))
+
+# ---- Plot -----------------------------------------------------------------------
+lim     <- max(abs(nes), na.rm = TRUE)
+col_fun <- colorRamp2(c(-lim, 0, lim), c("blue", "white", "red"))
+
+stars <- function(p) {
+  if (is.na(p)) "" else if (p < 0.001) "***" else if (p < 0.01) "**" else if (p < ALPHA) "*" else ""
 }
 
-# Clean up pathway names for display: drop the HALLMARK_ prefix, underscores to spaces
-rownames(nes_mat)  <- gsub("_", " ", sub("^HALLMARK_", "", rownames(nes_mat)))
-rownames(padj_mat) <- rownames(nes_mat)
+ht <- Heatmap(nes,
+              name = "NES", col = col_fun,
+              column_title = "Contrast (vs intact)", row_title = "Hallmark pathway",
+              cluster_rows = FALSE, cluster_columns = FALSE,
+              column_names_rot = 45,
+              row_names_gp = gpar(fontsize = 9), column_names_gp = gpar(fontsize = 10),
+              cell_fun = function(j, i, x, y, w, h, fill) {
+                grid.text(stars(padj[i, j]), x, y, gp = gpar(fontsize = 9))
+              })
 
-cat(sprintf("Matrix: %d pathways x %d comparisons\n", nrow(nes_mat), ncol(nes_mat)))
-cat(sprintf("NES range: %.2f to %.2f\n", min(nes_mat, na.rm = TRUE), max(nes_mat, na.rm = TRUE)))
-
-# Symmetric diverging color scale centered at 0, sized to the actual data --
-# the deliberate fix for the authors' asymmetric, negative-blind scale noted above.
-max_abs_nes <- max(abs(nes_mat), na.rm = TRUE)
-col_fun <- colorRamp2(c(-max_abs_nes, 0, max_abs_nes), c("blue", "white", "red"))
-
-fontsize <- 10
-
-pdf("~/binf6430_repro_env/Heatmap_Mouse_GSEA_Hallmark_33sample.pdf", width = 8, height = 11)
-Heatmap(nes_mat,
-        name = "NES",
-        col = col_fun,
-        column_title = "Comparison",      # matches the matrix's actual columns
-        row_title = "Hallmark Pathway",   # matches the matrix's actual rows
-        column_names_rot = 45,
-        cluster_rows = FALSE,
-        cluster_columns = FALSE,
-        row_names_gp = gpar(fontsize = fontsize),
-        column_names_gp = gpar(fontsize = fontsize),
-        cell_fun = function(j, i, x, y, w, h, fill) {
-          if (!is.na(padj_mat[i, j])) {
-            if (padj_mat[i, j] < 0.001) {
-              grid.text("***", x, y, gp = gpar(fontsize = fontsize))
-            } else if (padj_mat[i, j] < 0.01) {
-              grid.text("**", x, y, gp = gpar(fontsize = fontsize))
-            } else if (padj_mat[i, j] < 0.05) {
-              grid.text("*", x, y, gp = gpar(fontsize = fontsize))
-            }
-          }
-        })
+out_pdf <- file.path(OUT_FGSEA, "Heatmap_Mouse_GSEA_Hallmark_33sample.pdf")
+pdf(out_pdf, width = 8, height = 11)
+draw(ht, column_title = "* padj < 0.05   ** < 0.01   *** < 0.001",
+     column_title_side = "bottom", column_title_gp = gpar(fontsize = 9))
 dev.off()
 
-cat("\nSaved Heatmap_Mouse_GSEA_Hallmark_33sample.pdf\n")
+cat("Saved", out_pdf, "\n")
+sessionInfo()
