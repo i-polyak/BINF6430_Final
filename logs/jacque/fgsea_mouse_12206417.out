@@ -1,0 +1,1332 @@
+== Run record
+Fri Nov 27 08:37:43 PM EST 2026
+host: c3014   job: 12206417   name: fgsea_mouse
+PROJECT_ROOT=/scratch/caldwell.ja/final_project/src/BINF6430_Final
+DATA_ROOT=/scratch/caldwell.ja/final_project
+R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+QUANT_DIR=/scratch/caldwell.ja/final_project/kallisto/quant
+OUT_DIR=/scratch/caldwell.ja/final_project/results_r441
+git commit: 0d85b4e940c85de1a88848f894c025cb15280897
+uncommitted changes in scripts/jacque (blank = none):
+Currently Loaded Modulefiles:
+ 1) explorer/1.0   2) R/4.4.1  
+Rscript: /shared/EL9/explorer/R/4.4.1/bin/Rscript
+Rscript (R) version 4.4.1 (2024-06-14)
+libPaths:
+  /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+  /shared/EL9/explorer/R/4.4.1/lib64/R/library
+== End run record
+Run: matched sv1 stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.21% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.22% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.22% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.29% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.31% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( matched sv1 stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.900            92       15         4        4
+   PH_4mOVX_vs_14dOVX        0.960            90       22        19       15
+   PH_4mOVX_vs_intact        0.973            94       31        25       24
+ POA_14dOVX_vs_intact        0.777            84        4        10        4
+  POA_4mOVX_vs_14dOVX        0.507            64       19         4        2
+  POA_4mOVX_vs_intact        0.851            78       23        16       13
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: matched sv1 lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.21% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.23% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.23% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.3% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.31% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( matched sv1 lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.726            78        0         4        0
+   PH_4mOVX_vs_14dOVX        0.844            86        0        19        0
+   PH_4mOVX_vs_intact        0.885            84        0        25        0
+ POA_14dOVX_vs_intact        0.331            68        0        10        0
+  POA_4mOVX_vs_14dOVX        0.535            66        0         4        0
+  POA_4mOVX_vs_intact        0.822            84        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: matched none stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.22% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.28% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.29% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.35% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( matched none stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.869            88       14         4        4
+   PH_4mOVX_vs_14dOVX        0.980            94       22        19       16
+   PH_4mOVX_vs_intact        0.958            96       27        25       23
+ POA_14dOVX_vs_intact        0.638            72        6        10        4
+  POA_4mOVX_vs_14dOVX        0.869            86        4         4        4
+  POA_4mOVX_vs_intact        0.708            74       15        16       11
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: matched none lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.23% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.28% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.28% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.35% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( matched none lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.709            78        0         4        0
+   PH_4mOVX_vs_14dOVX        0.874            90        0        19        0
+   PH_4mOVX_vs_intact        0.858            82        2        25        2
+ POA_14dOVX_vs_intact        0.397            72        0        10        0
+  POA_4mOVX_vs_14dOVX        0.472            62        0         4        0
+  POA_4mOVX_vs_intact        0.644            72        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: matched batch stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.21% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.27% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.32% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( matched batch stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.859            82       13         4        4
+   PH_4mOVX_vs_14dOVX        0.969            90       23        19       17
+   PH_4mOVX_vs_intact        0.957            92       32        25       25
+ POA_14dOVX_vs_intact        0.663            70        8        10        5
+  POA_4mOVX_vs_14dOVX        0.828            84        4         4        4
+  POA_4mOVX_vs_intact        0.714            78       16        16       12
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: matched batch lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.21% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.27% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.33% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( matched batch lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.719            76        0         4        0
+   PH_4mOVX_vs_14dOVX        0.862            88        0        19        0
+   PH_4mOVX_vs_intact        0.873            84        0        25        0
+ POA_14dOVX_vs_intact        0.358            68        0        10        0
+  POA_4mOVX_vs_14dOVX        0.573            68        0         4        0
+  POA_4mOVX_vs_intact        0.644            68        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: allGEO sv1 stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.31% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.3% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.24% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.24% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.36% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.33% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( allGEO sv1 stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.600            60        5         4        3
+   PH_4mOVX_vs_14dOVX        0.815            88       23        19       13
+   PH_4mOVX_vs_intact        0.958            92       28        25       24
+ POA_14dOVX_vs_intact        0.653            70        9        10        7
+  POA_4mOVX_vs_14dOVX        0.696            78        8         4        3
+  POA_4mOVX_vs_intact        0.847            82       16        16       12
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: allGEO sv1 lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.3% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.3% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.24% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.24% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.36% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.32% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( allGEO sv1 lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.474            64        0         4        0
+   PH_4mOVX_vs_14dOVX        0.593            68        0        19        0
+   PH_4mOVX_vs_intact        0.873            82        0        25        0
+ POA_14dOVX_vs_intact        0.263            64        0        10        0
+  POA_4mOVX_vs_14dOVX        0.462            70        0         4        0
+  POA_4mOVX_vs_intact        0.719            78        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: allGEO none stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.37% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.32% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.33% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.3% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.45% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( allGEO none stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.492            64        5         4        3
+   PH_4mOVX_vs_14dOVX        0.823            88       22        19       13
+   PH_4mOVX_vs_intact        0.953            92       27        25       24
+ POA_14dOVX_vs_intact        0.681            72        7        10        6
+  POA_4mOVX_vs_14dOVX        0.872            86        5         4        4
+  POA_4mOVX_vs_intact        0.762            78       17        16       12
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: allGEO none lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.37% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.32% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.33% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.31% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.44% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( allGEO none lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.546            66        0         4        0
+   PH_4mOVX_vs_14dOVX        0.766            80        0        19        0
+   PH_4mOVX_vs_intact        0.832            80        2        25        2
+ POA_14dOVX_vs_intact        0.350            66        0        10        0
+  POA_4mOVX_vs_14dOVX        0.476            62        0         4        0
+  POA_4mOVX_vs_intact        0.675            70        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: allGEO batch stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.36% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.31% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.27% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.43% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( allGEO batch stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.467            66        6         4        3
+   PH_4mOVX_vs_14dOVX        0.766            84       22        19       12
+   PH_4mOVX_vs_intact        0.959            90       26        25       24
+ POA_14dOVX_vs_intact        0.693            78        9        10        6
+  POA_4mOVX_vs_14dOVX        0.858            86        5         4        4
+  POA_4mOVX_vs_intact        0.743            74       17        16       13
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: allGEO batch lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.37% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.31% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.27% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.42% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.4% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( allGEO batch lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.547            62        0         4        0
+   PH_4mOVX_vs_14dOVX        0.796            82        0        19        0
+   PH_4mOVX_vs_intact        0.832            80        2        25        2
+ POA_14dOVX_vs_intact        0.371            70        0        10        0
+  POA_4mOVX_vs_14dOVX        0.545            66        0         4        0
+  POA_4mOVX_vs_intact        0.651            70        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: authorsSV1 sv1 stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.2% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.22% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.22% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.3% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.31% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( authorsSV1 sv1 stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.888            88        9         4        4
+   PH_4mOVX_vs_14dOVX        0.975            92       21        19       17
+   PH_4mOVX_vs_intact        0.966            94       31        25       23
+ POA_14dOVX_vs_intact        0.919            88       10        10        8
+  POA_4mOVX_vs_14dOVX        0.925            86        4         4        4
+  POA_4mOVX_vs_intact        0.944            88       19        16       15
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: authorsSV1 sv1 lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.2% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.21% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.23% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.29% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.3% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( authorsSV1 sv1 lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.737            78        0         4        0
+   PH_4mOVX_vs_14dOVX        0.861            86        0        19        0
+   PH_4mOVX_vs_intact        0.893            84        0        25        0
+ POA_14dOVX_vs_intact        0.433            68        0        10        0
+  POA_4mOVX_vs_14dOVX        0.550            72        0         4        0
+  POA_4mOVX_vs_intact        0.772            80        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: paperS2 lfc | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.32% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.24% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.34% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.27% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( paperS2 lfc ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.599            70        0         4        0
+   PH_4mOVX_vs_14dOVX        0.795            82        0        19        0
+   PH_4mOVX_vs_intact        0.812            82        0        25        0
+ POA_14dOVX_vs_intact        0.427            68        0        10        0
+  POA_4mOVX_vs_14dOVX        0.547            74        0         4        0
+  POA_4mOVX_vs_intact        0.752            80        0        16        0
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: paperS2 stat | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.29% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.24% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.35% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.28% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( paperS2 stat ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.460            64        5         4        3
+   PH_4mOVX_vs_14dOVX        0.789            84       20        19       13
+   PH_4mOVX_vs_intact        0.974            96       27        25       24
+ POA_14dOVX_vs_intact        0.935            90       11        10        9
+  POA_4mOVX_vs_14dOVX        0.943            88        4         4        3
+  POA_4mOVX_vs_intact        0.971            92       14        16       14
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: paperS2 lfc_bm10 | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 11 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 11 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 11 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 11 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 11 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 11 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( paperS2 lfc_bm10 ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.558            64        0         4        0
+   PH_4mOVX_vs_14dOVX        0.829            84       10        19        9
+   PH_4mOVX_vs_intact        0.901            90       11        25       11
+ POA_14dOVX_vs_intact        0.684            72        0        10        0
+  POA_4mOVX_vs_14dOVX        0.689            76        0         4        0
+  POA_4mOVX_vs_intact        0.910            82        2        16        2
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2
+Run: paperS2 signp | gene sets: 50 
+PH_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_14dOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_intact : dropped 18 duplicate gene-symbol entries
+PH_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+POA_4mOVX_vs_14dOVX : dropped 18 duplicate gene-symbol entries
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.32% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.26% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+3: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.25% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+4: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.24% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+5: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.35% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+6: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.27% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+Pathway name map: max edit distance 8 | names with distance > 0: 10 
+
+GSEA comparison to Table S1 ( paperS2 signp ):
+             contrast NES_spearman same_sign_pct sig_ours sig_paper sig_both
+  PH_14dOVX_vs_intact        0.530            70        4         4        3
+   PH_4mOVX_vs_14dOVX        0.810            86       17        19       13
+   PH_4mOVX_vs_intact        0.977            98       24        25       22
+ POA_14dOVX_vs_intact        0.922            90        6        10        6
+  POA_4mOVX_vs_14dOVX        0.882            84        2         4        2
+  POA_4mOVX_vs_intact        0.965            88       11        16       11
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5      data.table_1.17.0 fgsea_1.32.4     
+
+loaded via a namespace (and not attached):
+ [1] R6_2.6.1            codetools_0.2-20    fastmatch_1.1-6    
+ [4] cellranger_1.1.0    Matrix_1.7-0        lattice_0.22-6     
+ [7] magrittr_2.0.3      gtable_0.3.6        glue_1.8.0         
+[10] tibble_3.2.1        parallel_4.4.1      pkgconfig_2.0.3    
+[13] lifecycle_1.0.4     ggplot2_3.5.1       cli_3.6.4          
+[16] scales_1.3.0        vctrs_0.6.5         grid_4.4.1         
+[19] compiler_4.4.1      tools_4.4.1         pillar_1.10.1      
+[22] munsell_0.5.1       cowplot_1.1.3       Rcpp_1.0.14        
+[25] colorspace_2.1-1    rlang_1.1.5         BiocParallel_1.40.2

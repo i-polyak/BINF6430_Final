@@ -1,12 +1,21 @@
+# Compare one DESeq2 run against the paper's Table S2 (gene-level agreement and DEG overlap).
+# Usage (via compare_to_paper.sh):  Rscript scripts/jacque/compare_to_paper.R <set> <design>
+# Paths come from environment variables set in env_r441.sh.
+
 suppressPackageStartupMessages(library(readxl))
 
 args <- commandArgs(trailingOnly = TRUE)
 set_name    <- if (length(args) > 0) args[1] else "matched"
 design_name <- if (length(args) > 1) args[2] else "sv1"
+run         <- paste0("DE_", set_name, "_", design_name)
 
-proj  <- "/scratch/caldwell.ja/final_project"
-indir <- file.path(proj, "results", paste0("DE_", set_name, "_", design_name))
-xl    <- file.path(proj, "paper", "jci.insight.207270.sdt2.xlsx")
+proj <- Sys.getenv("PROJECT_ROOT")
+data <- Sys.getenv("DATA_ROOT")
+stopifnot(nzchar(proj), nzchar(data))
+indir   <- file.path(proj, "results/deseq2/jacque/r441", run)
+compdir <- file.path(proj, "results/comparisons/jacque/r441", run)
+dir.create(compdir, recursive = TRUE, showWarnings = FALSE)
+xl <- file.path(data, "paper", "jci.insight.207270.sdt2.xlsx")
 
 sheet_map <- c(PH_14dOVX_vs_intact  = "PH14dOVXvsPHintact",
                PH_4mOVX_vs_intact   = "PH4mOVXvsPHintact",
@@ -50,5 +59,8 @@ for (nm in names(sheet_map)) {
 
 cat("Sample set:", set_name, "| design:", design_name, "\n")
 print(summ, row.names = FALSE)
-write.table(summ, file.path(indir, "comparison_to_paper.txt"),
+write.table(summ, file.path(compdir, "comparison_to_paper.txt"),
             sep = "\t", quote = FALSE, row.names = FALSE)
+
+cat("\n== sessionInfo\n")
+print(sessionInfo())

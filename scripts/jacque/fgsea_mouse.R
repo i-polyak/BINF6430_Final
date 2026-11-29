@@ -1,3 +1,9 @@
+# Hallmark GSEA (fgsea) on one DESeq2 run, or on the authors' Table S2; compare to Table S1.
+# Usage (via fgsea_mouse.sh):  Rscript scripts/jacque/fgsea_mouse.R <set> <design> <rank>
+#   set:    matched | allGEO | authorsSV1 | paperS2   (design ignored for paperS2)
+#   rank:   lfc | stat | lfc_bm10 | signp
+# Paths come from environment variables set in env_r441.sh.
+
 suppressPackageStartupMessages({
   library(fgsea)
   library(data.table)
@@ -5,22 +11,26 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-set_name    <- if (length(args) > 0) args[1] else "matched"   # "matched", "allGEO", or "paperS2"
-design_name <- if (length(args) > 1) args[2] else "sv1"       # ignored for paperS2
-rank_by     <- if (length(args) > 2) args[3] else "lfc"       # "lfc", "stat", "lfc_bm10", "signp"
+set_name    <- if (length(args) > 0) args[1] else "matched"
+design_name <- if (length(args) > 1) args[2] else "sv1"
+rank_by     <- if (length(args) > 2) args[3] else "lfc"
 
-proj     <- "/scratch/caldwell.ja/final_project"
-paperdir <- file.path(proj, "paper")
+proj <- Sys.getenv("PROJECT_ROOT")
+data <- Sys.getenv("DATA_ROOT")
+stopifnot(nzchar(proj), nzchar(data))
+paperdir <- file.path(data, "paper")
 gmt_file <- file.path(paperdir, "mh.all.v2023.1.Mm.symbols.gmt")
 s1_file  <- file.path(paperdir, "jci.insight.207270.sdt1.xlsx")
 s2_file  <- file.path(paperdir, "jci.insight.207270.sdt2.xlsx")
+gsea_root <- file.path(proj, "results/fgsea/jacque/r441")
 
 if (set_name == "paperS2") {
-  outdir    <- file.path(proj, "results", paste0("GSEA_paperS2_", rank_by))
+  outdir    <- file.path(gsea_root, "paperS2", rank_by)
   run_label <- paste("paperS2", rank_by)
 } else {
-  indir     <- file.path(proj, "results", paste0("DE_", set_name, "_", design_name))
-  outdir    <- file.path(indir, paste0("GSEA_", rank_by))
+  run       <- paste0("DE_", set_name, "_", design_name)
+  indir     <- file.path(proj, "results/deseq2/jacque/r441", run)
+  outdir    <- file.path(gsea_root, run, paste0("GSEA_", rank_by))
   run_label <- paste(set_name, design_name, rank_by)
 }
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
@@ -51,8 +61,16 @@ for (nm in names(contrasts)) {
                   stat     = de$stat,
                   lfc_bm10 = ifelse(de$baseMean >= 10, de$log2FoldChange, NA),
                   signp    = sign(de$log2FoldChange) * -log10(de$pvalue))
+#  keep  <- !is.na(score) & is.finite(score)
+#  ranks <- sort(setNames(score[keep], de$gene_name[keep]), decreasing = TRUE)
   keep  <- !is.na(score) & is.finite(score)
-  ranks <- sort(setNames(score[keep], de$gene_name[keep]), decreasing = TRUE)
+  sc    <- score[keep]
+  gn    <- de$gene_name[keep]
+  # fgsea 1.32 rejects duplicate names: keep the entry with the largest |score| per symbol
+  o     <- order(-abs(sc))
+  dup   <- duplicated(gn[o])
+  ranks <- sort(setNames(sc[o][!dup], gn[o][!dup]), decreasing = TRUE)
+  cat(nm, ": dropped", sum(dup), "duplicate gene-symbol entries\n")
 
   set.seed(6430)
   res <- fgsea(pathways = pathways, stats = ranks,
@@ -79,6 +97,11 @@ pmap <- data.frame(Pathway = paper_names,
                    pathway = paste0("HALLMARK_", gmt_names[best]),
                    edit_distance = d[cbind(seq_along(paper_names), best)])
 if (any(duplicated(pmap$pathway))) cat("WARNING: two paper names matched the same gene set\n")
+
+# record the name mapping so it can be checked (Marcus: adist always finds *some* match)
+fwrite(pmap[order(-pmap$edit_distance), ], file.path(outdir, "pathway_name_map.txt"), sep = "\t")
+cat("Pathway name map: max edit distance", max(pmap$edit_distance),
+    "| names with distance > 0:", sum(pmap$edit_distance > 0), "\n")
 
 lab <- function(nm) {
   p <- strsplit(nm, "_")[[1]]
@@ -109,3 +132,5 @@ print(summ, row.names = FALSE)
 write.table(summ, file.path(outdir, "GSEA_comparison_summary.txt"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
+cat("\n== sessionInfo\n")
+print(sessionInfo())

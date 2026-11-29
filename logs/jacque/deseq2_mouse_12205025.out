@@ -1,0 +1,571 @@
+== Run record
+Fri Nov 27 07:32:44 PM EST 2026
+host: c3014   job: 12205025   name: deseq2_mouse
+PROJECT_ROOT=/scratch/caldwell.ja/final_project/src/BINF6430_Final
+DATA_ROOT=/scratch/caldwell.ja/final_project
+R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+QUANT_DIR=/scratch/caldwell.ja/final_project/kallisto/quant
+OUT_DIR=/scratch/caldwell.ja/final_project/results_r441
+git commit: a8dfe2d7d6a3f1a98b6071ff6af903c008142ff9
+uncommitted changes in scripts/jacque (blank = none):
+Currently Loaded Modulefiles:
+ 1) explorer/1.0   2) R/4.4.1  
+Rscript: /shared/EL9/explorer/R/4.4.1/bin/Rscript
+Rscript (R) version 4.4.1 (2024-06-14)
+libPaths:
+  /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+  /shared/EL9/explorer/R/4.4.1/lib64/R/library
+== End run record
+Sample set: matched | design: ~SV1 + condition | 30 samples
+using counts and average transcript lengths from tximport
+Genes after filter: 42165 
+estimating size factors
+using 'avgTxLength' from assays(dds), correcting for library size
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+
+             contrast DEGs_all DEGs_protein_coding paper_protein_coding
+  PH_14dOVX_vs_intact       92                  17                   13
+   PH_4mOVX_vs_intact      174                  58                   82
+ POA_14dOVX_vs_intact      101                  24                   14
+  POA_4mOVX_vs_intact      113                  42                   70
+   PH_4mOVX_vs_14dOVX       64                  23                   NA
+  POA_4mOVX_vs_14dOVX       94                  29                   NA
+
+Low-count audit:
+             contrast NA_pvalues DEGs_all DEGs_baseMean_lt5 DEGs_baseMean_lt1
+  PH_14dOVX_vs_intact          0       92                76                62
+   PH_4mOVX_vs_intact          0      174               111                88
+ POA_14dOVX_vs_intact          0      101                79                69
+  POA_4mOVX_vs_intact          0      113                64                56
+   PH_4mOVX_vs_14dOVX          0       64                36                24
+  POA_4mOVX_vs_14dOVX          0       94                70                56
+ DEGs_pc DEGs_pc_baseMean_lt5 median_top_share
+      17                    9            0.267
+      58                   15            0.267
+      24                   13            0.341
+      42                   12            0.282
+      23                    3            0.259
+      29                   12            0.348
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DESeq2_1.46.0               SummarizedExperiment_1.36.0
+ [3] Biobase_2.66.0              MatrixGenerics_1.18.1      
+ [5] matrixStats_1.5.0           GenomicRanges_1.58.0       
+ [7] GenomeInfoDb_1.42.3         IRanges_2.40.1             
+ [9] S4Vectors_0.44.0            BiocGenerics_0.52.0        
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-0            gtable_0.3.6            jsonlite_2.0.0         
+ [4] compiler_4.4.1          crayon_1.5.3            Rcpp_1.0.14            
+ [7] parallel_4.4.1          scales_1.3.0            BiocParallel_1.40.2    
+[10] lattice_0.22-6          ggplot2_3.5.1           R6_2.6.1               
+[13] XVector_0.46.0          S4Arrays_1.6.0          tibble_3.2.1           
+[16] DelayedArray_0.32.0     munsell_0.5.1           GenomeInfoDbData_1.2.13
+[19] pillar_1.10.1           rlang_1.1.5             SparseArray_1.6.2      
+[22] cli_3.6.4               magrittr_2.0.3          zlibbioc_1.52.0        
+[25] locfit_1.5-9.12         grid_4.4.1              lifecycle_1.0.4        
+[28] vctrs_0.6.5             glue_1.8.0              codetools_0.2-20       
+[31] abind_1.4-8             colorspace_2.1-1        httr_1.4.7             
+[34] pkgconfig_2.0.3         tools_4.4.1             UCSC.utils_1.2.0       
+Sample set: matched | design: ~condition | 30 samples
+using counts and average transcript lengths from tximport
+Genes after filter: 42165 
+estimating size factors
+using 'avgTxLength' from assays(dds), correcting for library size
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+
+             contrast DEGs_all DEGs_protein_coding paper_protein_coding
+  PH_14dOVX_vs_intact        2                   2                   13
+   PH_4mOVX_vs_intact       36                  28                   82
+ POA_14dOVX_vs_intact       13                   7                   14
+  POA_4mOVX_vs_intact       34                  25                   70
+   PH_4mOVX_vs_14dOVX       16                   9                   NA
+  POA_4mOVX_vs_14dOVX       12                  11                   NA
+
+Low-count audit:
+             contrast NA_pvalues DEGs_all DEGs_baseMean_lt5 DEGs_baseMean_lt1
+  PH_14dOVX_vs_intact         31        2                 0                 0
+   PH_4mOVX_vs_intact         31       36                 0                 0
+ POA_14dOVX_vs_intact         31       13                 1                 0
+  POA_4mOVX_vs_intact         31       34                 0                 0
+   PH_4mOVX_vs_14dOVX         31       16                 0                 0
+  POA_4mOVX_vs_14dOVX         31       12                 1                 0
+ DEGs_pc DEGs_pc_baseMean_lt5 median_top_share
+       2                    0            0.104
+      28                    0            0.084
+       7                    1            0.186
+      25                    0            0.073
+       9                    0            0.061
+      11                    1            0.151
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DESeq2_1.46.0               SummarizedExperiment_1.36.0
+ [3] Biobase_2.66.0              MatrixGenerics_1.18.1      
+ [5] matrixStats_1.5.0           GenomicRanges_1.58.0       
+ [7] GenomeInfoDb_1.42.3         IRanges_2.40.1             
+ [9] S4Vectors_0.44.0            BiocGenerics_0.52.0        
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-0            gtable_0.3.6            jsonlite_2.0.0         
+ [4] compiler_4.4.1          crayon_1.5.3            Rcpp_1.0.14            
+ [7] parallel_4.4.1          scales_1.3.0            BiocParallel_1.40.2    
+[10] lattice_0.22-6          ggplot2_3.5.1           R6_2.6.1               
+[13] XVector_0.46.0          S4Arrays_1.6.0          tibble_3.2.1           
+[16] DelayedArray_0.32.0     munsell_0.5.1           GenomeInfoDbData_1.2.13
+[19] pillar_1.10.1           rlang_1.1.5             SparseArray_1.6.2      
+[22] cli_3.6.4               magrittr_2.0.3          zlibbioc_1.52.0        
+[25] locfit_1.5-9.12         grid_4.4.1              lifecycle_1.0.4        
+[28] vctrs_0.6.5             glue_1.8.0              codetools_0.2-20       
+[31] abind_1.4-8             colorspace_2.1-1        httr_1.4.7             
+[34] pkgconfig_2.0.3         tools_4.4.1             UCSC.utils_1.2.0       
+Sample set: matched | design: ~batch + condition | 30 samples
+using counts and average transcript lengths from tximport
+Genes after filter: 42165 
+estimating size factors
+using 'avgTxLength' from assays(dds), correcting for library size
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+
+             contrast DEGs_all DEGs_protein_coding paper_protein_coding
+  PH_14dOVX_vs_intact        2                   2                   13
+   PH_4mOVX_vs_intact       52                  44                   82
+ POA_14dOVX_vs_intact        9                   5                   14
+  POA_4mOVX_vs_intact       50                  42                   70
+   PH_4mOVX_vs_14dOVX       34                  26                   NA
+  POA_4mOVX_vs_14dOVX       20                  18                   NA
+
+Low-count audit:
+             contrast NA_pvalues DEGs_all DEGs_baseMean_lt5 DEGs_baseMean_lt1
+  PH_14dOVX_vs_intact         37        2                 0                 0
+   PH_4mOVX_vs_intact         37       52                 0                 0
+ POA_14dOVX_vs_intact         37        9                 1                 1
+  POA_4mOVX_vs_intact         37       50                 0                 0
+   PH_4mOVX_vs_14dOVX         37       34                 1                 0
+  POA_4mOVX_vs_14dOVX         37       20                 2                 0
+ DEGs_pc DEGs_pc_baseMean_lt5 median_top_share
+       2                    0            0.104
+      44                    0            0.063
+       5                    0            0.167
+      42                    0            0.064
+      26                    0            0.061
+      18                    1            0.078
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DESeq2_1.46.0               SummarizedExperiment_1.36.0
+ [3] Biobase_2.66.0              MatrixGenerics_1.18.1      
+ [5] matrixStats_1.5.0           GenomicRanges_1.58.0       
+ [7] GenomeInfoDb_1.42.3         IRanges_2.40.1             
+ [9] S4Vectors_0.44.0            BiocGenerics_0.52.0        
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-0            gtable_0.3.6            jsonlite_2.0.0         
+ [4] compiler_4.4.1          crayon_1.5.3            Rcpp_1.0.14            
+ [7] parallel_4.4.1          scales_1.3.0            BiocParallel_1.40.2    
+[10] lattice_0.22-6          ggplot2_3.5.1           R6_2.6.1               
+[13] XVector_0.46.0          S4Arrays_1.6.0          tibble_3.2.1           
+[16] DelayedArray_0.32.0     munsell_0.5.1           GenomeInfoDbData_1.2.13
+[19] pillar_1.10.1           rlang_1.1.5             SparseArray_1.6.2      
+[22] cli_3.6.4               magrittr_2.0.3          zlibbioc_1.52.0        
+[25] locfit_1.5-9.12         grid_4.4.1              lifecycle_1.0.4        
+[28] vctrs_0.6.5             glue_1.8.0              codetools_0.2-20       
+[31] abind_1.4-8             colorspace_2.1-1        httr_1.4.7             
+[34] pkgconfig_2.0.3         tools_4.4.1             UCSC.utils_1.2.0       
+Sample set: allGEO | design: ~SV1 + condition | 33 samples
+using counts and average transcript lengths from tximport
+Genes after filter: 42559 
+estimating size factors
+using 'avgTxLength' from assays(dds), correcting for library size
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+
+             contrast DEGs_all DEGs_protein_coding paper_protein_coding
+  PH_14dOVX_vs_intact      103                  23                   13
+   PH_4mOVX_vs_intact      235                  78                   82
+ POA_14dOVX_vs_intact      147                  37                   14
+  POA_4mOVX_vs_intact      155                  57                   70
+   PH_4mOVX_vs_14dOVX      137                  41                   NA
+  POA_4mOVX_vs_14dOVX      123                  30                   NA
+
+Low-count audit:
+             contrast NA_pvalues DEGs_all DEGs_baseMean_lt5 DEGs_baseMean_lt1
+  PH_14dOVX_vs_intact          0      103                87                66
+   PH_4mOVX_vs_intact          0      235               158               124
+ POA_14dOVX_vs_intact          0      147               112                94
+  POA_4mOVX_vs_intact          0      155                98                88
+   PH_4mOVX_vs_14dOVX          0      137                87                68
+  POA_4mOVX_vs_14dOVX          0      123                97                82
+ DEGs_pc DEGs_pc_baseMean_lt5 median_top_share
+      23                   13            0.297
+      78                   22            0.311
+      37                   19            0.463
+      57                   21            0.362
+      41                    9            0.322
+      30                   15            0.436
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DESeq2_1.46.0               SummarizedExperiment_1.36.0
+ [3] Biobase_2.66.0              MatrixGenerics_1.18.1      
+ [5] matrixStats_1.5.0           GenomicRanges_1.58.0       
+ [7] GenomeInfoDb_1.42.3         IRanges_2.40.1             
+ [9] S4Vectors_0.44.0            BiocGenerics_0.52.0        
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-0            gtable_0.3.6            jsonlite_2.0.0         
+ [4] compiler_4.4.1          crayon_1.5.3            Rcpp_1.0.14            
+ [7] parallel_4.4.1          scales_1.3.0            BiocParallel_1.40.2    
+[10] lattice_0.22-6          ggplot2_3.5.1           R6_2.6.1               
+[13] XVector_0.46.0          S4Arrays_1.6.0          tibble_3.2.1           
+[16] DelayedArray_0.32.0     munsell_0.5.1           GenomeInfoDbData_1.2.13
+[19] pillar_1.10.1           rlang_1.1.5             SparseArray_1.6.2      
+[22] cli_3.6.4               magrittr_2.0.3          zlibbioc_1.52.0        
+[25] locfit_1.5-9.12         grid_4.4.1              lifecycle_1.0.4        
+[28] vctrs_0.6.5             glue_1.8.0              codetools_0.2-20       
+[31] abind_1.4-8             colorspace_2.1-1        httr_1.4.7             
+[34] pkgconfig_2.0.3         tools_4.4.1             UCSC.utils_1.2.0       
+Sample set: allGEO | design: ~condition | 33 samples
+using counts and average transcript lengths from tximport
+Genes after filter: 42559 
+estimating size factors
+using 'avgTxLength' from assays(dds), correcting for library size
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+
+             contrast DEGs_all DEGs_protein_coding paper_protein_coding
+  PH_14dOVX_vs_intact        2                   2                   13
+   PH_4mOVX_vs_intact       35                  30                   82
+ POA_14dOVX_vs_intact       11                   7                   14
+  POA_4mOVX_vs_intact       40                  31                   70
+   PH_4mOVX_vs_14dOVX       31                  21                   NA
+  POA_4mOVX_vs_14dOVX        9                   6                   NA
+
+Low-count audit:
+             contrast NA_pvalues DEGs_all DEGs_baseMean_lt5 DEGs_baseMean_lt1
+  PH_14dOVX_vs_intact         72        2                 0                 0
+   PH_4mOVX_vs_intact         72       35                 0                 0
+ POA_14dOVX_vs_intact         72       11                 1                 0
+  POA_4mOVX_vs_intact         72       40                 0                 0
+   PH_4mOVX_vs_14dOVX         72       31                 0                 0
+  POA_4mOVX_vs_14dOVX         72        9                 1                 0
+ DEGs_pc DEGs_pc_baseMean_lt5 median_top_share
+       2                    0            0.238
+      30                    0            0.065
+       7                    1            0.320
+      31                    0            0.073
+      21                    0            0.063
+       6                    1            0.395
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DESeq2_1.46.0               SummarizedExperiment_1.36.0
+ [3] Biobase_2.66.0              MatrixGenerics_1.18.1      
+ [5] matrixStats_1.5.0           GenomicRanges_1.58.0       
+ [7] GenomeInfoDb_1.42.3         IRanges_2.40.1             
+ [9] S4Vectors_0.44.0            BiocGenerics_0.52.0        
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-0            gtable_0.3.6            jsonlite_2.0.0         
+ [4] compiler_4.4.1          crayon_1.5.3            Rcpp_1.0.14            
+ [7] parallel_4.4.1          scales_1.3.0            BiocParallel_1.40.2    
+[10] lattice_0.22-6          ggplot2_3.5.1           R6_2.6.1               
+[13] XVector_0.46.0          S4Arrays_1.6.0          tibble_3.2.1           
+[16] DelayedArray_0.32.0     munsell_0.5.1           GenomeInfoDbData_1.2.13
+[19] pillar_1.10.1           rlang_1.1.5             SparseArray_1.6.2      
+[22] cli_3.6.4               magrittr_2.0.3          zlibbioc_1.52.0        
+[25] locfit_1.5-9.12         grid_4.4.1              lifecycle_1.0.4        
+[28] vctrs_0.6.5             glue_1.8.0              codetools_0.2-20       
+[31] abind_1.4-8             colorspace_2.1-1        httr_1.4.7             
+[34] pkgconfig_2.0.3         tools_4.4.1             UCSC.utils_1.2.0       
+Sample set: allGEO | design: ~batch + condition | 33 samples
+using counts and average transcript lengths from tximport
+Genes after filter: 42559 
+estimating size factors
+using 'avgTxLength' from assays(dds), correcting for library size
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+
+             contrast DEGs_all DEGs_protein_coding paper_protein_coding
+  PH_14dOVX_vs_intact        4                   4                   13
+   PH_4mOVX_vs_intact       52                  47                   82
+ POA_14dOVX_vs_intact       12                   8                   14
+  POA_4mOVX_vs_intact       53                  43                   70
+   PH_4mOVX_vs_14dOVX       62                  47                   NA
+  POA_4mOVX_vs_14dOVX       16                  14                   NA
+
+Low-count audit:
+             contrast NA_pvalues DEGs_all DEGs_baseMean_lt5 DEGs_baseMean_lt1
+  PH_14dOVX_vs_intact         88        4                 0                 0
+   PH_4mOVX_vs_intact         88       52                 1                 0
+ POA_14dOVX_vs_intact         88       12                 2                 0
+  POA_4mOVX_vs_intact         88       53                 0                 0
+   PH_4mOVX_vs_14dOVX         88       62                 1                 0
+  POA_4mOVX_vs_14dOVX         88       16                 2                 0
+ DEGs_pc DEGs_pc_baseMean_lt5 median_top_share
+       4                    0            0.235
+      47                    0            0.058
+       8                    1            0.228
+      43                    0            0.066
+      47                    0            0.062
+      14                    1            0.078
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DESeq2_1.46.0               SummarizedExperiment_1.36.0
+ [3] Biobase_2.66.0              MatrixGenerics_1.18.1      
+ [5] matrixStats_1.5.0           GenomicRanges_1.58.0       
+ [7] GenomeInfoDb_1.42.3         IRanges_2.40.1             
+ [9] S4Vectors_0.44.0            BiocGenerics_0.52.0        
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-0            gtable_0.3.6            jsonlite_2.0.0         
+ [4] compiler_4.4.1          crayon_1.5.3            Rcpp_1.0.14            
+ [7] parallel_4.4.1          scales_1.3.0            BiocParallel_1.40.2    
+[10] lattice_0.22-6          ggplot2_3.5.1           R6_2.6.1               
+[13] XVector_0.46.0          S4Arrays_1.6.0          tibble_3.2.1           
+[16] DelayedArray_0.32.0     munsell_0.5.1           GenomeInfoDbData_1.2.13
+[19] pillar_1.10.1           rlang_1.1.5             SparseArray_1.6.2      
+[22] cli_3.6.4               magrittr_2.0.3          zlibbioc_1.52.0        
+[25] locfit_1.5-9.12         grid_4.4.1              lifecycle_1.0.4        
+[28] vctrs_0.6.5             glue_1.8.0              codetools_0.2-20       
+[31] abind_1.4-8             colorspace_2.1-1        httr_1.4.7             
+[34] pkgconfig_2.0.3         tools_4.4.1             UCSC.utils_1.2.0       
+Sample set: authorsSV1 | design: ~SV1 + condition | 30 samples
+using counts and average transcript lengths from tximport
+Genes after filter: 42165 
+estimating size factors
+using 'avgTxLength' from assays(dds), correcting for library size
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+
+             contrast DEGs_all DEGs_protein_coding paper_protein_coding
+  PH_14dOVX_vs_intact       87                  23                   13
+   PH_4mOVX_vs_intact      180                  75                   82
+ POA_14dOVX_vs_intact      100                  30                   14
+  POA_4mOVX_vs_intact      132                  55                   70
+   PH_4mOVX_vs_14dOVX       95                  30                   NA
+  POA_4mOVX_vs_14dOVX       85                  26                   NA
+
+Low-count audit:
+             contrast NA_pvalues DEGs_all DEGs_baseMean_lt5 DEGs_baseMean_lt1
+  PH_14dOVX_vs_intact          0       87                68                52
+   PH_4mOVX_vs_intact          0      180                99                76
+ POA_14dOVX_vs_intact          0      100                74                57
+  POA_4mOVX_vs_intact          0      132                74                64
+   PH_4mOVX_vs_14dOVX          0       95                60                44
+  POA_4mOVX_vs_14dOVX          0       85                64                49
+ DEGs_pc DEGs_pc_baseMean_lt5 median_top_share
+      23                   14            0.282
+      75                   19            0.258
+      30                   16            0.360
+      55                   17            0.288
+      30                    8            0.295
+      26                   10            0.385
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] DESeq2_1.46.0               SummarizedExperiment_1.36.0
+ [3] Biobase_2.66.0              MatrixGenerics_1.18.1      
+ [5] matrixStats_1.5.0           GenomicRanges_1.58.0       
+ [7] GenomeInfoDb_1.42.3         IRanges_2.40.1             
+ [9] S4Vectors_0.44.0            BiocGenerics_0.52.0        
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-0            gtable_0.3.6            jsonlite_2.0.0         
+ [4] compiler_4.4.1          crayon_1.5.3            Rcpp_1.0.14            
+ [7] parallel_4.4.1          scales_1.3.0            BiocParallel_1.40.2    
+[10] lattice_0.22-6          ggplot2_3.5.1           R6_2.6.1               
+[13] XVector_0.46.0          S4Arrays_1.6.0          tibble_3.2.1           
+[16] DelayedArray_0.32.0     munsell_0.5.1           GenomeInfoDbData_1.2.13
+[19] pillar_1.10.1           rlang_1.1.5             SparseArray_1.6.2      
+[22] cli_3.6.4               magrittr_2.0.3          zlibbioc_1.52.0        
+[25] locfit_1.5-9.12         grid_4.4.1              lifecycle_1.0.4        
+[28] vctrs_0.6.5             glue_1.8.0              codetools_0.2-20       
+[31] abind_1.4-8             colorspace_2.1-1        httr_1.4.7             
+[34] pkgconfig_2.0.3         tools_4.4.1             UCSC.utils_1.2.0       

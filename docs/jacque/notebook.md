@@ -1,0 +1,286 @@
+# Jacque -- lab notebook, BINF6430 Final Project
+# Bloom et al. 2026 reanalysis
+#
+#
+
+## 2026-11-27
+
+Context: working through comments from Marcus' 11/16 review ("What I'd do before the final report).
+
+- synced fork with upstream (i-polyak/BINF6430_Final); fast-foraward to 379e549
+
+- Disabled push to upstraem (git remote set-url --push upstream no_phs).
+
+- Deleted untracked scripts/jacque/Rstudio_version/ (Never committed).
+
+- Tagged 78bc39, not 379e549: Marcus' review quotes reports/09_findings_summary.md which 379e549 (11/16) removed.  Confirmed the file is present in the tag.
+
+- History:  my scripts were built and run outside the repo, then copied in later; not all were rerun from the clone.  Originals are scattered:
+	/scratch/caldwell.ja/final_project/my_scripts/
+	/scratch/caldwell.ja/final_project/kallisto/       (quant.sbatch)
+	/scratch/caldwell.ja/final_project/samplekey.txt   (mine: SRR accessions)
+  Wrappers tximport_mouse.sh and run_gsea.sh source
+  	/scratch/caldwell.ja/final_project/scripts/, which no longer exists.
+
+
+- Author's repo used for comparison:
+	https://github.com/jcbloom/hypo_menopausNavarro.git
+	commit commit c220d3566603e50cc9fb91304766115874bd16e7 (2026-06-22)
+    local clone: /scratch/caldwell.ja/final_project/src/hypo_menopauseNavarro/
+  Their Mouse/samplekey.txt (library names) is not the same file as mine.
+
+- Found in my_scripts/ but not in rep: qdump.sbatch, jc_fastqc_dir.sh,
+  m_qc.sh, session_info.txt, R_pkg_versions, install_in_R, start_R421.sh,
+  tximport_*.out, earlier sva/deseq2/compare logs (11868xxx).
+
+- Still to locate: samples.txt, index.sbatch, mapping_rate.sh originals.
+
+- diff of kallisto/ originals vs repo:
+  index.sbatch, quant.sbatch, fastqc_env.yml, multiqc.yml, kallisto_48.yml identical.
+  mapping_rate.sh: repo copy has two lines broken by wrapping during copy-in
+  (comment wrapped onto ")l"; jq "@tsv" split). Original parses; it is what
+  produced qc_mapping.tsv. Repo copy to be replaced with original.
+  => QC version mismatch (yml vs MultiQC report) predates the copy-in.
+
+- found some old notes from building kallisto the first time in the kallisto
+  directory, and copied them to docs/jacque/early_notes {log.txt, learning.txt}
+
+- Chose at the time of copying scripts into the repo, not to copy some files 
+  from my_Scripts; reasons not recorded
+
+- Renamed original scripts/ folder (now my_scripts/) deliverately, so that
+  any wrapper still reference the old location with fail rather than silently
+  use an out-of-repo copy.  Stages rerun after the rename (sva, deseq2, compare,
+  fgsea) therefore ran from within the repo.  kallisto, tximport and run_gsea
+  were not rerun after the rename and still reference the old path.
+
+- File mtimes vs sacct submit times: sva_mouse.R/.sh, authors_sv1.R, fgsea_mouse.sh,
+  compare_to_paper.sh, deseq2_mouse.sh all modified before the job that used them
+  => committed versions (097c102) are what ran. deseq2_mouse.R mtime is
+  2026-11-15 12:25 (after the run) but content unchanged since 097c102 (git status clean).
+
+- 097c102 change to deseq2_mouse.R: input file renamed from
+  sampleTable_SVs_<set>_standard.txt to sampleTable_SVs_<set>.txt, following
+  removal of the as-written SVA variant (sva_mouse.R, same commit). sva ran
+  19:34 and wrote the new names before deseq2 ran at 19:51.
+
+- results/sampleTable_SVs_{matched,allGEO,authorsSV1}.txt written 2026-11-14
+  19:35–19:43; no _standard files remain => deseq2 (19:51) read these.
+  Provenance of seed-6430 results confirmed: repo scripts at 097c102 are what ran
+  for sva, deseq2, compare, fgsea; tximport ran from old folder with scripts
+  identical to the repo copies.
+
+- Committed as-ran-recods (16d509f, 89 files) and pushed; opened PR to i-polyak/BINF6430_Final.  mapping_rate.sh mode now 755, and broken copy corrected, matching the orginal run. 
+
+- Merged PR; and notified team that it is there.
+
+### Summary: If you don't document something, it didn't happen. So I have copied all of the log files into the github directory. Addtionally - fixed a bug in a copied script that had an error in it: mapping_rate.sh ; Confirmed provenance of seed-6430 R stages (SVA, DESeq2, comparsion, fgsea), runs with scripts (scripts creation dates were all before runs were done.  for kallisto runs, quant and index files were present, and identical to what is in repo copies, all logs are present and do not report an error.  Tximport; ran from older folder (pre copy into the repo) Confirmed that final run (all items after tximport) were done after the other.   Files involved pushed to github; PR merged; team notified.
+
+## 2026-11-27 (cont.)  Phase B: decision log
+
+- PR #5 (as-ran-records) merged as 482cf4f; started branch decision-log.
+
+- Session timed out while writing decision_log.md; no swap file recovered; rewrote it inside tmux.
+
+- Wrote 4 decision-log entries: docs locations; runs from clone (retire
+  copy_to_repo.sh); PROJECT_ROOT/DATA_ROOT; switch to Explorer's standard R.
+
+- Plan: rerun everything from QC onward from the clone; download not rerun.
+
+- tximport 11840148 produced txi.rds (2026-11-12 16:50). Wrapper has a typo'd
+  path (final_proect) yet ran; how is unresolved and will be superseded by the rerun.
+
+- fgsea_mouse.sh has the same typo in its --output line; fix in Phase C.
+
+- QC version mismatch (Marcus): multiqc.yml says MultiQC 1.35, fastqc_env.yml says
+  FastQC 0.13.0; MultiQC report says 1.26 / 0.12.1. yml files identical to the
+  kallisto/ originals, so the mismatch predates the copy-in. m_qc.sh references a
+  container — likely QC did not run from these conda envs (not yet confirmed).
+  QC rerun from the clone will record versions in the job log.
+
+### Summary: This section created the directory docs/ in our repo, and the file decision_log.md file within that, it also allows creation of subdirectories of that directory with <name> to allow a place for notebooks to exist, and I created mine there.   Lastly it helped me prepare for the next section, which will be to edit all the R scripts, Bash scrips of their hardcoded pathnames, as well as changing my environment to a updated and currrent environment running the installed R on Explorer.
+
+## 2026-11-27
+
+- Decision to use R 4.4.1 which is installed on the system.
+
+- Created list of tools that I will need to get in order to get this going:
+	DESeq2 fgsea ggplot2 isva readxl SmartSVA tximport BiocManager:: scales::
+
+- Will install each of these packages into my coureses directory on Explorer, 
+as they are less transient than /scratch:  
+	/courses/BINF6430.202710/students/caldwell.ja/6430
+linked  /home/caldwell.ja/courses/6430
+
+- created script script/jacque/install_r441.R ; then:
+1. module load R/4.4.1
+2. export R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj
+3. cd to repo root
+4. Rscript scripts/jacque/install_r441.R 2>&1 | tee logs/jacque/install_r441_$(date +%Y%m%d).log
+
+- R library installed at /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20: Bioconductor 3.20, CRAN snapshot 2025-04-01; versions in environment/jacque/r441_bioc320_packages.tsv; log logs/jacque/install_r441_<date>.log.
+
+- BiocManager::valid() returned TRUE (install log line 5040).
+
+- tximport rerun 12199835 COMPLETED run R4.4.1 / tximport 1.34.0; samples tx2gene, genes and matrix dimensions identical to baseline 11840148.  Total counds 1,667,349,112.  Failed attempts 12199171 (old wrapper), 12199621 (wrong path to env file), 12199754 (R library path incorrect).
+
+- sva rerun 12204566 (R 4.4.1, sva 3.54.0, SmartSVA 0.1.3): genes used 42,672 (matched)
+  and 43,092 (allGEO), identical to baseline. SV1 vs baseline: matched cor 0.99994,
+  max |diff| 0.0065; allGEO cor 1.0000, max |diff| 3.2e-5. Possibly BLAS difference
+  (OpenBLAS vs reference BLAS in container).
+
+- authors_sv1.sh was run and our new SV1 agrees to 0.99994.
+
+- DESeq2 -- added check for low counts while we were here -- in each of the
+DESeq2 script check, saves a second rerun.  It will record how many p-values
+were set to NA (the outlier check), how many DEGs have baseMean below 5 and 
+below 1, and how much of DEG's reads sit in a single sample.  will be placed
+in a small lowcount_audit.txt next to the DEG summary.
+	outputs go:	dds.rds (large) -> OUT_DIR/DE_<run>/	#outside of git
+	DE tables:, DEG summary, audit -> results/deseq2/jacque/r441/DE_<run>
+							# in repo; next to prior
+
+- deseq2 rerun (R 4.4.1, DESeq2 1.46.0), 7 runs. Genes after filter identical to
+  baseline (42,165 for 30-sample sets; 42,559 for 33).
+
+- Protein-coding DEGs identical to baseline for allGEO_none, allGEO_batch,
+  authorsSV1_sv1. Differ by 1–2 genes only for runs using recomputed SV1
+  (matched_sv1: 17/58/24/42 vs 17/57/24/44; allGEO_sv1: 23/78/37/57 vs 22/78/37/57).
+
+- Low-count audit: SV1 designs have 0 NA p-values (Cook's outlier check inactive)
+  and most DEGs have baseMean < 5; factor designs have 31–88 NA p-values and
+  0–2 low-count DEGs. Supports Marcus's explanation of fragile DEG counts. 
+
+- compare_to_paper rerun 12205250: comparison tables identical to baseline for
+  matched_none, matched_batch, allGEO_non, allGEO_batch, authorsSV1_sv1.
+  matched_sv1 and allGEO_sv1 differ only in 3rd decimal of correlations
+  (max 0.004) and by 1-2 DEGs, consistent with SV1 recomputation.
+
+- fgsea rerun 12206417 (fgsea 1.32.4, dedup 18 entries/contrast), 18 runs.
+  Stat ranking: NES Spearman vs Table S1 within ~0.01 of baseline; sig counts ±1–2
+  (largest: allGEO_sv1 POA_14d 5 -> 9).
+  paperS2 (identical input) isolates version+dedup effect: NES Spearman shifts
+  <= 0.015 for stat/signp/lfc_bm10; borderline sig calls moved (lfc_bm10
+  PH_4m_vs_intact 2 -> 11).
+  LFC ranking: larger shifts in a few comparisons (allGEO_sv1 PH_4m_vs_14d
+  0.688 -> 0.593; POA_14d 0.362 -> 0.263); still ~0 significant pathways.
+  PH 14d split between GitHub-set runs (0.86–0.90) and GEO-set runs/Table S2
+  (0.47–0.60) unchanged.
+
+- Evidence: results/comparisons/jacque/r441/comparison_diff_vs_baseline.txt
+	results/fgsea/jacque/r441/gsea_summary_diff_vs_baseline.txt
+
+### Summary: 
+#### What was done
+* Full R pipeline was rerun from the repo clone under R 4.41/Bioconductor 3.20
+(Explorer module plus a dated CRAN snapshot): tximport -> SVA -> authors'SV1->DESeq2 (7 runs) -> comparison to Table 2 -> fgsea (18 runs).
+* See Rerun environment for version numbers and parameters below.
+* Every job logs its commit hash, enviornment and sessionInfo().
+* Download, QC and kallisto where not rerun (decision_log entry). The R stages used the existing kallisto output.
+
+#### Rerun environment and parameters (R 4.4.1)
+
+##### Environment (R stages)
+
+| Item | Version |
+|---|---|
+| R | 4.4.1 (Explorer module `R/4.4.1`, Rocky Linux 9.3) |
+| Bioconductor | 3.20 (BiocManager 1.30.25) |
+| CRAN | Posit Package Manager snapshot, 2025-04-01 (RHEL9) |
+| tximport | 1.34.0 (with rhdf5 2.50.2) |
+| SmartSVA / isva / sva | 0.1.3 / 1.9 / 3.54.0 (RSpectra 0.16-2) |
+| DESeq2 | 1.46.0 |
+| fgsea | 1.32.4 (data.table 1.17.0) |
+| readxl | 1.4.5 |
+
+Full list: `environment/jacque/r441_bioc320_packages.tsv`; `sessionInfo()` at the end of each job log.
+
+##### Parameters, by tool
+
+| Tool | Input | Parameters |
+|---|---|---|
+| tximport | kallisto `abundance.h5`, 33 samples | `type = "kallisto"`, `ignoreAfterBar = TRUE`, other arguments default (`countsFromAbundance = "no"`); tx2gene from GENCODE vM30 GTF transcript lines, versioned IDs (149,419 transcripts, 56,691 genes) |
+| SVA (SmartSVA) | `txi$counts` (unrounded), `rowSums > 1`, `log2(counts + 1)` | full model `~ condition`, null `~ 1`; n.sv = `EstDimRMT(residuals)$dim + 1` (= 19); `smartsva.cpp(B = 1000, alpha = 1)`; `set.seed(6430)`; sets: matched (30), allGEO (33) |
+| Authors' SV1 | authors' GitHub `sampleTable_SVs.txt` (repo commit `c220d35`) | mapped library name to SRR via `metadata/sample_mapping_GSE288245.tsv`; 30 shared samples |
+| DESeq2 | `DESeqDataSetFromTximport()` | designs `~ SV1 + condition`, `~ condition`, `~ batch + condition`; prefilter `rowSums(counts(dds)) > 1`; `DESeq()` defaults (Wald, parametric fit, default Cook's and independent filtering); `results(alpha = 0.05)`, 6 contrasts; DEG = `padj < 0.05` |
+| Comparison to paper | Table S2 (`jci.insight.207270.sdt2.xlsx`), version-stripped Ensembl IDs | Spearman and Pearson for baseMean, log2FC, Wald stat; LFC Pearson also at paper baseMean ≥ 10; protein-coding DEG overlap vs `padj < 0.05` and vs `significant = "yes"` |
+| fgsea | `mh.all.v2023.1.Mm.symbols.gmt` (50 Hallmark sets) | protein-coding genes with a symbol; rankings `stat`, `lfc` (paperS2 also `lfc_bm10`, `signp`); one entry per symbol, largest \|score\| (18 dropped per contrast); `fgsea(eps = 0, minSize = 15, maxSize = 500)`; `set.seed(6430)` before each call; compared to Table S1 (`sdt1.xlsx`), names matched by `adist()` (`pathway_name_map.txt`) |
+
+##### Upstream (not rerun; R 4.4.1 stages used these outputs)
+
+#### Upstream (not rerun; R 4.4.1 stages used these outputs)
+
+| Tool | Version / setting | Source |
+|---|---|---|
+| kallisto | 0.48.0, build h15996b6_2 | Marcus's review; `environment/jacque/kallisto_48.yml`; `run_info.json` ("kallisto_version") |
+| Index | `kallisto index -i gencode.vM30.k31.idx gencode.vM30.transcripts.clean.fa.gz` (default k = 31; headers cut to transcript IDs); 897,905 contigs / 123,081,114 k-mers | `scripts/jacque/index.sbatch`; `logs/jacque/kallisto/kal_index_*.out` |
+| Quantification | `kallisto quant -i gencode.vM30.k31.idx -b 100 -t 4 <R1> <R2>`: paired-end, unstranded (no strand option), 100 bootstraps, 4 threads | `results/jacque/kallisto/<SRR>/run_info.json` ("call") |
+| FastQC / MultiQC | 0.12.1 / 1.26 | MultiQC report (not the yml files) |
+
+#### What matched the R 4.2.1 baseline exactly
+* tximport: samples, transcripts, genes, matrix dimentions
+* Genes used for SVA (42,672/43,092), and genes after the DESeq2 filter (42,165/42,559).
+* Authors' SV1 correlations, to the third decimal.
+* DESeq2 DEG counts and every comparison-to-paper number, for all runs whose
+inputs didn't change: matched_none, matched_batch, allGEO_none, allGEO_batch, authorsSV1_sv1
+
+#### What differed, and why
+* Recomputed SV1: correlation 0.99994 (matched) and 1.00000 (allGEO) with the
+baseline.   Cause of the tiny different unconfirmed.
+* Runs using recomputed SV1:DEG counts differ by 1-2 genes, and correlations with Table S2 move in the third decimal.
+* fgsea: version 1.22 -> 1.32 required deduplicating gene symbols (18 per
+contrast).  Stat-ranking NES Separman stays within about 0.01. The LFC ranking
+moved more in a few comparisons, and borderline significance calls shifted.  The paperS2 runs (identical input) isolate this version effect.
+
+#### What it shows
+* Change the software enivonment changed nothing that didn't trace back to a
+specific identifiable cuase (SV1 recomputation, fgsea's duplicate rule).  This
+is Marcus's "cake" point demonstrated.
+* The low-count audit confirms Marcus's explanation of fragile DEG counts.  
+SV1 designs have 0 NA p-values (Cook's check off), and most DEGs have 
+baseMean below 5.  Factor designs have 31-88 NA p-values and almost no-low
+count DEGs.
+* The findings about the authors' materials hold under the new environment: the
+GEO sample set matches Table S2 better than the GitHub set does, the LFC 
+ranking still find about 0 significant pathways, anmd the PH14d split between
+sample sets is unchanged.
+
+#### Evidence files
+* results/comparisons/jacque/r441/comparison_diff_vs_baseline.txt
+* results/fgsea/jacque/r441/gsea_summary_diff_vs_baseline.txt
+* The lowcount_audit.txt in each results/deseq2/jacque/r441/DE_*/ folder
+* Job logs in logs/jacque/ (tximport12199835, sva12204566, authors_sv1 12204808, deseq2 12220525, compare 12205250, fgsea 12206417)
+
+#### Open items (stated not conculuted)
+* allGEO_none agrees with Table S2 slightly better than allGEO_sv1 on stat Spearman.
+* The PH 14d hypothesis, which is the test that is still to run (removing SRR32153997 from the list).
+
+## 2026-11-27 Sensitivity test: Table S1 PH 14d hypothesis (Marcus item 9)
+
+### Before running
+- **Hypothesis:**  Marcus's prediction: the two PH 14-day comparison move 
+towards table S1 and the other four stay the same.
+In my words: This particular sample is an outlier, and is causing SV1 to be 
+more important than it is.  Our suspicion is that the data from S1 (all 33 
+files), and the one that generated the files for S2 are not the same set, and
+that it's possibly the 30 listed.  
+- **The baseline table** (stat ranking, NES Spearman with Table S1)
+| Run | PH 14d vs intact | PH 4mo vs 14d |
+|---|---|---|
+| matched (GitHub set): sv1 / none / batch | 0.900 / 0.869 / 0.859 | 0.960 / 0.980 / 0.969 |
+| allGEO (33): sv1 / none / batch | 0.600 / 0.492 / 0.467 | 0.815 / 0.823 / 0.766 |
+| authors' Table S2 (paperS2) | 0.46 | 0.789 |
+
+- **Why:** SR32153997; the SV1 of this particular sample is 0.415 which is different from the ranges of the others. It also has the lowest pseudoalignment rate and a GC warning.
+- **Test Design:**  Remove the dataset from the test design and rerun the
+the data set.  
+- **Related Check:** Download GSE288245_Navarro_counts.txt.gz
+
+### Download Related Check
+- script/jacque/download_geo_counts.sh # for downloading
+- logs/jacque/download_geo_counts_20261127.log
+- stored locally on /scratch/caldwell.ja/6430/final_project/geo
+
+
+
+- 

@@ -6,13 +6,11 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
 #SBATCH --time=01:00:00
-#SBATCH --output=sva_mouse_%j.out
+#SBATCH --output=logs/jacque/sva_mouse_%j.out
 
 conda deactivate 2>/dev/null || true
 
-SCRIPT_PATH=/scratch/caldwell.ja/final_project/src/BINF6430_Final/scripts/jacque
+source "$SLURM_SUBMIT_DIR/scripts/jacque/env_r441.sh"
 
-source $SCRIPT_PATH/run_R421.sh
-
-rscript_r421 $SCRIPT_PATH/sva_mouse.R matched
-rscript_r421 $SCRIPT_PATH/sva_mouse.R allGEO
+Rscript scripts/jacque/sva_mouse.R matched
+Rscript scripts/jacque/sva_mouse.R allGEO

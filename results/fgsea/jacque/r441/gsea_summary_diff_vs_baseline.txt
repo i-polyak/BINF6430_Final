@@ -1,0 +1,262 @@
+== matched_sv1 stat
+2,7c2,7
+< PH_14dOVX_vs_intact	0.904	92	16	4	4
+< PH_4mOVX_vs_14dOVX	0.965	92	21	19	15
+< PH_4mOVX_vs_intact	0.972	94	30	25	23
+< POA_14dOVX_vs_intact	0.788	84	3	10	3
+< POA_4mOVX_vs_14dOVX	0.498	64	18	4	2
+< POA_4mOVX_vs_intact	0.844	78	24	16	14
+---
+> PH_14dOVX_vs_intact	0.9	92	15	4	4
+> PH_4mOVX_vs_14dOVX	0.96	90	22	19	15
+> PH_4mOVX_vs_intact	0.973	94	31	25	24
+> POA_14dOVX_vs_intact	0.777	84	4	10	4
+> POA_4mOVX_vs_14dOVX	0.507	64	19	4	2
+> POA_4mOVX_vs_intact	0.851	78	23	16	13
+== matched_sv1 lfc
+2,7c2,7
+< PH_14dOVX_vs_intact	0.736	82	0	4	0
+< PH_4mOVX_vs_14dOVX	0.841	86	0	19	0
+< PH_4mOVX_vs_intact	0.883	86	0	25	0
+< POA_14dOVX_vs_intact	0.343	68	0	10	0
+< POA_4mOVX_vs_14dOVX	0.533	66	0	4	0
+< POA_4mOVX_vs_intact	0.817	84	0	16	0
+---
+> PH_14dOVX_vs_intact	0.726	78	0	4	0
+> PH_4mOVX_vs_14dOVX	0.844	86	0	19	0
+> PH_4mOVX_vs_intact	0.885	84	0	25	0
+> POA_14dOVX_vs_intact	0.331	68	0	10	0
+> POA_4mOVX_vs_14dOVX	0.535	66	0	4	0
+> POA_4mOVX_vs_intact	0.822	84	0	16	0
+== matched_none stat
+2,7c2,7
+< PH_14dOVX_vs_intact	0.871	88	15	4	4
+< PH_4mOVX_vs_14dOVX	0.979	94	24	19	16
+< PH_4mOVX_vs_intact	0.958	96	28	25	23
+< POA_14dOVX_vs_intact	0.635	72	6	10	4
+< POA_4mOVX_vs_14dOVX	0.871	86	4	4	4
+< POA_4mOVX_vs_intact	0.71	74	15	16	11
+---
+> PH_14dOVX_vs_intact	0.869	88	14	4	4
+> PH_4mOVX_vs_14dOVX	0.98	94	22	19	16
+> PH_4mOVX_vs_intact	0.958	96	27	25	23
+> POA_14dOVX_vs_intact	0.638	72	6	10	4
+> POA_4mOVX_vs_14dOVX	0.869	86	4	4	4
+> POA_4mOVX_vs_intact	0.708	74	15	16	11
+== matched_none lfc
+2,7c2,7
+< PH_14dOVX_vs_intact	0.725	82	0	4	0
+< PH_4mOVX_vs_14dOVX	0.873	88	0	19	0
+< PH_4mOVX_vs_intact	0.859	80	2	25	2
+< POA_14dOVX_vs_intact	0.389	70	0	10	0
+< POA_4mOVX_vs_14dOVX	0.473	62	0	4	0
+< POA_4mOVX_vs_intact	0.646	72	0	16	0
+---
+> PH_14dOVX_vs_intact	0.709	78	0	4	0
+> PH_4mOVX_vs_14dOVX	0.874	90	0	19	0
+> PH_4mOVX_vs_intact	0.858	82	2	25	2
+> POA_14dOVX_vs_intact	0.397	72	0	10	0
+> POA_4mOVX_vs_14dOVX	0.472	62	0	4	0
+> POA_4mOVX_vs_intact	0.644	72	0	16	0
+== matched_batch stat
+2,7c2,7
+< PH_14dOVX_vs_intact	0.861	82	12	4	4
+< PH_4mOVX_vs_14dOVX	0.968	92	20	19	15
+< PH_4mOVX_vs_intact	0.957	92	31	25	24
+< POA_14dOVX_vs_intact	0.661	70	7	10	5
+< POA_4mOVX_vs_14dOVX	0.827	84	5	4	4
+< POA_4mOVX_vs_intact	0.715	78	16	16	12
+---
+> PH_14dOVX_vs_intact	0.859	82	13	4	4
+> PH_4mOVX_vs_14dOVX	0.969	90	23	19	17
+> PH_4mOVX_vs_intact	0.957	92	32	25	25
+> POA_14dOVX_vs_intact	0.663	70	8	10	5
+> POA_4mOVX_vs_14dOVX	0.828	84	4	4	4
+> POA_4mOVX_vs_intact	0.714	78	16	16	12
+== matched_batch lfc
+2,7c2,7
+< PH_14dOVX_vs_intact	0.739	80	0	4	0
+< PH_4mOVX_vs_14dOVX	0.861	88	0	19	0
+< PH_4mOVX_vs_intact	0.871	86	0	25	0
+< POA_14dOVX_vs_intact	0.37	68	0	10	0
+< POA_4mOVX_vs_14dOVX	0.574	68	0	4	0
+< POA_4mOVX_vs_intact	0.641	68	0	16	0
+---
+> PH_14dOVX_vs_intact	0.719	76	0	4	0
+> PH_4mOVX_vs_14dOVX	0.862	88	0	19	0
+> PH_4mOVX_vs_intact	0.873	84	0	25	0
+> POA_14dOVX_vs_intact	0.358	68	0	10	0
+> POA_4mOVX_vs_14dOVX	0.573	68	0	4	0
+> POA_4mOVX_vs_intact	0.644	68	0	16	0
+== allGEO_sv1 stat
+2,7c2,7
+< PH_14dOVX_vs_intact	0.598	60	4	4	3
+< PH_4mOVX_vs_14dOVX	0.814	88	23	19	13
+< PH_4mOVX_vs_intact	0.956	92	26	25	23
+< POA_14dOVX_vs_intact	0.655	72	5	10	5
+< POA_4mOVX_vs_14dOVX	0.697	78	8	4	3
+< POA_4mOVX_vs_intact	0.851	82	17	16	12
+---
+> PH_14dOVX_vs_intact	0.6	60	5	4	3
+> PH_4mOVX_vs_14dOVX	0.815	88	23	19	13
+> PH_4mOVX_vs_intact	0.958	92	28	25	24
+> POA_14dOVX_vs_intact	0.653	70	9	10	7
+> POA_4mOVX_vs_14dOVX	0.696	78	8	4	3
+> POA_4mOVX_vs_intact	0.847	82	16	16	12
+== allGEO_sv1 lfc
+2,7c2,7
+< PH_14dOVX_vs_intact	0.478	64	0	4	0
+< PH_4mOVX_vs_14dOVX	0.688	76	0	19	0
+< PH_4mOVX_vs_intact	0.875	82	0	25	0
+< POA_14dOVX_vs_intact	0.362	68	0	10	0
+< POA_4mOVX_vs_14dOVX	0.459	70	0	4	0
+< POA_4mOVX_vs_intact	0.722	78	0	16	0
+---
+> PH_14dOVX_vs_intact	0.474	64	0	4	0
+> PH_4mOVX_vs_14dOVX	0.593	68	0	19	0
+> PH_4mOVX_vs_intact	0.873	82	0	25	0
+> POA_14dOVX_vs_intact	0.263	64	0	10	0
+> POA_4mOVX_vs_14dOVX	0.462	70	0	4	0
+> POA_4mOVX_vs_intact	0.719	78	0	16	0
+== allGEO_none stat
+2,7c2,7
+< PH_14dOVX_vs_intact	0.487	64	5	4	3
+< PH_4mOVX_vs_14dOVX	0.827	90	22	19	13
+< PH_4mOVX_vs_intact	0.95	90	26	25	24
+< POA_14dOVX_vs_intact	0.682	72	9	10	7
+< POA_4mOVX_vs_14dOVX	0.873	86	5	4	4
+< POA_4mOVX_vs_intact	0.765	78	17	16	12
+---
+> PH_14dOVX_vs_intact	0.492	64	5	4	3
+> PH_4mOVX_vs_14dOVX	0.823	88	22	19	13
+> PH_4mOVX_vs_intact	0.953	92	27	25	24
+> POA_14dOVX_vs_intact	0.681	72	7	10	6
+> POA_4mOVX_vs_14dOVX	0.872	86	5	4	4
+> POA_4mOVX_vs_intact	0.762	78	17	16	12
+== allGEO_none lfc
+2,6c2,6
+< PH_14dOVX_vs_intact	0.56	68	0	4	0
+< PH_4mOVX_vs_14dOVX	0.785	82	0	19	0
+< PH_4mOVX_vs_intact	0.835	78	2	25	2
+< POA_14dOVX_vs_intact	0.398	66	0	10	0
+< POA_4mOVX_vs_14dOVX	0.471	62	0	4	0
+---
+> PH_14dOVX_vs_intact	0.546	66	0	4	0
+> PH_4mOVX_vs_14dOVX	0.766	80	0	19	0
+> PH_4mOVX_vs_intact	0.832	80	2	25	2
+> POA_14dOVX_vs_intact	0.35	66	0	10	0
+> POA_4mOVX_vs_14dOVX	0.476	62	0	4	0
+== allGEO_batch stat
+2,6c2,6
+< PH_14dOVX_vs_intact	0.465	66	5	4	3
+< PH_4mOVX_vs_14dOVX	0.761	84	21	19	12
+< PH_4mOVX_vs_intact	0.959	90	25	25	23
+< POA_14dOVX_vs_intact	0.692	78	7	10	6
+< POA_4mOVX_vs_14dOVX	0.855	86	5	4	4
+---
+> PH_14dOVX_vs_intact	0.467	66	6	4	3
+> PH_4mOVX_vs_14dOVX	0.766	84	22	19	12
+> PH_4mOVX_vs_intact	0.959	90	26	25	24
+> POA_14dOVX_vs_intact	0.693	78	9	10	6
+> POA_4mOVX_vs_14dOVX	0.858	86	5	4	4
+== allGEO_batch lfc
+2,7c2,7
+< PH_14dOVX_vs_intact	0.554	66	0	4	0
+< PH_4mOVX_vs_14dOVX	0.812	84	0	19	0
+< PH_4mOVX_vs_intact	0.833	78	2	25	2
+< POA_14dOVX_vs_intact	0.367	70	0	10	0
+< POA_4mOVX_vs_14dOVX	0.539	66	0	4	0
+< POA_4mOVX_vs_intact	0.655	70	0	16	0
+---
+> PH_14dOVX_vs_intact	0.547	62	0	4	0
+> PH_4mOVX_vs_14dOVX	0.796	82	0	19	0
+> PH_4mOVX_vs_intact	0.832	80	2	25	2
+> POA_14dOVX_vs_intact	0.371	70	0	10	0
+> POA_4mOVX_vs_14dOVX	0.545	66	0	4	0
+> POA_4mOVX_vs_intact	0.651	70	0	16	0
+== authorsSV1_sv1 stat
+2,6c2,6
+< PH_14dOVX_vs_intact	0.891	88	12	4	4
+< PH_4mOVX_vs_14dOVX	0.971	92	21	19	17
+< PH_4mOVX_vs_intact	0.965	94	31	25	23
+< POA_14dOVX_vs_intact	0.913	88	10	10	8
+< POA_4mOVX_vs_14dOVX	0.924	86	4	4	4
+---
+> PH_14dOVX_vs_intact	0.888	88	9	4	4
+> PH_4mOVX_vs_14dOVX	0.975	92	21	19	17
+> PH_4mOVX_vs_intact	0.966	94	31	25	23
+> POA_14dOVX_vs_intact	0.919	88	10	10	8
+> POA_4mOVX_vs_14dOVX	0.925	86	4	4	4
+== authorsSV1_sv1 lfc
+2,7c2,7
+< PH_14dOVX_vs_intact	0.759	82	0	4	0
+< PH_4mOVX_vs_14dOVX	0.857	86	0	19	0
+< PH_4mOVX_vs_intact	0.888	84	0	25	0
+< POA_14dOVX_vs_intact	0.446	68	0	10	0
+< POA_4mOVX_vs_14dOVX	0.548	72	0	4	0
+< POA_4mOVX_vs_intact	0.771	78	0	16	0
+---
+> PH_14dOVX_vs_intact	0.737	78	0	4	0
+> PH_4mOVX_vs_14dOVX	0.861	86	0	19	0
+> PH_4mOVX_vs_intact	0.893	84	0	25	0
+> POA_14dOVX_vs_intact	0.433	68	0	10	0
+> POA_4mOVX_vs_14dOVX	0.55	72	0	4	0
+> POA_4mOVX_vs_intact	0.772	80	0	16	0
+== paperS2 lfc
+2,7c2,7
+< PH_14dOVX_vs_intact	0.601	70	0	4	0
+< PH_4mOVX_vs_14dOVX	0.804	84	0	19	0
+< PH_4mOVX_vs_intact	0.808	82	0	25	0
+< POA_14dOVX_vs_intact	0.434	68	0	10	0
+< POA_4mOVX_vs_14dOVX	0.548	74	0	4	0
+< POA_4mOVX_vs_intact	0.754	80	0	16	0
+---
+> PH_14dOVX_vs_intact	0.599	70	0	4	0
+> PH_4mOVX_vs_14dOVX	0.795	82	0	19	0
+> PH_4mOVX_vs_intact	0.812	82	0	25	0
+> POA_14dOVX_vs_intact	0.427	68	0	10	0
+> POA_4mOVX_vs_14dOVX	0.547	74	0	4	0
+> POA_4mOVX_vs_intact	0.752	80	0	16	0
+== paperS2 stat
+2,6c2,6
+< PH_14dOVX_vs_intact	0.46	64	4	4	3
+< PH_4mOVX_vs_14dOVX	0.788	86	20	19	12
+< PH_4mOVX_vs_intact	0.972	96	27	25	24
+< POA_14dOVX_vs_intact	0.934	90	11	10	9
+< POA_4mOVX_vs_14dOVX	0.942	86	6	4	4
+---
+> PH_14dOVX_vs_intact	0.46	64	5	4	3
+> PH_4mOVX_vs_14dOVX	0.789	84	20	19	13
+> PH_4mOVX_vs_intact	0.974	96	27	25	24
+> POA_14dOVX_vs_intact	0.935	90	11	10	9
+> POA_4mOVX_vs_14dOVX	0.943	88	4	4	3
+== paperS2 lfc_bm10
+2,7c2,7
+< PH_14dOVX_vs_intact	0.55	64	0	4	0
+< PH_4mOVX_vs_14dOVX	0.831	84	14	19	9
+< PH_4mOVX_vs_intact	0.901	90	2	25	2
+< POA_14dOVX_vs_intact	0.699	72	0	10	0
+< POA_4mOVX_vs_14dOVX	0.685	76	0	4	0
+< POA_4mOVX_vs_intact	0.915	82	0	16	0
+---
+> PH_14dOVX_vs_intact	0.558	64	0	4	0
+> PH_4mOVX_vs_14dOVX	0.829	84	10	19	9
+> PH_4mOVX_vs_intact	0.901	90	11	25	11
+> POA_14dOVX_vs_intact	0.684	72	0	10	0
+> POA_4mOVX_vs_14dOVX	0.689	76	0	4	0
+> POA_4mOVX_vs_intact	0.91	82	2	16	2
+== paperS2 signp
+2,7c2,7
+< PH_14dOVX_vs_intact	0.536	70	3	4	3
+< PH_4mOVX_vs_14dOVX	0.811	88	17	19	13
+< PH_4mOVX_vs_intact	0.976	98	22	25	22
+< POA_14dOVX_vs_intact	0.929	90	6	10	6
+< POA_4mOVX_vs_14dOVX	0.881	84	2	4	2
+< POA_4mOVX_vs_intact	0.964	88	12	16	12
+---
+> PH_14dOVX_vs_intact	0.53	70	4	4	3
+> PH_4mOVX_vs_14dOVX	0.81	86	17	19	13
+> PH_4mOVX_vs_intact	0.977	98	24	25	22
+> POA_14dOVX_vs_intact	0.922	90	6	10	6
+> POA_4mOVX_vs_14dOVX	0.882	84	2	4	2
+> POA_4mOVX_vs_intact	0.965	88	11	16	11
