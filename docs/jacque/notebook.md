@@ -457,3 +457,51 @@ Observations:
 - Interpretation: this run was consisten with our expectations of this run, but we are still waiting to see what the comparison to the 30sample test (github samples).
 
 
+### fgsea run: allGEO_no97 (Table S1 test)
+
+- Job 12227045 (2026-11-28), COMPLETED, 57 s, exit 0; commit 0aae92a
+- Runs: allGEO_no97 × {sv1, none, batch} × {stat, lfc}
+- Outputs: results/fgsea/jacque/r441/DE_allGEO_no97_{sv1,none,batch}/GSEA_{stat,lfc}/
+
+NES Spearman with Table S1, stat ranking (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch | matched (GitHub set) sv1 / none / batch |
+|---|---|---|---|---|
+| PH 14d vs intact | 0.600 → 0.823 | 0.492 → 0.844 | 0.467 → 0.825 | 0.900 / 0.869 / 0.859 |
+| PH 4mo vs 14d | 0.815 → 0.962 | 0.823 → 0.981 | 0.766 → 0.965 | 0.960 / 0.980 / 0.969 |
+| PH 4mo vs intact | 0.958 → 0.963 | 0.953 → 0.955 | 0.959 → 0.959 | |
+| POA 14d vs intact | 0.653 → 0.673 | 0.681 → 0.689 | 0.693 → 0.678 | |
+| POA 4mo vs intact | 0.847 → 0.845 | 0.762 → 0.750 | 0.743 → 0.740 | |
+| POA 4mo vs 14d | 0.696 → 0.497 | 0.872 → 0.872 | 0.858 → 0.827 | |
+
+Significant pathways (padj < 0.05), stat ranking, allGEO_no97 sv1 / none / batch
+(ours / paper / both):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 9 / 4 / 4 | 7 / 4 / 4 | 12 / 4 / 3 |
+| PH 4mo vs 14d | 24 / 19 / 16 | 23 / 19 / 16 | 25 / 19 / 17 |
+
+NES Spearman with Table S1, lfc ranking (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 0.474 → 0.674 | 0.546 → 0.645 | 0.547 → 0.670 |
+| PH 4mo vs 14d | 0.593 → 0.852 | 0.766 → 0.873 | 0.796 → 0.855 |
+
+- lfc ranking: still 0–2 significant pathways per contrast.
+
+Observations:
+- Both PH 14d contrasts rose in all three designs. PH 4mo vs 14d (0.962–0.981)
+  falls within the matched range (0.960–0.980). PH 14d vs intact (0.823–0.844)
+  rose by 0.22–0.36 but stays below the matched range (0.859–0.900).
+- The other four contrasts: none design within 0.012; batch within 0.031;
+  sv1 within 0.02 except POA 4mo vs 14d (0.696 → 0.497), which tracks the
+  recomputed SV1. The none design has no SV1, so it isolates the effect of
+  the sample alone.
+- Matched still differs from allGEO_no97 in its PH/POA intact controls, so an
+  exact match was not expected.
+- Against pre-run thresholds: I expeded the PH increases to be 0.2; and that the others would stay within 0.05 of the prior.
+- Interpretation:  One of the two PH 14-day comparisons cleared the bar, and the other fell just short. The others stayed put except for under the SV1 design.
+The +0.20 threshold didn't account for a ceiling on PH 4mo vs 14d, but this is
+an observation made after the run.
