@@ -1,0 +1,24 @@
+== Run record
+Sat Nov 28 11:27:38 PM EST 2026
+host: c3014   job: 12226841   name: compare_paper
+PROJECT_ROOT=/scratch/caldwell.ja/final_project/src/BINF6430_Final
+DATA_ROOT=/scratch/caldwell.ja/final_project
+R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+QUANT_DIR=/scratch/caldwell.ja/final_project/kallisto/quant
+OUT_DIR=/scratch/caldwell.ja/final_project/results_r441
+git commit: 465e842d466cb125838671d8146eff5740ab09c8
+uncommitted changes in scripts/jacque (blank = none):
+Currently Loaded Modulefiles:
+ 1) explorer/1.0   2) R/4.4.1  
+Rscript: /shared/EL9/explorer/R/4.4.1/bin/Rscript
+Rscript (R) version 4.4.1 (2024-06-14)
+libPaths:
+  /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+  /shared/EL9/explorer/R/4.4.1/lib64/R/library
+== End run record
+Error in file(file, "rt") : cannot open the connection
+Calls: read.delim -> read.table -> file
+In addition: Warning message:
+In file(file, "rt") :
+  cannot open file '/scratch/caldwell.ja/final_project/src/BINF6430_Final/results/deseq2/jacque/r441/DE_allGEO_no97_sv/DEtable_PH_14dOVX_vs_intact.txt': No such file or directory
+Execution halted

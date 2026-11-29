@@ -10,10 +10,17 @@
 
 source "$SLURM_SUBMIT_DIR/scripts/jacque/env_r441.sh"
 
-Rscript scripts/jacque/deseq2_mouse.R matched sv1
-Rscript scripts/jacque/deseq2_mouse.R matched none
-Rscript scripts/jacque/deseq2_mouse.R matched batch
-Rscript scripts/jacque/deseq2_mouse.R allGEO sv1
-Rscript scripts/jacque/deseq2_mouse.R allGEO none
-Rscript scripts/jacque/deseq2_mouse.R allGEO batch
-Rscript scripts/jacque/deseq2_mouse.R authorsSV1 sv1
+# Runs come from the sbatch command line as set:design pairs
+# (e.g. allGEO_no97:sv1); default is the original seven.
+if [ $# -eq 0 ]; then
+  RUNS=(matched:sv1 matched:none matched:batch
+        allGEO:sv1 allGEO:none allGEO:batch
+        authorsSV1:sv1)
+else
+  RUNS=("$@")
+fi
+
+for r in "${RUNS[@]}"; do
+  Rscript scripts/jacque/deseq2_mouse.R "${r%%:*}" "${r##*:}"
+done
+

@@ -1,0 +1,7 @@
+contrast	ours	paper_padj	shared_padj	paper_yes	shared_yes	genes_shared	baseMean_spearman	LFC_spearman	LFC_pearson_bm10	stat_spearman	stat_pearson
+PH_14dOVX_vs_intact	2	26	1	13	1	42328	0.999	0.739	0.627	0.7	0.706
+PH_4mOVX_vs_intact	94	101	51	82	51	42328	0.999	0.855	0.729	0.901	0.858
+POA_14dOVX_vs_intact	9	27	8	14	8	42328	0.999	0.89	0.602	0.882	0.853
+POA_4mOVX_vs_intact	62	77	43	70	43	42328	0.999	0.87	0.699	0.829	0.811
+PH_4mOVX_vs_14dOVX	25	43	19	35	19	42328	0.999	0.852	0.609	0.803	0.801
+POA_4mOVX_vs_14dOVX	20	26	12	15	12	42328	0.999	0.938	0.733	0.936	0.885

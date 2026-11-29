@@ -258,29 +258,410 @@ sample sets is unchanged.
 ## 2026-11-27 Sensitivity test: Table S1 PH 14d hypothesis (Marcus item 9)
 
 ### Before running
-- **Hypothesis:**  Marcus's prediction: the two PH 14-day comparison move 
-towards table S1 and the other four stay the same.
-In my words: This particular sample is an outlier, and is causing SV1 to be 
-more important than it is.  Our suspicion is that the data from S1 (all 33 
-files), and the one that generated the files for S2 are not the same set, and
-that it's possibly the 30 listed.  
+- **Hypothesis:**  (Marcus's prediction). Table S1's PH 14-day results came
+from the GitHub (30 sample files) sample set, which doesn't inlcude L534_5_s5.  Table 2 came from the 33 GEO samples.  If so, removing SRR32153997 should move the two PH14-day comparisons (PH14d vs intact, PH 4 mo vs 14d) twoard Table S1, while the other four comparisons stay put. 
+- **My extension of this**: stated as testable (add).  SR32153997 is distorting SV1. We can test this by comparing the new SV1's R^2 with region, condition and batch against allGEO's (0.698/0.754/0.003).
 - **The baseline table** (stat ranking, NES Spearman with Table S1)
 | Run | PH 14d vs intact | PH 4mo vs 14d |
 |---|---|---|
 | matched (GitHub set): sv1 / none / batch | 0.900 / 0.869 / 0.859 | 0.960 / 0.980 / 0.969 |
 | allGEO (33): sv1 / none / batch | 0.600 / 0.492 / 0.467 | 0.815 / 0.823 / 0.766 |
 | authors' Table S2 (paperS2) | 0.46 | 0.789 |
-
 - **Why:** SR32153997; the SV1 of this particular sample is 0.415 which is different from the ranges of the others. It also has the lowest pseudoalignment rate and a GC warning.
 - **Test Design:**  Remove the dataset from the test design and rerun the
 the data set.  
 - **Related Check:** Download GSE288245_Navarro_counts.txt.gz
+- **What counts as a result** For the first part (Marcus's hypothesis) -- as stated above, a movement towards the results in Table S1 in the PH 14d vs intact, PH4 mo vs 14d), while all comparisons stay the same.  Threshold for moving twoards the GiHub-set range (0.86-0.90) and (0.95-0.98), my threshold would be a conservative 0.2 increase from prior, and the others staying the same would be less than 0.05. 
 
 ### Download Related Check
 - script/jacque/download_geo_counts.sh # for downloading
 - logs/jacque/download_geo_counts_20261127.log
-- stored locally on /scratch/caldwell.ja/6430/final_project/geo
+- stored locally on /scratch/caldwell.ja/final_project/geo (path corrected 11-29; orginially recorded as /scratch/caldwell.ja/6430/final_project/geo)
+- Observations:  files is txt.gz file; data rows 42823 (genes); 34 columns in header; with header being gene_id.
+columns in header: 34
+header:
+gene_id
+L16_5444_S2 L16_5445_S3 L16_5446_S4 L16_5447_S5 L16_5448_S6 L16_5449_S7 L16_5450_S8
+L16_5451_S9 L16_5453_S11 L16_5454_S12 L16_5455_S13 L16_5456_S14 L16_5457_S15 L16_5458_S16 L16_5459_S17 L16_5460_S18 L534_10_S10 L534_11_S11 L534_12_S12 L534_13_S13 L534_14_S14 L534_15_S15 L534_16_S16 L534_17_S17 L534_18_S18 L534_1_S1 L534_2_S2 L534_4_S4 L534_5_S5 L534_6_S6 L534_7_S7 L534_8_S8 L534_9_S9 L534_8_S8 L534_9_S9 data rows: 42823
+
+### Sensitivity Check
+- First make sure everything is in github, and merge branch, so we can created sensitivity test on a branch.
+- Upstream main moved from 482cf4f to 1b9966b (this is the merge commit for the PR)
+- I am now working on the no97-test branch. (Fork main syned to 1b9966b, and no97-test fast-forwarded onto it.
+- Pre-run commit f9848f7 contains the plan, thresholds, decision-log entry, and the GEO download script and log.  It was pushed to origin/no97-test before any no97 run.
+
+- Changed sva_mouse.sh and sva_mouse.R to use a new set allGEO_no97; committed as 37db458
+- Ran SVA via sbatch on Explorer via job-id 12225914
+
+### SVA run: allGEO_no97
+
+- Job 12225914 (2026-11-28), commit 37db458, no uncommitted changes in scripts/jacque
+- Ran allGEO_no97 only; matched and allGEO not rerun (no regression diff)
+- R 4.4.1; sva 3.54.0, SmartSVA 0.1.3, isva 1.9, RSpectra 0.16-2
+- BLAS: reference (libRblas.so); LAPACK: FlexiBLAS OpenBLAS-OpenMP, LAPACK 3.9.0
+- Outputs: results/deseq2/jacque/r441/sva/sampleTable_SVs_allGEO_no97.txt,
+  SV1_diagnostics_allGEO_no97.txt
+
+| | matched (30) | allGEO (33) | allGEO_no97 (32) |
+|---|---|---|---|
+| Genes used for SVA | 42,672 | 43,092 | 42,907 |
+| n.sv | 19 | 19 | 19 |
+| SV1 R²: batch | 0.003 | 0.003 | 0.003 |
+| SV1 R²: region | 0.751 | 0.698 | 0.768 |
+| SV1 R²: condition | 0.811 | 0.754 | 0.813 |
+
+matched/allGEO R² from earlier diagnostics; R 4.4.1 rerun reproduced allGEO SV1 at r = 1.0000.
+
+SV1 mean by condition (allGEO_no97):
+
+| PH_14dOVX | PH_4mOVX | PH_intact | POA_14dOVX | POA_4mOVX | POA_intact |
+|---|---|---|---|---|---|
+| 0.152 | 0.183 | 0.154 | -0.183 | -0.078 | -0.181 |
+
+- Caveat: removing SRR32153997 (SV1 = 0.415 in allGEO) lowers within-group
+  spread, which raises R² by itself.
+- Interpretation: SV1 for allGEO_no97 is the same kind of variable as before, it still mostly reflects region and condition (R^2 0.868 and 0.813), and batch is still near zero (0.003).   The R^2 values went up slkightly compared with allGEO.  Part of that rise is expected simply because an extreme sample was removed.  So, removing SR32153997 didn't change what SV1 represents.  These numbers don't show in the sample distorting SV1.  What is still open: the main test, whether the PH 14-day comparisons move toward Table S1.  Pending DESeq2/fgsea.
+
+- Scripts for changes needed for DESeq2 committed as 3fbc5f3; ran fal3b50 plus uncommitted edits; committed afterward as 3fbc5ff3
+
+### DESeq2 run: allGEO_no97
+
+- Job 12226424 (2026-11-28), COMPLETED, 5 min, exit 0
+- Ran from fa13b50 plus uncommitted edits to deseq2_mouse.R (comment only) and
+  deseq2_mouse.sh (set:design loop); committed afterward as 3fbc5f3
+- R 4.4.1, DESeq2 1.46.0
+- BLAS: reference (libRblas.so); LAPACK: reference (libRlapack.so), 3.12.0
+- 32 samples; genes after rowSums > 1 filter: 42,383 (allGEO: 42,559)
+- Outputs: results/deseq2/jacque/r441/DE_allGEO_no97_{sv1,none,batch}/
+
+Protein-coding DEGs (padj < 0.05), PH 14d / PH 4mo / POA 14d / POA 4mo vs intact:
+
+| Design | allGEO (33) | allGEO_no97 (32) |
+|---|---|---|
+| sv1 | 23 / 78 / 37 / 57 | 15 / 80 / 26 / 60 |
+| none | 2 / 30 / 7 / 31 | 1 / 41 / 5 / 40 |
+| batch | 4 / 47 / 8 / 43 | 2 / 94 / 9 / 62 |
+
+Reference counts: Figure 2 (significant column) 13 / 82 / 14 / 70;
+Table S2 at padj < 0.05: 26 / 101 / 27 / 77.
+
+Low-count audit (allGEO_no97):
+
+| Design | NA p-values | DEGs with baseMean < 5 |
+|---|---|---|
+| sv1 | 0 | most (28–92 per contrast, all types) |
+| none | 31 | 0–1 |
+| batch | 39 | 0–1 |
+
+- PH 4mo vs intact changed most (batch 47 -> 94; none 30 -> 41), though the
+  removed sample is PH 14d.
+- Possible explanation (untested): one unusual sample inflates dispersion
+  estimates across all genes; removing it raises power everywhere. Check:
+  compare dispersions() between allGEO and allGEO_no97 dds.rds.
+- Interpretation: Changes possibly significant between PH 4mo vs intact, batch and none.  Will need to check dispersion rates.
+
+- github: pushed as d92824a  DE tables added about 38 MB, which is in line with how the other r441 runes are stored and well under GitHubs per-file limits.
+
+- next up compare_to_paper.sh and compare_to_paper.R.
 
 
+### compare_to_paper run: allGEO_no97
 
-- 
+- Changes to compare_to_paper.sh were committed and pushed as 465e842
+
+- Job 12226843 (2026-11-28), COMPLETED, 35 s, exit 0; commit 465e842
+- Job 12226841 cancelled: typo in submit command (allGEO_no97:sv instead of sv1)
+- Compared against Table S2 (jci.insight.207270.sdt2.xlsx); 42,328 genes shared;
+  baseMean Spearman 0.999 for every contrast
+- Outputs: results/comparisons/jacque/r441/DE_allGEO_no97_{sv1,none,batch}/comparison_to_paper.txt
+
+Agreement with Table S2 (sv1 / none / batch):
+
+| Contrast | stat Spearman | LFC Spearman | LFC Pearson (paper baseMean ≥ 10) |
+|---|---|---|---|
+| PH 14d vs intact | 0.752 / 0.754 / 0.700 | 0.761 / 0.761 / 0.739 | 0.769 / 0.614 / 0.627 |
+| PH 4mo vs intact | 0.886 / 0.903 / 0.901 | 0.856 / 0.860 / 0.855 | 0.751 / 0.644 / 0.729 |
+| POA 14d vs intact | 0.912 / 0.917 / 0.882 | 0.906 / 0.909 / 0.890 | 0.590 / 0.583 / 0.602 |
+| POA 4mo vs intact | 0.906 / 0.879 / 0.829 | 0.890 / 0.894 / 0.870 | 0.647 / 0.644 / 0.699 |
+| PH 4mo vs 14d
+Protein-coding DEG overlap (ours / shared with Table S2 padj < 0.05 / shared with significant = yes):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 15 / 6 / 5 | 1 / 1 / 1 | 2 / 1 / 1 |
+| PH 4mo vs intact | 80 / 49 / 46 | 41 / 34 / 34 | 94 / 51 / 51 |
+| POA 14d vs intact | 26 / 16 / 13 | 5 / 5 / 5 | 9 / 8 / 8 |
+| POA 4mo vs intact | 60 / 33 / 32 | 40 / 33 / 32 | 62 / 43 / 43 |
+| PH 4mo vs 14d | 22 / 14 / 13 | 9 / 7 / 7 | 25 / 19 / 19 |
+| POA 4mo vs 14d | 28 / 10 / 8 | 11 / 8 / 8 | 20 / 12 / 12 |
+
+Table S2 reference counts (padj < 0.05 / significant = yes): 26/13, 101/82, 27/14, 77/70, 43/35, 26/15.
+
+- Comparison with allGEO r441 values: not yet lined up
+- Interpretation: pending comparison with prior comparisons
+
+### Comparison to Table S2: allGEO (33) vs allGEO_no97 (32)
+
+Source: results/comparisons/jacque/r441/DE_allGEO_{sv1,none,batch}/ and
+DE_allGEO_no97_{sv1,none,batch}/comparison_to_paper.txt.
+Genes shared with Table S2: allGEO 42,500; allGEO_no97 42,328. baseMean Spearman 0.999 for all.
+
+Wald stat Spearman with Table S2 (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 0.876 → 0.752 | 0.909 → 0.754 | 0.904 → 0.700 |
+| PH 4mo vs intact | 0.896 → 0.886 | 0.902 → 0.903 | 0.901 → 0.901 |
+| POA 14d vs intact | 0.909 → 0.912 | 0.917 → 0.917 | 0.891 → 0.882 |
+| POA 4mo vs intact | 0.813 → 0.906 | 0.879 → 0.879 | 0.841 → 0.829 |
+| PH 4mo vs 14d | 0.973 → 0.802 | 0.985 → 0.846 | 0.980 → 0.803 |
+| POA 4mo vs 14d | 0.764 → 0.794 | 0.948 → 0.948 | 0.940 → 0.936 |
+
+LFC Spearman with Table S2 (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 0.839 → 0.761 | 0.869 → 0.761 | 0.863 → 0.739 |
+| PH 4mo vs intact | 0.855 → 0.856 | 0.859 → 0.860 | 0.854 → 0.855 |
+| POA 14d vs intact | 0.900 → 0.906 | 0.908 → 0.909 | 0.891 → 0.890 |
+| POA 4mo vs intact | 0.838 → 0.890 | 0.894 → 0.894 | 0.873 → 0.870 |
+| PH 4mo vs 14d | 0.965 → 0.859 | 0.981 → 0.874 | 0.973 → 0.852 |
+| POA 4mo vs 14d | 0.824 → 0.846 | 0.949 → 0.949 | 0.939 → 0.938 |
+
+Protein-coding DEGs (allGEO → allGEO_no97); Table S2 padj < 0.05 in brackets:
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact [26] | 23 → 15 | 2 → 1 | 4 → 2 |
+| PH 4mo vs intact [101] | 78 → 80 | 30 → 41 | 47 → 94 |
+| POA 14d vs intact [27] | 37 → 26 | 7 → 5 | 8 → 9 |
+| POA 4mo vs intact [77] | 57 → 60 | 31 → 40 | 43 → 62 |
+| PH 4mo vs 14d [43] | 41 → 22 | 21 → 9 | 47 → 25 |
+| POA 4mo vs 14d [26] | 30 → 28 | 6 → 11 | 14 → 20 |
+
+Observations:
+- Removing SRR32153997 lowers agreement with Table S2 for the two contrasts that
+  include the PH 14d group (stat Spearman about 0.88–0.99 → 0.70–0.85, all designs).
+- The four contrasts without the PH 14d group are essentially unchanged under the
+  none and batch designs (within 0.012). Under sv1, POA 4mo vs intact (0.813 → 0.906)
+  and POA 4mo vs 14d (0.764 → 0.794) also moved, which tracks the recomputed SV1.
+- Caveat: dropping a sample from a group changes the contrasts that use that group
+  by itself, so some drop is expected; the size of the drop is the informative part.
+- Independent fact: the GEO counts file (GSE288245_Navarro_counts.txt.gz) includes
+  L534_5_S5 (SRR32153997).
+- Expected direction: Table S2 includes SRR32153997, so removing it should lower
+  agreement with S2 for the PH 14d contrasts and leave the others unchanged.
+  Observed: yes. The hypothesis itself (improved agreement with Table S1) is
+  tested at the fgsea step.
+
+- Interpretation: this run was consisten with our expectations of this run, but we are still waiting to see what the comparison to the 30sample test (github samples).
+
+
+### fgsea run: allGEO_no97 (Table S1 test)
+
+- Job 12227045 (2026-11-28), COMPLETED, 57 s, exit 0; commit 0aae92a
+- Runs: allGEO_no97 × {sv1, none, batch} × {stat, lfc}
+- Outputs: results/fgsea/jacque/r441/DE_allGEO_no97_{sv1,none,batch}/GSEA_{stat,lfc}/
+
+NES Spearman with Table S1, stat ranking (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch | matched (GitHub set) sv1 / none / batch |
+|---|---|---|---|---|
+| PH 14d vs intact | 0.600 → 0.823 | 0.492 → 0.844 | 0.467 → 0.825 | 0.900 / 0.869 / 0.859 |
+| PH 4mo vs 14d | 0.815 → 0.962 | 0.823 → 0.981 | 0.766 → 0.965 | 0.960 / 0.980 / 0.969 |
+| PH 4mo vs intact | 0.958 → 0.963 | 0.953 → 0.955 | 0.959 → 0.959 | |
+| POA 14d vs intact | 0.653 → 0.673 | 0.681 → 0.689 | 0.693 → 0.678 | |
+| POA 4mo vs intact | 0.847 → 0.845 | 0.762 → 0.750 | 0.743 → 0.740 | |
+| POA 4mo vs 14d | 0.696 → 0.497 | 0.872 → 0.872 | 0.858 → 0.827 | |
+
+Significant pathways (padj < 0.05), stat ranking, allGEO_no97 sv1 / none / batch
+(ours / paper / both):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 9 / 4 / 4 | 7 / 4 / 4 | 12 / 4 / 3 |
+| PH 4mo vs 14d | 24 / 19 / 16 | 23 / 19 / 16 | 25 / 19 / 17 |
+
+NES Spearman with Table S1, lfc ranking (allGEO → allGEO_no97):
+
+| Contrast | sv1 | none | batch |
+|---|---|---|---|
+| PH 14d vs intact | 0.474 → 0.674 | 0.546 → 0.645 | 0.547 → 0.670 |
+| PH 4mo vs 14d | 0.593 → 0.852 | 0.766 → 0.873 | 0.796 → 0.855 |
+
+- lfc ranking: still 0–2 significant pathways per contrast.
+
+Observations:
+- Both PH 14d contrasts rose in all three designs. PH 4mo vs 14d (0.962–0.981)
+  falls within the matched range (0.960–0.980). PH 14d vs intact (0.823–0.844)
+  rose by 0.22–0.36 but stays below the matched range (0.859–0.900).
+- The other four contrasts: none design within 0.012; batch within 0.031;
+  sv1 within 0.02 except POA 4mo vs 14d (0.696 → 0.497), which tracks the
+  recomputed SV1. The none design has no SV1, so it isolates the effect of
+  the sample alone.
+- Matched still differs from allGEO_no97 in its PH/POA intact controls, so an
+  exact match was not expected.
+- Against pre-run thresholds: I expeded the PH increases to be 0.2; and that the others would stay within 0.05 of the prior.
+- Interpretation:  One of the two PH 14-day comparisons cleared the bar, and the other fell just short. The others stayed put except for under the SV1 design.
+The +0.20 threshold didn't account for a ceiling on PH 4mo vs 14d, but this is
+an observation made after the run.
+
+### no97 sensitivity test: complete
+
+- Branch no97-test; final commit 9447f4b (pushed to fork; not yet merged upstream)
+- Pre-run plan and thresholds committed first (f9848f7)
+- Stages and jobs: SVA 12225914, DESeq2 12226424, compare_to_paper 12226843
+  (12226841 cancelled, typo), fgsea 12227045
+- Result against pre-run thresholds:
+  - PH 14d vs intact: met in all three designs (+0.22 to +0.36)
+  - PH 4mo vs 14d: not met in any design (+0.15 to +0.20); ceiling noted after the run
+  - Other four contrasts within 0.05: met under none and batch; sv1 exception
+    (POA 4mo vs 14d) tracks the recomputed SV1
+- Still to do: PR to upstream; notify team; write interpretation
+
+### Interpretation from results done 11/28/2026
+#### Interpretation
+
+- Removing SRR32153997 (L534_5_S5) moved our results toward Table S1 for both
+  contrasts that use the PH 14d group, in all three designs (stat ranking:
+  PH 14d vs intact +0.22 to +0.36; PH 4mo vs 14d +0.15 to +0.20). The same removal
+  moved the same two contrasts away from Table S2. The four contrasts that don't use
+  the PH 14d group were essentially unchanged against both tables (none and batch
+  designs).
+- That opposite movement is the key observation. It is what we'd expect if Table S2
+  came from an analysis that included L534_5_S5 (the authors' GEO counts file does
+  include it) and Table S1's PH 14d results came from an analysis that did not, as
+  in the authors' GitHub sample set.
+- Status: the hypothesis that two supplementary tables from the same paper were built
+  on different sample sets moves from "untested" to "supported". It is not proven:
+  without the authors' GSEA code or sample list for Table S1, other explanations
+  can't be ruled out.
+- Against the pre-run thresholds the result is partial: PH 14d vs intact cleared
+  +0.20 in every design; PH 4mo vs 14d did not (ceiling noted after the run);
+  stability held for none and batch but not sv1, where the change tracks the
+  recomputed SV1.
+- PH 14d vs intact (0.82–0.84) still falls short of the GitHub-set runs (0.86–0.90).
+  The GitHub set also differs in its PH intact controls, which this test did not
+  change; that may account for the gap (untested).
+- SV1 without the sample kept the same character (region/condition, not batch), so
+  the sample's effect on Table S1 agreement does not run through SV1.
+
+
+### Gm28040 / Kiss1 strand check (Marcus item 9)
+
+Source: /scratch/caldwell.ja/final_project/refs/gencode.vM30.annotation.gtf.gz (gene rows)
+
+| Gene | Chr | Start | End | Strand |
+|---|---|---|---|---|
+| Gm28040 (entry 1) | chr1 | 133,237,565 | 133,257,460 | + |
+| Gm28040 (entry 2) | chr1 | 133,237,565 | 133,257,639 | + |
+| Kiss1 | chr1 | 133,249,613 | 133,257,639 | + |
+
+- Same strand: Kiss1 lies within the Gm28040 span; Kiss1's end matches Gm28040
+  entry 2's end (133,257,639).
+- Strand information cannot separate reads between these two genes, so
+  stranded vs unstranded quantification should not change how reads are split
+  between Gm28040 and Kiss1. Their split depends on transcript structure (kallisto's EM),
+  not strand.
+- So for the paper's headline gene, the --rf-stranded run is not expected to
+  matter. It could still matter for antisense-overlapping genes elsewhere.
+- Two gene rows named Gm28040: gene IDs not yet checked.
+
+- ran the command: `zcat /scratch/caldwell.ja/final_project/refs/gencode.vM30.annotation.gtf.gz | awk -F'\t' '$3=="gene" && $9 ~ /gene_name "Gm28040";/' | grep -o 'gene_id "[^"]*"\|gene_type "[^"]*"'
+gene_id "ENSMUSG00000115958.2"
+gene_type "protein_coding"
+gene_id "ENSMUSG00000098306.10"
+gene_type "protein_coding"`
+
+| Gene ID | Type | Chr | Start | End | Strand |
+|---|---|---|---|---|---|
+| ENSMUSG00000115958.2 | protein_coding | chr1 | 133,237,565 | 133,257,460 | + |
+| ENSMUSG00000098306.10 | protein_coding | chr1 | 133,237,565 | 133,257,639 | + |
+| Kiss1 (ID not printed) | | chr1 | 133,249,613 | 133,257,639 | + |
+
+- Two distinct GENCODE vM30 genes are both named Gm28040; both overlap Kiss1 on the same strand.
+- ENSMUSG00000098306 shares its end coordinate with Kiss1.
+
+- Now we need to check to see which of the two IDs the paper's headline gene.
+- Ran the `grep -E "ENSMUSG00000115958|ENSMUSG00000098306|Kiss1" results/deseq2/jacque/r441/DE_allGEO_sv1/DEtable_PH_4mOVX_vs_intact.txt | cut -f1-3,6-8
+ENSMUSG00000035773.7	241.501308007968	-0.0414857017667057	0.857441680120607	Kiss1r
+ENSMUSG00000098306.10	1.81476729682783	0.600532921549831	0.763744129489665	Gm28040
+ENSMUSG00000115958.2	67.7703204216394	3.3387828900549	9.75245911057282e-12	7.98182514013209e-09	Gm28040
+ENSMUSG00000116158.2	2.10567944706111	2.51765678378152	0.220642040730979	Kiss1
+`
+Gm28040 / Kiss1 in our allGEO_sv1 run, PH 4mo vs intact (R 4.4.1):
+
+| Gene ID | Name | baseMean | log2FC | padj |
+|---|---|---|---|---|
+| ENSMUSG00000115958.2 | Gm28040 | 67.8 | 3.34 | 8.0e-09 |
+| ENSMUSG00000098306.10 | Gm28040 | 1.8 | 0.60 | not significant |
+| ENSMUSG00000116158.2 | Kiss1 | 2.1 | 2.52 | not significant |
+
+- The significant Gm28040 is ENSMUSG00000115958, which overlaps Kiss1
+  (chr1:133,249,613–133,257,460) on the same strand.
+- Kiss1 itself has very few reads (baseMean 2.1).
+- Same-strand overlap means strand can't separate reads between Gm28040 and
+  Kiss1; their split rests on kallisto's EM over transcript structure.
+- Still to confirm: the Gm28040 gene ID used in Table S2.
+- NB:the grep also matched Kiss1r, but it's a different gene, so I ignored it.
+
+Table S2 (PH4mOVXvsPHintact) vs our allGEO_sv1 run:
+
+| Gene ID | Name | Paper baseMean / log2FC / padj / significant | Ours baseMean / log2FC / padj |
+|---|---|---|---|
+| ENSMUSG00000115958 | Gm28040 | 64.0 / 3.71 / 3.2e-16 / yes | 67.8 / 3.34 / 8.0e-09 |
+| ENSMUSG00000098306 | Gm28040 | 1.8 / 1.12 / 1.0 / no | 1.8 / 0.60 / ns |
+| ENSMUSG00000116158 | Kiss1 | 2.4 / 0.69 / 1.0 / no | 2.1 / 2.52 / ns |
+
+- The paper's headline Gm28040 is ENSMUSG00000115958; our run finds the same gene
+  significant, in the same direction.
+- It overlaps Kiss1 on the same strand (+), so stranded vs unstranded
+  quantification cannot change how reads are split between them.
+- Kiss1 itself is barely expressed in both analyses (baseMean ~2).
+- Conclusion for item 9: the strand check is done; the --rf-stranded run is not
+  needed for the headline gene.
+
+
+### 2026-11-29; GEO counts evaluation using the count matrix from the author's deposit with GEO.
+
+Three steps will be to:
+1. Row count.  Does the files 42,823 match Table S2's number of genes?
+2. Values.  Are they whole numbers (counts) or fractional (kallisto estimates)?
+3. Agreement. How closely do they match your txi$counts for the same smaples?
+
+- File for GEO counts was not where it was supposed to be, we need to update that in the documentation.
+- /scratch/caldwell.ja/final_project/geo/GSE288245_Navarro_counts.txt.gz
+
+- Script: scripts/jacque/check_geo_counts.R, commit 3257110 (clean); log
+  logs/jacque/check_geo_counts_20261129.log. First run (ac27957) matched on Ensembl
+  IDs and found nothing: the file's gene_id column holds gene symbols.
+- File: /scratch/caldwell.ja/final_project/geo/GSE288245_Navarro_counts.txt.gz
+  (notebook path with /6430/ was wrong)
+
+1. Rows and genes
+- 42,824 rows, 33 samples. Table S2 also has 42,824 rows (earlier "42,823" was a miscount).
+- Same gene set as Table S2: 1,368 duplicated names in both; the only mismatch is
+  one row with a missing name (blank in GEO, NA in S2).
+
+2. Values: not raw counts
+- Not whole numbers; no zeros; minimum 9.94.
+- Median-of-ratios size factors 0.975–1.000, so the columns are already normalized.
+- Column totals 44.4M–72.9M (median 50.1M).
+
+3a. vs Table S2 baseMean (41,456 uniquely named genes)
+- Spearman 0.9991; GEO values are ~4.08× Table S2 baseMean (median ratio).
+
+3b. vs our txi$counts (39,491 shared genes, all 33 samples matched)
+- Spearman 0.978–0.990 per sample; essentially no genes within ±1 of our counts.
+- Sum ratio GEO/ours 0.73–1.72 per sample; L534_5_S5 (SRR32153997) is the extreme:
+  1.72 (lowest Spearman, 0.9783).
+
+Observations:
+- The file is the GEO 33-sample set, with the same gene universe as Table S2.
+- Its values are normalized, not raw counts, so it can't serve as an independent
+  raw-count check of our quantification.
+- Not explained: the ~4× scale relative to Table S2 baseMean, and the absence of
+  zeros (minimum 9.94). Not documented on GEO as far as checked.
+- Interpretation:
+
+

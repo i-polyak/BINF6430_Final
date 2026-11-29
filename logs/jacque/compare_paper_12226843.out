@@ -1,0 +1,177 @@
+== Run record
+Sat Nov 28 11:28:24 PM EST 2026
+host: c3014   job: 12226843   name: compare_paper
+PROJECT_ROOT=/scratch/caldwell.ja/final_project/src/BINF6430_Final
+DATA_ROOT=/scratch/caldwell.ja/final_project
+R_LIBS_USER=/courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+QUANT_DIR=/scratch/caldwell.ja/final_project/kallisto/quant
+OUT_DIR=/scratch/caldwell.ja/final_project/results_r441
+git commit: 465e842d466cb125838671d8146eff5740ab09c8
+uncommitted changes in scripts/jacque (blank = none):
+Currently Loaded Modulefiles:
+ 1) explorer/1.0   2) R/4.4.1  
+Rscript: /shared/EL9/explorer/R/4.4.1/bin/Rscript
+Rscript (R) version 4.4.1 (2024-06-14)
+libPaths:
+  /courses/BINF6430.202710/students/caldwell.ja/6430/final_proj/lib/Rlib_r4.4.1_bioc3.20
+  /shared/EL9/explorer/R/4.4.1/lib64/R/library
+== End run record
+Sample set: allGEO_no97 | design: sv1 
+             contrast ours paper_padj shared_padj paper_yes shared_yes
+  PH_14dOVX_vs_intact   15         26           6        13          5
+   PH_4mOVX_vs_intact   80        101          49        82         46
+ POA_14dOVX_vs_intact   26         27          16        14         13
+  POA_4mOVX_vs_intact   60         77          33        70         32
+   PH_4mOVX_vs_14dOVX   22         43          14        35         13
+  POA_4mOVX_vs_14dOVX   28         26          10        15          8
+ genes_shared baseMean_spearman LFC_spearman LFC_pearson_bm10 stat_spearman
+        42328             0.999        0.761            0.769         0.752
+        42328             0.999        0.856            0.751         0.886
+        42328             0.999        0.906            0.590         0.912
+        42328             0.999        0.890            0.647         0.906
+        42328             0.999        0.859            0.555         0.802
+        42328             0.999        0.846            0.598         0.794
+ stat_pearson
+        0.740
+        0.836
+        0.871
+        0.868
+        0.788
+        0.769
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.4.1   magrittr_2.0.3   cli_3.6.4        tools_4.4.1     
+ [5] pillar_1.10.1    glue_1.8.0       tibble_3.2.1     cellranger_1.1.0
+ [9] vctrs_0.6.5      lifecycle_1.0.4  pkgconfig_2.0.3  rlang_1.1.5     
+Sample set: allGEO_no97 | design: none 
+             contrast ours paper_padj shared_padj paper_yes shared_yes
+  PH_14dOVX_vs_intact    1         26           1        13          1
+   PH_4mOVX_vs_intact   41        101          34        82         34
+ POA_14dOVX_vs_intact    5         27           5        14          5
+  POA_4mOVX_vs_intact   40         77          33        70         32
+   PH_4mOVX_vs_14dOVX    9         43           7        35          7
+  POA_4mOVX_vs_14dOVX   11         26           8        15          8
+ genes_shared baseMean_spearman LFC_spearman LFC_pearson_bm10 stat_spearman
+        42328             0.999        0.761            0.614         0.754
+        42328             0.999        0.860            0.644         0.903
+        42328             0.999        0.909            0.583         0.917
+        42328             0.999        0.894            0.644         0.879
+        42328             0.999        0.874            0.598         0.846
+        42328             0.999        0.949            0.746         0.948
+ stat_pearson
+        0.748
+        0.866
+        0.882
+        0.853
+        0.829
+        0.902
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.4.1   magrittr_2.0.3   cli_3.6.4        tools_4.4.1     
+ [5] pillar_1.10.1    glue_1.8.0       tibble_3.2.1     cellranger_1.1.0
+ [9] vctrs_0.6.5      lifecycle_1.0.4  pkgconfig_2.0.3  rlang_1.1.5     
+Sample set: allGEO_no97 | design: batch 
+             contrast ours paper_padj shared_padj paper_yes shared_yes
+  PH_14dOVX_vs_intact    2         26           1        13          1
+   PH_4mOVX_vs_intact   94        101          51        82         51
+ POA_14dOVX_vs_intact    9         27           8        14          8
+  POA_4mOVX_vs_intact   62         77          43        70         43
+   PH_4mOVX_vs_14dOVX   25         43          19        35         19
+  POA_4mOVX_vs_14dOVX   20         26          12        15         12
+ genes_shared baseMean_spearman LFC_spearman LFC_pearson_bm10 stat_spearman
+        42328             0.999        0.739            0.627         0.700
+        42328             0.999        0.855            0.729         0.901
+        42328             0.999        0.890            0.602         0.882
+        42328             0.999        0.870            0.699         0.829
+        42328             0.999        0.852            0.609         0.803
+        42328             0.999        0.938            0.733         0.936
+ stat_pearson
+        0.706
+        0.858
+        0.853
+        0.811
+        0.801
+        0.885
+
+== sessionInfo
+R version 4.4.1 (2024-06-14)
+Platform: x86_64-pc-linux-gnu
+Running under: Rocky Linux 9.3 (Blue Onyx)
+
+Matrix products: default
+BLAS:   /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRblas.so 
+LAPACK: /shared/EL9/explorer/R/4.4.1/lib64/R/lib/libRlapack.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.4.1   magrittr_2.0.3   cli_3.6.4        tools_4.4.1     
+ [5] pillar_1.10.1    glue_1.8.0       tibble_3.2.1     cellranger_1.1.0
+ [9] vctrs_0.6.5      lifecycle_1.0.4  pkgconfig_2.0.3  rlang_1.1.5     
