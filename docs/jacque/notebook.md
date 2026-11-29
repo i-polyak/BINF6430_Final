@@ -505,3 +505,18 @@ Observations:
 - Interpretation:  One of the two PH 14-day comparisons cleared the bar, and the other fell just short. The others stayed put except for under the SV1 design.
 The +0.20 threshold didn't account for a ceiling on PH 4mo vs 14d, but this is
 an observation made after the run.
+
+### no97 sensitivity test: complete
+
+- Branch no97-test; final commit 9447f4b (pushed to fork; not yet merged upstream)
+- Pre-run plan and thresholds committed first (f9848f7)
+- Stages and jobs: SVA 12225914, DESeq2 12226424, compare_to_paper 12226843
+  (12226841 cancelled, typo), fgsea 12227045
+- Result against pre-run thresholds:
+  - PH 14d vs intact: met in all three designs (+0.22 to +0.36)
+  - PH 4mo vs 14d: not met in any design (+0.15 to +0.20); ceiling noted after the run
+  - Other four contrasts within 0.05: met under none and batch; sv1 exception
+    (POA 4mo vs 14d) tracks the recomputed SV1
+- Still to do: PR to upstream; notify team; write interpretation
+
+
