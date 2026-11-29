@@ -321,3 +321,43 @@ SV1 mean by condition (allGEO_no97):
 - Caveat: removing SRR32153997 (SV1 = 0.415 in allGEO) lowers within-group
   spread, which raises R² by itself.
 - Interpretation: SV1 for allGEO_no97 is the same kind of variable as before, it still mostly reflects region and condition (R^2 0.868 and 0.813), and batch is still near zero (0.003).   The R^2 values went up slkightly compared with allGEO.  Part of that rise is expected simply because an extreme sample was removed.  So, removing SR32153997 didn't change what SV1 represents.  These numbers don't show in the sample distorting SV1.  What is still open: the main test, whether the PH 14-day comparisons move toward Table S1.  Pending DESeq2/fgsea.
+
+- Scripts for changes needed for DESeq2 committed as 3fbc5f3; ran fal3b50 plus uncommitted edits; committed afterward as 3fbc5ff3
+
+### DESeq2 run: allGEO_no97
+
+- Job 12226424 (2026-11-28), COMPLETED, 5 min, exit 0
+- Ran from fa13b50 plus uncommitted edits to deseq2_mouse.R (comment only) and
+  deseq2_mouse.sh (set:design loop); committed afterward as 3fbc5f3
+- R 4.4.1, DESeq2 1.46.0
+- BLAS: reference (libRblas.so); LAPACK: reference (libRlapack.so), 3.12.0
+- 32 samples; genes after rowSums > 1 filter: 42,383 (allGEO: 42,559)
+- Outputs: results/deseq2/jacque/r441/DE_allGEO_no97_{sv1,none,batch}/
+
+Protein-coding DEGs (padj < 0.05), PH 14d / PH 4mo / POA 14d / POA 4mo vs intact:
+
+| Design | allGEO (33) | allGEO_no97 (32) |
+|---|---|---|
+| sv1 | 23 / 78 / 37 / 57 | 15 / 80 / 26 / 60 |
+| none | 2 / 30 / 7 / 31 | 1 / 41 / 5 / 40 |
+| batch | 4 / 47 / 8 / 43 | 2 / 94 / 9 / 62 |
+
+Reference counts: Figure 2 (significant column) 13 / 82 / 14 / 70;
+Table S2 at padj < 0.05: 26 / 101 / 27 / 77.
+
+Low-count audit (allGEO_no97):
+
+| Design | NA p-values | DEGs with baseMean < 5 |
+|---|---|---|
+| sv1 | 0 | most (28–92 per contrast, all types) |
+| none | 31 | 0–1 |
+| batch | 39 | 0–1 |
+
+- PH 4mo vs intact changed most (batch 47 -> 94; none 30 -> 41), though the
+  removed sample is PH 14d.
+- Possible explanation (untested): one unusual sample inflates dispersion
+  estimates across all genes; removing it raises power everywhere. Check:
+  compare dispersions() between allGEO and allGEO_no97 dds.rds.
+- Interpretation: Changes possibly significant between PH 4mo vs intact, batch and none.  Will need to check dispersion rates.
+
+
