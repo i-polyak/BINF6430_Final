@@ -1,0 +1,4 @@
+09_lowcount_audit.R (cleared session, R 4.2.3) reproduced the 11/16 low-count audit exactly for both runs; wrote DESeq2_results/lowcount_audit.tsv and DESeq2_results_33/lowcount_audit.tsv.
+
+10_strand_check.R reproduced the strand check: Gm28040 (ENSMUSG00000115958, ENSMUSG00000098306) and Kiss1 (ENSMUSG00000116158) all chr1 + strand. Kiss1 (8,027 bp) lies entirely within ENSMUSG00000098306 and overlaps ENSMUSG00000115958 by 7,848 bp. Wrote supplement_comparisons/strand_check_Gm28040_Kiss1.tsv.
+
