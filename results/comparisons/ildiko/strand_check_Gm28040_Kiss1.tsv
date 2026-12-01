@@ -1,0 +1,4 @@
+gene	gene_id	gene_type	chr	start	end	strand	overlap_with_Kiss1_bp	same_strand_as_Kiss1
+Gm28040	ENSMUSG00000115958.2	protein_coding	chr1	133237565	133257460	+	7848	TRUE
+Gm28040	ENSMUSG00000098306.10	protein_coding	chr1	133237565	133257639	+	8027	TRUE
+Kiss1	ENSMUSG00000116158.2	protein_coding	chr1	133249613	133257639	+	NA	NA
