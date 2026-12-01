@@ -2,7 +2,7 @@
 # 07_fgsea.R
 # BINF6430 Final Project, Group 1: reproduction of Bloom et al. (2026), mouse arm
 # Author: Ildiko Polyak
-# Date:   2026-11-13
+# Date:   2026-11-13  (paths updated 2026-12-01)
 #
 # Purpose
 #   GSEA (fgsea) on Hallmark gene sets for both DESeq2 runs:
@@ -26,20 +26,25 @@
 #   R 4.2.3, Bioconductor 3.15: fgsea 1.22.0, ComplexHeatmap 2.12.1, circlize 0.4.16
 #
 # Inputs
-#   Phase3/inputs/mh.all.v2023.1.Mm.symbols.gmt
-#   Phase3/DESeq2_results/DE_<comparison>_vs_intact.tsv      (30 samples)
-#   Phase3/DESeq2_results_33/DE_<comparison>_vs_intact.tsv   (33 samples)
+#   BINF6430_DATA_DIR/inputs/mh.all.v2023.1.Mm.symbols.gmt
+#   BINF6430_DATA_DIR/DESeq2_results/DE_<comparison>_vs_intact.tsv      (30 samples)
+#   BINF6430_DATA_DIR/DESeq2_results_33/DE_<comparison>_vs_intact.tsv   (33 samples)
 #
 # Outputs (in each fgsea folder; folders must already exist)
 #   GSEA_hallmark_log2FC.tsv, GSEA_hallmark_stat.tsv   all 50 pathways x 4 comparisons
 #   GSEA_summary.tsv                                   significant pathways per ranking
 #   Heatmap_GSEA_hallmark_log2FC.pdf, Heatmap_GSEA_hallmark_stat.pdf
+#   sessionInfo.txt (in fgsea_results_33 only)    R and package versions
 # =============================================================================
 
 
 # ---- 1. Paths and packages --------------------------------------------------
-phase3 <- "C:/Users/ipoly/OneDrive/Desktop/BINF6430_Trans/Final Project/Phase3"
-inputs <- file.path(phase3, "inputs")
+# Project data folder: set once per computer, not in the scripts, e.g. in ~/.Rprofile:
+#   Sys.setenv(BINF6430_DATA_DIR = "C:/path/to/your/data/folder")
+data_dir <- Sys.getenv("BINF6430_DATA_DIR")
+if (data_dir == "" || !dir.exists(data_dir))
+  stop("Set BINF6430_DATA_DIR to the project data folder (see the comment above this line).")
+inputs <- file.path(data_dir, "inputs")
 
 library(fgsea)
 library(ComplexHeatmap)
@@ -167,13 +172,15 @@ gsea_run <- function(de_dir, out_dir, title_prefix, cutoffs = NULL) {
 # ---- 3. 30-sample run -------------------------------------------------------
 # 2026-11-12 result: significant log2FC 0/0/0/0; stat 13/31/10/20;
 # baseMean cutoffs 1/5/10/20 gave at most 0-4 per comparison
-gsea30 <- gsea_run(file.path(phase3, "DESeq2_results"),
-                   file.path(phase3, "fgsea_results"),
+gsea30 <- gsea_run(file.path(data_dir, "DESeq2_results"),
+                   file.path(data_dir, "fgsea_results"),
                    "Hallmark Pathways", cutoffs = c(1, 5, 10, 20))
 
 
 # ---- 4. 33-sample run (primary) ---------------------------------------------
 # 2026-11-13 result: significant log2FC 0/0/0/0; stat 5/27/5/17 (S1: 4/25/10/16)
-gsea33 <- gsea_run(file.path(phase3, "DESeq2_results_33"),
-                   file.path(phase3, "fgsea_results_33"),
+gsea33 <- gsea_run(file.path(data_dir, "DESeq2_results_33"),
+                   file.path(data_dir, "fgsea_results_33"),
                    "Hallmark (33 samples)")
+
+writeLines(capture.output(sessionInfo()), file.path(data_dir, "fgsea_results_33", "sessionInfo.txt"))

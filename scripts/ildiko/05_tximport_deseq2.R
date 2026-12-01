@@ -2,7 +2,7 @@
 # 05_tximport_deseq2.R
 # BINF6430 Final Project, Group 1: reproduction of Bloom et al. (2026), mouse arm
 # Author: Ildiko Polyak
-# Date:   2026-11-12
+# Date:   2026-11-12  (paths updated 2026-12-01)
 #
 # Purpose
 #   Import kallisto abundances (30 samples shared between GEO GSE288245 and the
@@ -15,13 +15,13 @@
 #   DESeq2 1.36.0, tximport 1.24.0, rhdf5 2.40.0, rtracklayer 1.56.1
 #   Full versions are written to DESeq2_results/sessionInfo.txt
 #
-# Inputs (Phase3/inputs/)
+# Inputs (BINF6430_DATA_DIR/inputs/)
 #   gencode.vM30.annotation.gtf.gz   GENCODE vM30 annotation (same release as kallisto index)
 #   sample_mapping_GSE288245.tsv     SRR to library name to condition (built in Phase 1)
 #   sampleTable_SVs.txt              authors' condition, batch, and SV1 per library
 #   ExplorerAbundanceFiles/SRRxxxxxxxx/abundance.h5   kallisto 0.48.0 output, 33 samples
 #
-# Outputs (Phase3/DESeq2_results/)
+# Outputs (BINF6430_DATA_DIR/DESeq2_results/)
 #   DE_<comparison>_vs_intact.tsv    full results per comparison, sorted by padj
 #   DEG_summary.tsv                  DEG counts vs paper
 #   sample_table_30.tsv              samples used in the model
@@ -31,10 +31,14 @@
 
 
 # ---- 1. Paths ---------------------------------------------------------------
-phase3 <- "C:/Users/ipoly/OneDrive/Desktop/BINF6430_Trans/Final Project/Phase3"
-inputs <- file.path(phase3, "inputs")
-abund  <- file.path(phase3, "ExplorerAbundanceFiles")
-outdir <- file.path(phase3, "DESeq2_results")
+# Project data folder: set once per computer, not in the scripts, e.g. in ~/.Rprofile:
+#   Sys.setenv(BINF6430_DATA_DIR = "C:/path/to/your/data/folder")
+data_dir <- Sys.getenv("BINF6430_DATA_DIR")
+if (data_dir == "" || !dir.exists(data_dir))
+  stop("Set BINF6430_DATA_DIR to the project data folder (see the comment above this line).")
+inputs <- file.path(data_dir, "inputs")
+abund  <- file.path(data_dir, "ExplorerAbundanceFiles")
+outdir <- file.path(data_dir, "DESeq2_results")
 dir.create(outdir, showWarnings = FALSE)
 
 library(tximport)

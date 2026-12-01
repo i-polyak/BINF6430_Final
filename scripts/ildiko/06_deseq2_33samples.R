@@ -2,7 +2,7 @@
 # 06_deseq2_33samples.R
 # BINF6430 Final Project, Group 1: reproduction of Bloom et al. (2026), mouse arm
 # Author: Ildiko Polyak
-# Date:   2026-11-13
+# Date:   2026-11-13  (paths updated 2026-12-01)
 #
 # Purpose
 #   DESeq2 on the 33 GEO samples (GSE288245), the sample set of the published
@@ -17,14 +17,14 @@
 #   SmartSVA 0.1.3 (with sva 3.44.0, qvalue 2.28.0), readxl 1.4.3.
 #   Full versions are written to DESeq2_results_33/sessionInfo.txt
 #
-# Inputs (Phase3/inputs/ unless noted)
+# Inputs (BINF6430_DATA_DIR/inputs/ unless noted)
 #   sample_mapping_GSE288245.tsv     SRR, library, GEO title, status (built in Phase 1)
 #   gencode.vM30.annotation.gtf.gz   GENCODE vM30 annotation
 #   sampleTable_SVs.txt              authors' GitHub SV1 (used only for a sanity check)
 #   supplemental table 2.xlsx        authors' DESeq2 output (for the DEG summary)
-#   Phase3/ExplorerAbundanceFiles/SRRxxxxxxxx/abundance.h5   kallisto output, 33 samples
+#   BINF6430_DATA_DIR/ExplorerAbundanceFiles/SRRxxxxxxxx/abundance.h5   kallisto output, 33 samples
 #
-# Outputs (Phase3/DESeq2_results_33/, folder must already exist)
+# Outputs (BINF6430_DATA_DIR/DESeq2_results_33/, folder must already exist)
 #   DE_<comparison>_vs_intact.tsv    full results per comparison, sorted by padj
 #   DEG_summary.tsv                  DEG counts vs S2 and paper, overlap, agreement with S2
 #   sample_table_33.tsv              samples, conditions, GEO batch, recomputed SV1
@@ -34,10 +34,14 @@
 
 
 # ---- 1. Paths and packages --------------------------------------------------
-phase3 <- "C:/Users/ipoly/OneDrive/Desktop/BINF6430_Trans/Final Project/Phase3"
-inputs <- file.path(phase3, "inputs")
-abund  <- file.path(phase3, "ExplorerAbundanceFiles")
-d33    <- file.path(phase3, "DESeq2_results_33")
+# Project data folder: set once per computer, not in the scripts, e.g. in ~/.Rprofile:
+#   Sys.setenv(BINF6430_DATA_DIR = "C:/path/to/your/data/folder")
+data_dir <- Sys.getenv("BINF6430_DATA_DIR")
+if (data_dir == "" || !dir.exists(data_dir))
+  stop("Set BINF6430_DATA_DIR to the project data folder (see the comment above this line).")
+inputs <- file.path(data_dir, "inputs")
+abund  <- file.path(data_dir, "ExplorerAbundanceFiles")
+d33    <- file.path(data_dir, "DESeq2_results_33")
 
 library(tximport)
 library(DESeq2)

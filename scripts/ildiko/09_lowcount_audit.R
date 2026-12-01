@@ -23,15 +23,19 @@
 #   R 4.2.3, Bioconductor 3.15, DESeq2 1.36.0
 #
 # Inputs (run 05 and 06 first)
-#   Phase3/DESeq2_results/dds.rds and DE_<comparison>_vs_intact.tsv      (30 samples)
-#   Phase3/DESeq2_results_33/dds33.rds and DE_<comparison>_vs_intact.tsv (33 samples)
+#   BINF6430_DATA_DIR/DESeq2_results/dds.rds and DE_<comparison>_vs_intact.tsv      (30 samples)
+#   BINF6430_DATA_DIR/DESeq2_results_33/dds33.rds and DE_<comparison>_vs_intact.tsv (33 samples)
 #
 # Outputs
-#   Phase3/DESeq2_results/lowcount_audit.tsv
-#   Phase3/DESeq2_results_33/lowcount_audit.tsv
+#   BINF6430_DATA_DIR/DESeq2_results/lowcount_audit.tsv
+#   BINF6430_DATA_DIR/DESeq2_results_33/lowcount_audit.tsv
 # =============================================================================
 
-phase3 <- "C:/Users/ipoly/OneDrive/Desktop/BINF6430_Trans/Final Project/Phase3"
+# Project data folder: set once per computer, not in the scripts, e.g. in ~/.Rprofile:
+#   Sys.setenv(BINF6430_DATA_DIR = "C:/path/to/your/data/folder")
+data_dir <- Sys.getenv("BINF6430_DATA_DIR")
+if (data_dir == "" || !dir.exists(data_dir))
+  stop("Set BINF6430_DATA_DIR to the project data folder (see the comment above this line).")
 library(DESeq2)
 
 comparisons <- c("PH_14d", "PH_4m", "POA_14d", "POA_4m")
@@ -61,10 +65,10 @@ runs <- list(
 )
 
 for (run in runs) {
-  res <- audit(file.path(phase3, run$dds), file.path(phase3, run$dir))
+  res <- audit(file.path(data_dir, run$dds), file.path(data_dir, run$dir))
   cat("\n", run$label, "\n", sep = "")
   print(res, row.names = FALSE)
-  write.table(res, file.path(phase3, run$dir, "lowcount_audit.tsv"),
+  write.table(res, file.path(data_dir, run$dir, "lowcount_audit.tsv"),
               sep = "\t", quote = FALSE, row.names = FALSE)
 }
 # 2026-11-16 result:

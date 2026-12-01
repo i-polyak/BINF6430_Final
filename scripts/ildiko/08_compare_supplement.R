@@ -2,7 +2,7 @@
 # 08_compare_supplement.R
 # BINF6430 Final Project, Group 1: reproduction of Bloom et al. (2026), mouse arm
 # Author: Ildiko Polyak
-# Date:   2026-11-13
+# Date:   2026-11-13  (paths updated 2026-12-01)
 #
 # Purpose
 #   Compare our results with the authors' supplemental tables
@@ -25,24 +25,29 @@
 #   R 4.2.3, Bioconductor 3.15: DESeq2 1.36.0, fgsea 1.22.0, readxl 1.4.3
 #
 # Inputs
-#   Phase3/inputs/: supplemental table 1/2/3.xlsx, samplekey.txt,
+#   BINF6430_DATA_DIR/inputs/: supplemental table 1/2/3.xlsx, samplekey.txt,
 #                   sample_mapping_GSE288245.tsv, mh.all.v2023.1.Mm.symbols.gmt
-#   Phase3/DESeq2_results/, DESeq2_results_33/ (DE tables, dds33.rds)
-#   Phase3/fgsea_results/, fgsea_results_33/ (GSEA tables)
+#   BINF6430_DATA_DIR/DESeq2_results/, DESeq2_results_33/ (DE tables, dds33.rds)
+#   BINF6430_DATA_DIR/fgsea_results/, fgsea_results_33/ (GSEA tables)
 #   Run 05, 06, and 07 first.
 #
-# Outputs (Phase3/supplement_comparisons/, folder must already exist)
+# Outputs (BINF6430_DATA_DIR/supplement_comparisons/, folder must already exist)
 #   GSEA_vs_S1.tsv, GSEA_S1_vs_S2stat_matrix.tsv, Fig1D_pathways_vs_S1.tsv,
 #   DE30_vs_S2.tsv, DE33_vs_S2.tsv, baseMean_vs_S2.tsv
+#   sessionInfo.txt                  R and package versions
 # =============================================================================
 
 
 # ---- 1. Paths and packages --------------------------------------------------
-phase3 <- "C:/Users/ipoly/OneDrive/Desktop/BINF6430_Trans/Final Project/Phase3"
-inputs <- file.path(phase3, "inputs")
-d30    <- file.path(phase3, "DESeq2_results")
-d33    <- file.path(phase3, "DESeq2_results_33")
-sc     <- file.path(phase3, "supplement_comparisons")
+# Project data folder: set once per computer, not in the scripts, e.g. in ~/.Rprofile:
+#   Sys.setenv(BINF6430_DATA_DIR = "C:/path/to/your/data/folder")
+data_dir <- Sys.getenv("BINF6430_DATA_DIR")
+if (data_dir == "" || !dir.exists(data_dir))
+  stop("Set BINF6430_DATA_DIR to the project data folder (see the comment above this line).")
+inputs <- file.path(data_dir, "inputs")
+d30    <- file.path(data_dir, "DESeq2_results")
+d33    <- file.path(data_dir, "DESeq2_results_33")
+sc     <- file.path(data_dir, "supplement_comparisons")
 
 library(readxl)
 library(fgsea)
@@ -133,7 +138,7 @@ g_s2_stat <- gsea_s2("stat", names(sheets6))
 
 # Our GSEA results, read from 07_fgsea.R output
 read_gsea <- function(dir, file) {
-  tab <- read.delim(file.path(phase3, dir, file))
+  tab <- read.delim(file.path(data_dir, dir, file))
   split(tab, tab$comparison)[comparisons]
 }
 g30_lfc  <- read_gsea("fgsea_results",    "GSEA_hallmark_log2FC.tsv")
@@ -295,3 +300,5 @@ wt(bm, file.path(sc, "baseMean_vs_S2.tsv"))
 # 2026-11-12: Spearman 0.9993; log2 Pearson (expressed) 0.9991; ratio median 0.999
 
 print(list.files(sc))
+
+writeLines(capture.output(sessionInfo()), file.path(sc, "sessionInfo.txt"))

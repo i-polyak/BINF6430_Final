@@ -18,15 +18,19 @@
 #   R 4.2.3, Bioconductor 3.15, rtracklayer 1.56.1
 #
 # Input
-#   Phase3/inputs/gencode.vM30.annotation.gtf.gz
+#   BINF6430_DATA_DIR/inputs/gencode.vM30.annotation.gtf.gz
 #
 # Output
-#   Phase3/supplement_comparisons/strand_check_Gm28040_Kiss1.tsv
+#   BINF6430_DATA_DIR/supplement_comparisons/strand_check_Gm28040_Kiss1.tsv
 # =============================================================================
 
-phase3 <- "C:/Users/ipoly/OneDrive/Desktop/BINF6430_Trans/Final Project/Phase3"
+# Project data folder: set once per computer, not in the scripts, e.g. in ~/.Rprofile:
+#   Sys.setenv(BINF6430_DATA_DIR = "C:/path/to/your/data/folder")
+data_dir <- Sys.getenv("BINF6430_DATA_DIR")
+if (data_dir == "" || !dir.exists(data_dir))
+  stop("Set BINF6430_DATA_DIR to the project data folder (see the comment above this line).")
 
-gtf <- rtracklayer::import(file.path(phase3, "inputs", "gencode.vM30.annotation.gtf.gz"))
+gtf <- rtracklayer::import(file.path(data_dir, "inputs", "gencode.vM30.annotation.gtf.gz"))
 g   <- gtf[gtf$type == "gene" & gtf$gene_name %in% c("Gm28040", "Kiss1")]
 rm(gtf)
 
@@ -49,7 +53,7 @@ genes$same_strand_as_Kiss1  <- ifelse(genes$gene == "Kiss1", NA,
                                       genes$chr == kiss$chr & genes$strand == kiss$strand)
 
 print(genes, row.names = FALSE)
-write.table(genes, file.path(phase3, "supplement_comparisons", "strand_check_Gm28040_Kiss1.tsv"),
+write.table(genes, file.path(data_dir, "supplement_comparisons", "strand_check_Gm28040_Kiss1.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 # 2026-11-16 result: Gm28040 (ENSMUSG00000115958, ENSMUSG00000098306) and Kiss1
 # (ENSMUSG00000116158) all on chr1, + strand; Kiss1 (133,249,613-133,257,639)
