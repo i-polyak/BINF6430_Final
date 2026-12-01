@@ -1,0 +1,5 @@
+contrast	deg_protein_coding	deg_pc_baseMean_ge5	deg_pc_baseMean_lt5	paper_fig2
+PH_14dOVX_vs_intact	23	10	13	13
+PH_4mOVX_vs_intact	78	56	22	82
+POA_14dOVX_vs_intact	37	18	19	14
+POA_4mOVX_vs_intact	57	36	21	70

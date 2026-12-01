@@ -14,7 +14,6 @@
 # Add a personal library (default $HOME/binf6430_r441_lib) ahead of the
 # shared one, so ggplot2 can be found there without changing R_LIBS_USER
 # for every other script in this folder. See "First-time setup" in README.md.
-.libPaths(c(Sys.getenv("FIGURE_LIB", unset = file.path(Sys.getenv("HOME"), "binf6430_r441_lib")), .libPaths()))
 
 suppressPackageStartupMessages(library(ggplot2))
 
@@ -95,8 +94,7 @@ p <- ggplot(df, aes(x = contrast, y = pathway, fill = NES_plot)) +
 h <- max(5, 0.18 * length(levels_top_down) + 2)
 out <- file.path(figdir, sprintf("Fig1D_NES_heatmap_%s_%s", set_name, design_name))
 ggsave(paste0(out, ".pdf"), p, width = 9, height = h)
-ggsave(paste0(out, ".png"), p, width = 9, height = h, dpi = 300)
-cat("Saved", paste0(out, ".pdf"), "and .png\n")
+cat("Saved", paste0(out, ".pdf"), "\n")
 
 cat("\n== sessionInfo\n")
 print(sessionInfo())
