@@ -372,3 +372,47 @@ it, decided with the group to build a shared conda environment file instead
   comments are added, marking where a later choice (prefilter, gene types,
   seed placement, etc.) differed from what my own scripts originally did,
   for documentation purposes.
+## 2026-12-01 — Figures finally rendering: disconnect, reinstall, stale override, PNG support
+
+- Picked back up from 2026-11-29's correction (install_r441.R is the right,
+  reproducible per-account setup; no shared conda/renv needed).
+- First attempt failed: `scripts/project/00_install_r441.R` didn't exist on
+  the `final-directory`/`anaita-cleanup` branches (never actually copied
+  over from `scripts/jacque/`). Ran `scripts/jacque/install_r441.R` directly
+  instead, pointed at my own `/courses/.../lashley.an/Rlib_r4.4.1_bioc3.20`.
+- Got disconnected from Explorer mid-install. Reconnected, re-set the
+  environment (module/export don't persist across sessions), and found the
+  install had left a corrupted library: folders existed (ls showed 109
+  packages, including tibble) but `library(tibble)` failed inside a batch
+  job with "there is no package called 'tibble'" -- a partial/interrupted
+  write looked complete from a directory listing but wasn't.
+- Fix: wiped the library (`rm -rf "$R_LIBS_USER"`) and reinstalled inside
+  `tmux`, so a future disconnect can't kill the install again. Verified
+  properly this time: `library(tibble); library(ggplot2)` actually loads,
+  not just "the folder exists". Versions matched Jacque's committed
+  `environment/jacque/r441_bioc320_packages.tsv` exactly (ggplot2 3.5.1,
+  rlang 1.1.5, tibble 3.2.1).
+- Figures still failed after the clean reinstall, with the identical
+  "no package called 'tibble'" error -- traced to a leftover bug of my own:
+  `10_fig1D_heatmap.sh`/`11_fig2_volcano.sh` still had the `FIGURE_LIB`
+  override added in an earlier (now-obsolete) workaround, silently
+  re-pointing `R_LIBS_USER` at a different, incomplete personal library
+  (`$HOME/binf6430_r441_lib`) right after the diagnostic log printed the
+  correct path. The matching `.libPaths()` prepend was also still present in
+  both `.R` scripts. Removed all four instances.
+- Next failure, much further along (DEG summary table printed correctly,
+  ggplot object built): `ggsave()` to `.png` failed with "no png support in
+  this version of R" -- this R 4.4.1 module build lacks PNG/Cairo graphics
+  support (a system-library limitation, not a package issue). Removed the
+  `.png` ggsave() calls from both scripts; kept `.pdf` only (R's PDF device
+  has no external dependency).
+- Both figures now render: `Fig1D_NES_heatmap_allGEO_sv1.pdf` (~10 KB),
+  `Fig2_volcano_allGEO_sv1.pdf` (~2.3 MB), `Fig2_DEG_counts_allGEO_sv1.tsv`.
+  Committed and pushed to `final-directory`.
+
+### Summary
+Four distinct, unrelated problems stacked on top of each other: a missing
+file path, a connection-interrupted install, my own leftover workaround
+code, and an R-build limitation. Each layer had to be fully resolved and
+re-verified (not assumed fixed) before the next one became visible. Final
+pipeline now produces both required figures end to end.
