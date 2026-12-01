@@ -1,0 +1,5 @@
+comparison	NA_pvalues	DEGs_all	DEGs_all_baseMean_lt5	DEGs_pc	DEGs_pc_baseMean_lt5	DEGs_pc_baseMean_ge5	median_top_share_pc
+PH_14d	0	75	58	19	13	6	0.28
+PH_4m	0	114	50	56	12	44	0.08
+POA_14d	0	106	79	30	16	14	0.27
+POA_4m	0	140	79	55	16	39	0.08
