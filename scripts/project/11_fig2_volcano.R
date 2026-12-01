@@ -15,7 +15,6 @@
 # Add a personal library (default $HOME/binf6430_r441_lib) ahead of the
 # shared one, so ggplot2 can be found there without changing R_LIBS_USER
 # for every other script in this folder. See "First-time setup" in README.md.
-.libPaths(c(Sys.getenv("FIGURE_LIB", unset = file.path(Sys.getenv("HOME"), "binf6430_r441_lib")), .libPaths()))
 
 suppressPackageStartupMessages(library(ggplot2))
 
@@ -102,8 +101,7 @@ p <- ggplot(df, aes(x = log2FoldChange, y = -log10(padj), colour = class)) +
 
 out <- file.path(figdir, sprintf("Fig2_volcano_%s_%s", set_name, design_name))
 ggsave(paste0(out, ".pdf"), p, width = 9, height = 8)
-ggsave(paste0(out, ".png"), p, width = 9, height = 8, dpi = 300)
-cat("Saved", paste0(out, ".pdf"), "and .png\n")
+cat("Saved", paste0(out, ".pdf"), "\n")
 
 cat("\n== sessionInfo\n")
 print(sessionInfo())
