@@ -51,4 +51,3 @@ rm -rf "$RAW/$SRR" "$TMP"
 touch "$RAW/${SRR}.done"
 
 echo "${SRR} finished at $(date)"
-EOF
