@@ -772,3 +772,49 @@ reads as if it shows the mouse Hallmark results generally.
   column 5 does not exist.
 - Conclusion: the posted code cannot have produced Fig. 1D from the published tables as
   written; the intermediate input file and the final plotting settings are not in the repo.
+
+### Fig. 1D rerun (26 pathways): job 12370512
+
+- Output: results/project/figures/Fig1D_NES_heatmap_allGEO_sv1_paper26.pdf
+  (26 rows from metadata/fig1D_pathways.txt; NES range -1.66 to 2.49; scale -4 to 4,
+  white at 0; no warnings)
+- Earlier all-pathways version kept as Fig1D_NES_heatmap_allGEO_sv1_all.pdf. To regenerate
+  it, temporarily remove metadata/fig1D_pathways.txt.
+
+Comparison with published Fig. 1D (Wald-statistic panel):
+- Same overall pattern: strongest changes at PH 4m; Interferon alpha/gamma strongly
+  positive in all four columns; Cholesterol Homeostasis, Fatty Acid Metabolism and
+  mTORC1 negative at PH 4m; inflammatory pathways (IL6/JAK/STAT3, TNFa, Inflammatory
+  Response, Complement) positive at PH 4m and POA 4m.
+- Differences in significance: ours has many `***` cells; the published figure has no `***`
+  anywhere (max `**`). Several published * / `**` cells are unmarked in ours (e.g., PH 14d
+  Adipogenesis/Allograft/Apoptosis; POA 4m Adipogenesis, Cholesterol Homeostasis,
+  Estrogen Response Early). Some cells also differ in sign at POA 4m (e.g., Estrogen
+  Response Early: published negative `**`, ours weakly positive).
+- log2FC panel (the ranking in the authors' posted code): weak NES, no significant cells.
+  The published figure has significant cells, so it was not made from an lfc ranking.
+  This matches the earlier finding that Table S1 is reproduced by the Wald-statistic
+  ranking.
+- Open: why the published figure has no `***` at all. Check whether any padj < 0.001
+  appears in Table S1.
+
+
+### Table S1 p-value floor (explains the missing *** in Fig. 1D)
+
+Source: jci_insight_207270_sdt1.xlsx: 300 rows = 50 pathways × 6 comparisons
+(Pathway, Normalized Enrichment Score, Comparison, adjusted_pvalue).
+
+- Minimum padj 0.00815; no padj < 0.001; 43 < 0.01; 78 < 0.05.
+- 11 pathways tie at exactly 0.00815 (PH 4m vs intact). Minimum padj per comparison:
+  PH 14d 0.042, PH 4m 0.008, POA 14d 0.017, POA 4m 0.009, PH 4m vs 14d 0.009,
+  POA 4m vs 14d 0.035.
+- A tied floor like this indicates permutation-limited p-values. The posted code sets
+  eps = 0 (multilevel estimation of small p-values), which does not produce a floor, so
+  Table S1 was not generated with the posted fgsea settings. Our runs use eps = 0,
+  hence the `***` cells in our Fig. 1D.
+- Consequence: differences in asterisks between our Fig. 1D and the published one are
+  partly a p-value-method difference, not a biological one. Compare NES values, not
+  significance marks.
+- Naming in Table S1: "mTORC2 signaling" (= HALLMARK_MTORC1_SIGNALING),
+  "TNF_alpha Signaling via NK_B" (κ lost), "POA 14d vs  intact" (double space).
+

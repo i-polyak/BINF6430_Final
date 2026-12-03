@@ -87,9 +87,15 @@ wrapper runs Jacque's original set of runs.
 
 ### Optional inputs for the figures
 
-- `metadata/fig1D_pathways.txt`: one `HALLMARK_` name per line, in the published
-  Fig. 1D order. If present, the heatmap shows only those pathways, for a
-  row-by-row comparison with the paper; otherwise it shows all tested pathways.
+- `metadata/fig1D_pathways.txt`: the 26 `HALLMARK_` names in the published 
+  Fig. 1D, in figure order (read off the figure: 
+ `metadata/jacque/read_off_table_fig1d_pathways.txt`;
+  verified as the Table S7 human-significant pathways, padj < 0.05, 
+  minus Bile Acid Metabolism; see docs/jacque/notebook.md, 2026-12-03). 
+  When present, the heatmap shows only these rows. The output keeps the 
+  name `Fig1D_NES_heatmap_<set>_<design>.pdf`, so rename it after each 
+  run (`_paper26` or `_all`). To draw all pathways, temporarily move this 
+  file aside.
 - `metadata/fig2_labelled_genes.tsv`: a column `ensembl_id` (no version) of the
   genes labelled in the published Fig. 2. If absent, the 10 most significant
   protein-coding DEGs (baseMean ≥ 5) per contrast are labelled. Gm28040 is always
