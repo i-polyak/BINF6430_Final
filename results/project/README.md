@@ -14,7 +14,7 @@ Job logs for those runs are in `logs/jacque/`.
 | `comparisons/DE_<set>_<design>/` | `comparison_to_paper.txt`: agreement with Table S2 and DEG overlap |
 | `fgsea/DE_<set>_<design>/GSEA_<rank>/` | fgsea tables, comparison with Table S1, pathway name map |
 | `fgsea/paperS2/<rank>/` | fgsea run on the authors' own Table S2 |
-| `figures/` | Fig. 1D heatmap and Fig. 2 volcano plots with DEG counts |
+| `figures/` | `Fig1D_NES_heatmap_allGEO_sv1_paper26.pdf` (the 26 pathways in the published Fig. 1D), `Fig1D_NES_heatmap_allGEO_sv1_all.pdf` (all tested pathways), Fig. 2 volcano plots with DEG counts |
 
 Primary analysis: `allGEO` (all 33 GEO samples), design `~ SV1 + condition`
 (`DE_allGEO_sv1`). Sensitivity analyses: `matched` and `authorsSV1` (the 30
