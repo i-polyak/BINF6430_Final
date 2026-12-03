@@ -759,3 +759,16 @@ reads as if it shows the mouse Hallmark results generally.
 - file metadata/fig1D_pathways.txt # (verified copy of the one above.)
 
 
+### Authors' heatmap code (GeneSetEnrichmentAnalysis.Rmd, last chunk) vs published Fig. 1D
+
+- Selects no pathways: plots every row of its input table; padj thresholds set the
+  asterisks only (`*** < 0.001, ** < 0.01, * < 0.05`). Missing NES filled with 0,
+  missing padj with 0.99.
+- Color scale: colorRamp2(c(0, 1.25, 2.5), blue/white/red): white at NES 1.25, all
+  negative NES clamped to blue. Published Fig. 1D: color bar -4 to 4, white at 0.
+- Input format: expects .txt with columns condition, pathway, NES, pval, padj, and selects
+  columns by position (c(1,2,3), c(1,5,3)). Tables S1/S7 are .xlsx with 4 columns
+  (Pathway, Normalized Enrichment Score, Comparison, adjusted_pvalue): names differ and
+  column 5 does not exist.
+- Conclusion: the posted code cannot have produced Fig. 1D from the published tables as
+  written; the intermediate input file and the final plotting settings are not in the repo.
