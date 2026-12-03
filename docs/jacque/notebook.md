@@ -695,3 +695,67 @@ Open:
   and the NES heatmaps not regenerated for r441
 - Optional cleanup: delete merged branches (decision-log, phase-c-rerun, no97-test,
   readme-updates)
+
+
+## 2025-12-03 Figure 1D pathway list; group questions (strandness, GEO counts)
+
+**#2 Reverse-stranded run: yes, drop it and report it as a limitation.**
+- The paper's Gm28040 (ENSMUSG00000115958) overlaps Kiss1 on the SAME strand (+),
+  so stranded vs unstranded quantification cannot change how reads are split between them.
+- Our unstranded counts already agree with Table S2 (baseMean Spearman 0.999).
+- Limitation wording: library strandedness is not reported and we quantified unstranded;
+  for the headline gene this cannot matter, but genes overlapping on opposite strands
+  elsewhere could be affected (not tested).
+
+**#3 GEO counts file: done.**
+- GSE288245_Navarro_counts.txt.gz holds the 33 GEO samples (includes L534_5_S5) and the
+  same 42,824 genes as Table S2 (gene symbols, not Ensembl IDs).
+- Its values are normalized, not raw counts: non-integer, no zeros (min 9.94), ~4x Table S2
+  baseMean. It correlates with our counts per sample (Spearman 0.978–0.990).
+- So it confirms the sample set and gene universe but can't serve as an independent
+  raw-count check. Script and log: scripts/project/checks/check_geo_counts.R,
+  logs/jacque/check_geo_counts_20261129.log.
+
+
+### Fig. 1D pathway list: checked against Table S7 (human GSEA)
+
+Source: jci_insight_207270_sdt7.xlsx (sheet TableS7): 50 pathways × 3 comparisons
+(46-50, 51-55, 56-60 vs <45); columns Pathway, NES, Comparison, adjusted_pvalue.
+
+- 27 pathways have padj < 0.05 in at least one comparison (the same 27 are significant
+  in 51-55 vs <45 alone).
+- All 26 pathways read off Fig. 1D are among those 27.
+- The one significant human pathway NOT in Fig. 1D: Bile Acid Metabolism
+  (padj 0.050 in 46-50, 7.8e-4 in 51-55, 0.37 in 56-60).
+- The paper's text says "26 Hallmark pathways significantly affected in the human
+  dataset"; Table S7 gives 27 at padj < 0.05. Bile Acid Metabolism accounts for the
+  difference; why it was dropped is not stated.
+- Table S7 names TNF-α inconsistently ("TNF_alpha Signaling via NF_B" in two comparisons,
+  "TNFalpha Signaling via NF_B" in the third; the κ character was lost).
+
+Conclusion: Fig. 1D rows = the human-significant Hallmark pathways (padj < 0.05, Table S7)
+minus Bile Acid Metabolism, in alphabetical order. The read-off list is confirmed.
+
+### Fig. 1D row selection: checked against the mouse table (Table S1)
+
+Check: paper's mouse padj (Table S1, via results/project/fgsea/DE_allGEO_sv1/GSEA_stat/
+GSEA_vs_paper_all.txt), four vs-intact contrasts (the figure's columns), padj < 0.05.
+
+- 29 Hallmark pathways are significant in at least one of those mouse contrasts.
+- 11 of them are NOT shown in Fig. 1D: Apical Junction, DNA Repair, E2F Targets,
+  G2M Checkpoint, Heme Metabolism, KRAS Signaling Dn, MYC Targets V1, MYC Targets V2,
+  Oxidative Phosphorylation, Peroxisome, UV Response Dn.
+- So 18 of the 26 rows are mouse-significant; the other 8 rows have no significant mouse
+  enrichment (no asterisk in the figure).
+- Bile Acid Metabolism is present in Table S1 (6 rows, one per contrast), so it was
+  available for the figure and left out.
+
+Conclusion: Fig. 1D's rows were not chosen from the mouse results. They match the
+human-significant pathways in Table S7 (padj < 0.05) minus Bile Acid Metabolism.
+Neither the selection rule nor the Bile Acid omission is stated in the paper; the legend
+reads as if it shows the mouse Hallmark results generally.
+
+- File metadata/jacque/read_data_off_fig1d_pathways.txt # created from figure
+- file metadata/fig1D_pathways.txt # (verified copy of the one above.)
+
+
