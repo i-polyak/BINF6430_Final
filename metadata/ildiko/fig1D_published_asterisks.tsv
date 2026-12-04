@@ -1,0 +1,27 @@
+pathway	PH_14d	PH_4m	POA_14d	POA_4m
+Adipogenesis	*	**	*	**
+Allograft Rejection	*	**	*	**
+Angiogenesis	-	**	*	**
+Apoptosis	*	**	*	**
+Cholesterol Homeostasis	-	**	-	**
+Coagulation	-	-	-	-
+Complement	-	**	-	-
+Epithelial Mesenchymal Transition	-	*	-	-
+Estrogen Response - Early	-	**	-	**
+Estrogen Response - Late	-	-	-	-
+Fatty Acid Metabolism	-	**	-	-
+Glycolysis	-	-	-	-
+Hypoxia	-	*	*	**
+IL2 STAT5 Signaling	-	**	-	*
+IL6 JAK STAT3 Signaling	-	**	-	**
+Inflammatory Response	-	-	-	-
+Interferon-Alpha Response	-	**	*	**
+Interferon-Gamma Response	-	*	-	-
+KRAS Signaling - Up	-	-	-	-
+mTORC1 Signaling	-	*	-	-
+Myogenesis	-	**	-	-
+p53 Pathway	-	-	-	-
+TGF beta Signaling	-	-	-	-
+TNF alpha Signaling via NFkB	-	*	-	-
+UV Response - Up	-	-	-	-
+Xenobiotic Metabolism	-	-	-	-
