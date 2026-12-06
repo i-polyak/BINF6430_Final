@@ -1,0 +1,7 @@
+gene_id "ENSMUSG00000115958.2"	transcript_id "ENSMUST00000193888.6"	gene_name "Gm28040"	transcript_type "protein_coding"
+gene_id "ENSMUSG00000115958.2"	transcript_id "ENSMUST00000194044.6"	gene_name "Gm28040"	transcript_type "protein_coding"
+gene_id "ENSMUSG00000115958.2"	transcript_id "ENSMUST00000195286.5"	gene_name "Gm28040"	transcript_type "protein_coding"
+gene_id "ENSMUSG00000098306.10"	transcript_id "ENSMUST00000184603.8"	gene_name "Gm28040"	transcript_type "protein_coding"
+gene_id "ENSMUSG00000098306.10"	transcript_id "ENSMUST00000183489.4"	gene_name "Gm28040"	transcript_type "nonsense_mediated_decay"
+gene_id "ENSMUSG00000116158.2"	transcript_id "ENSMUST00000007433.5"	gene_name "Kiss1"	transcript_type "protein_coding"
+gene_id "ENSMUSG00000116158.2"	transcript_id "ENSMUST00000178033.5"	gene_name "Kiss1"	transcript_type "protein_coding"
