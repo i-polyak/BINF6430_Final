@@ -818,3 +818,117 @@ Source: jci_insight_207270_sdt1.xlsx: 300 rows = 50 pathways × 6 comparisons
 - Naming in Table S1: "mTORC2 signaling" (= HALLMARK_MTORC1_SIGNALING),
   "TNF_alpha Signaling via NK_B" (κ lost), "POA 14d vs  intact" (double space).
 
+### Where the authors' materials don't match what they published
+
+A. Posted code ≠ published outputs (the code cannot produce what's in the paper)
+1. Ranking: the posted GSEA code ranks genes by log2FC; Table S1 is reproduced only with
+   the Wald statistic (with log2FC, ~0 pathways are significant).
+2. P-values: the posted code uses eps = 0 (precise small p-values); Table S1 has a
+   permutation floor (min padj 0.008, 11 tied), so it came from different settings.
+3. Heatmap colors: the posted code puts white at NES 1.25 and clamps negatives to blue;
+   the published Fig. 1D runs -4 to 4 with white at 0.
+4. Heatmap input: the posted code expects .txt files with different column names and a
+   5th column; Tables S1/S7 have 4 columns, so it can't read them as published.
+
+B. Undisclosed analysis choices (done, but not stated)
+5. Fig. 1D rows: the 26 human-significant pathways (Table S7) minus Bile Acid
+   Metabolism, not the mouse results. 11 mouse-significant pathways are hidden and
+   8 non-significant ones shown.
+6. Fig. 2 DEG counts: based on the authors' "significant" column, not padj < 0.05.
+
+C. Inconsistent sample sets
+7. The GitHub sample files and the GEO deposit are different sets of 33 (3 libraries
+   differ). Table S2 matches the GEO set; Table S1's PH 14d results match a set without
+   L534_5_S5, as in the GitHub set (supported by the no97 test, not proven).
+
+
+### Section 6: drawbacks not identified by the authors (facts)
+
+A. The posted code does not produce the published results
+1. Ranking: posted GSEA code ranks by log2FC; Table S1 is reproduced only by the
+   Wald statistic (log2FC gives ~0 significant pathways).
+2. P-values: posted code uses eps = 0; Table S1 has a permutation floor (min padj 0.008, 11 pathways tied). So no padj < 0.001 is possible, though the Fig. 1D legend defines `***`.
+3. Heatmap code: color scale (white at NES 1.25, negatives clamped) ≠ published (-4 to 4, white at 0); expects columns that Tables S1/S7 don't have.
+
+B. Undisclosed choices that shape what the reader sees
+4. Fig. 1D rows = human-significant pathways (paragraph drafted above).
+5. Fig. 2 DEG counts: the legend says FDR < 0.05 (13/82/14/70 protein-coding DEGs),
+   but Table S2 at padj < 0.05 gives 26/101/27/77. The figure's counts match the
+   authors' "significant" column, an extra filter not described in the paper.
+6. The text says 26 human-significant Hallmark pathways; Table S7 has 27 at
+   padj < 0.05 (Bile Acid Metabolism). Internal inconsistency.
+
+C. Data and annotation issues
+7. Sample sets: the GitHub sample files and the GEO deposit are different sets of 33
+   (3 libraries differ). Table S2 matches GEO; Table S1's PH 14d results match a set
+   without L534_5_S5 (our no97 test; supported, not proven).
+8. Gm28040, the headline gene: GENCODE vM30 has TWO genes named Gm28040; the paper's is
+   ENSMUSG00000115958. It overlaps Kiss1 on the same strand, so kallisto splits shared
+   reads between them by its statistical model, not by strand. Kiss1 itself gets
+   almost no reads (baseMean ~2 vs ~64). The "largest change" may partly reflect
+   how overlapping transcripts were assigned, and the "kisspeptin isoform" claim is
+   untested.
+9. Unreported settings: kallisto version and options, and library strandedness.
+10. SV1 largely tracks the biology being tested (R² with region ~0.70, condition
+    ~0.75; batch ~0): adjusting for it may absorb part of the condition effect.
+    Not discussed.
+11. DEG counts are fragile: with the SV1 design, most DEGs have very low counts
+    (baseMean < 5), and the outlier check is effectively off. Counts shift with
+    design choices (the 14 d < 4 mo pattern holds, the numbers don't).
+
+D. Translational points (your clinical voice; need outside citations)
+12. Human cohort: surgical menopause status is unknown (an oophorectomized donor would
+    be a different estrogen history). The authors list only menopausal status and
+    hormone therapy.
+13. Human reference group is small: <45 has n = 4, and every human GSEA and DEG
+    comparison is against it. The authors mention overall n = 31, not this.
+14. No symptom-level endpoint: mouse "VMS" rests on core temperature. Check the
+    literature on what rodent hot-flash models usually measure; tail skin
+    temperature is common, so verify and cite before using.
+
+- Plan is to pick 4-6 of these, but not all 14; strongest are specific and backed by data: 4, 5, 1-2, 8 and 7 (Marcus's suggestion)
+
+
+
+## 2026-12-05 Paper writing is in progress but there are questions about Gm28040
+### Gm28040 / Kiss1 transcripts (GENCODE vM30)
+Log: logs/jacque/gm28040_kiss1_transcript_map_20261205.txt
+
+| Gene | Gene ID | Transcripts | Type |
+|---|---|---|---|
+| Gm28040 (the paper's gene) | ENSMUSG00000115958 | ENSMUST00000193888, ENSMUST00000194044, ENSMUST00000195286 | all protein-coding |
+| Gm28040 (second gene) | ENSMUSG00000098306 | ENSMUST00000184603 (protein-coding), ENSMUST00000183489 (NMD) | |
+| Kiss1 | ENSMUSG00000116158 | ENSMUST00000007433, ENSMUST00000178033 | protein-coding |
+
+
+
+### Gm28040 / Kiss1 at transcript level: PH intact vs PH 14 d (kallisto est_counts)
+Log: logs/jacque/gm28040_kiss1_transcripts_20261205.txt
+
+Where the reads go
+- Essentially all Gm28040 reads land on ONE transcript of the paper's gene:
+  ENSMUST00000195286. Its other two transcripts get ~0.
+- Kiss1's two transcripts get ~0 in nearly every sample (occasional 1.7–3.3 counts).
+- The second Gm28040 gene: only its NMD transcript gets a few reads, in some samples.
+
+ENSMUST00000195286 by sample
+| Group | Sample | est_counts | TPM |
+|---|---|---|---|
+| PH intact | SRR32154000 | 15.7 | 0.75 |
+| PH intact | SRR32154025 | 15.1 | 0.31 |
+| PH intact | SRR32154024 | 13.8 | 0.61 |
+| PH intact | SRR32153999 | 16.0 | 0.76 |
+| PH 14 d | **SRR32153997** | **24.0** | **1.04** |
+| PH 14 d | SRR32154023 | 85.0 | 2.45 |
+| PH 14 d | SRR32154022 | 103.0 | 3.36 |
+| PH 14 d | SRR32154021 | 99.3 | 2.22 |
+| PH 14 d | SRR32153998 | 76.1 | 3.00 |
+| PH 14 d | SRR32153996 | 165.8 | 7.76 |
+
+- SRR32153997 is the low outlier of the PH 14 d group: TPM 1.04 vs 2.2–7.8 for the other
+  five, much closer to the intact samples (0.3–0.8). This holds in TPM, which
+  accounts for its lower sequencing depth, not just in raw counts.
+- So including 97 weakens the PH 14 d vs intact Gm28040 effect, consistent with its
+  pull on the PH 14 d comparisons in the no97 test.### Gm28040 / Kiss1 at transcript level: PH intact vs PH 14 d (kallisto est_counts)
+Log: logs/jacque/gm28040_kiss1_transcripts_20261205.txt
+
