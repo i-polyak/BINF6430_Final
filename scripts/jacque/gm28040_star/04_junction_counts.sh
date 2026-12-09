@@ -1,12 +1,12 @@
 #!/bin/bash
 # Gm28040/Kiss1 junction check, step 4: count reads across each gene's unique
-# first-exon junction, from STAR SJ.out.tab (intron coordinates, chr1, + strand).
+# first-exon junction, from STAR SJ.out.tab (whole-genome alignments, 03b) (intron coordinates, chr1, + strand).
 # SJ.out.tab columns: 1 chr, 2 intron start, 3 intron end, 4 strand, 5 motif,
 #   6 annotated, 7 unique reads, 8 multimapping reads, 9 max overhang.
 # Run from the repo root: bash scripts/jacque/gm28040_star/04_junction_counts.sh
 set -euo pipefail
 
-ALN_DIR="${ALN_DIR:-/scratch/caldwell.ja/final_project/star_chr1/align}"
+ALN_DIR="${ALN_DIR:-/scratch/caldwell.ja/final_project/star_genome/align}"
 KEY="${KEY:-scripts/jacque/samplekey.txt}"
 OUT="${OUT:-results/jacque/gm28040_star/junction_counts.tsv}"
 mkdir -p "$(dirname "$OUT")"
