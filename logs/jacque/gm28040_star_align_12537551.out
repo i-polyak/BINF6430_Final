@@ -1,0 +1,16 @@
+== Run record
+Wed Dec  9 04:38:06 PM EST 2026
+host: c3014   job: 12537551
+git commit: 5d591674f3fe0c58ce6d0f0e74bce139578d8548
+uncommitted changes in scripts/jacque (blank = none):
+2.7.11b
+samtools 1.21
+samples: SRR32153997 SRR32154000 SRR32154025 SRR32154023 SRR32154022
+== End run record
+== SRR32153997
+	STAR --runThreadN 8 --genomeDir /scratch/caldwell.ja/final_project/star_chr1/index --readFilesIn /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32153997_1.fastq.gz /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32153997_2.fastq.gz --readFilesCommand zcat --outFileNamePrefix /scratch/caldwell.ja/final_project/star_chr1/align/SRR32153997/ --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNoverReadLmax 0.04 --alignSJDBoverhangMin 8
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 16:38:06 ..... started STAR run
+Dec 09 16:38:07 ..... loading genome
+Dec 09 16:38:12 ..... started mapping
+slurmstepd: error: *** JOB 12537551 ON c3014 CANCELLED AT 2026-12-09T16:52:38 ***
