@@ -932,3 +932,160 @@ ENSMUST00000195286 by sample
   pull on the PH 14 d comparisons in the no97 test.### Gm28040 / Kiss1 at transcript level: PH intact vs PH 14 d (kallisto est_counts)
 Log: logs/jacque/gm28040_kiss1_transcripts_20261205.txt
 
+### Exon structure: Gm28040 (paper's gene) vs Kiss1 (GENCODE vM30, chr1, + strand)
+Log: logs/jacque/gm28040_kiss1_exons_20261205.txt
+
+| Transcript | Exon 1 | Exon 2 | Exon 3 |
+|---|---|---|---|
+| Gm28040 ENSMUST00000195286 (carries the reads) | 133,251,704–133,251,786 (own) | 133,254,873–133,255,078 | 133,257,094–133,257,460 |
+| Kiss1 ENSMUST00000007433 | 133,249,613–133,249,714 (own) | 133,254,948–133,255,078 | 133,257,094–133,257,639 |
+| Kiss1 ENSMUST00000178033 | 133,254,950–133,255,078 | 133,257,094–133,257,460 | (none) |
+
+What overlaps
+- Gm28040-195286 and Kiss1 share the same two downstream exons:
+  133,254,948–133,255,078 (~131 bp) and 133,257,094–133,257,460 (~367 bp), with the
+  same splice junction between them. That's ~500 bp, about three-quarters of
+  195286's exonic sequence.
+- Sequence unique to Gm28040-195286: its first exon (83 bp) and ~75 bp at the start
+  of exon 2.
+- Sequence unique to Kiss1-007433: its first exon (102 bp) and the end of exon 3
+  (~180 bp past 133,257,460).
+- Kiss1-178033 has NO sequence of its own: both its exons lie entirely inside
+  Gm28040-195286's exons 2 and 3.
+
+What this means
+- Most reads assigned to "Gm28040" come from sequence it shares with Kiss1. kallisto
+  decides between them using the small unique regions.
+- For Kiss1-178033 there is nothing to decide with: every read it could produce also
+  fits Gm28040-195286 equally well, so kallisto cannot tell the two apart.
+- Kiss1's near-zero estimate is therefore not evidence that Kiss1 isn't expressed in
+  that form. It largely reflects how the annotation divides shared sequence.
+- The paper's "largest expression change" gene is, structurally, a transcript that
+  contains Kiss1's downstream exons with a different first exon.
+
+## 2026-12-09  Gm28040 / Kiss1: splice-junction check with STAR (chr1)
+
+Question: do reads support Gm28040's own first exon, Kiss1's, or only the shared exons?
+Plan: align 5 samples to chr1 with STAR (splice-aware); count reads crossing each gene's
+unique first-exon junction (from STAR SJ.out.tab).
+
+- Branch: gm28040-star; scripts in scripts/jacque/gm28040_star/
+- Tools: STAR 2.7.11b, samtools 1.21 (Explorer modules); HISAT2 not available
+- Reference: GRCm39 chr1, Ensembl 107 (matches GENCODE vM30, per GTF header);
+  header renamed 1 -> chr1; chr1-only GTF from gencode.vM30.annotation.gtf.gz
+  (01_get_chr1_ref.sh); work dir /scratch/caldwell.ja/final_project/star_chr1/
+- Samples: SRR32153997 (PH 14d, outlier); PH intact SRR32154000, SRR32154025;
+  PH 14d SRR32154023, SRR32154022 (paired-end FASTQs in data/GSE288245/fastq/)
+
+- created scrip- 01_get_chr1_ref.sh: downloads GRCm39 chromosome 1 (Ensembl 107), renames it to chr1
+  to match GENCODE, and makes a chr1-only copy of the GENCODE vM30 GTF.
+- read length = 50 ; STAR parameter --sjdbOverhang 50, indexjob 12535909.out
+- 02_star_index_chr1.sh: builds a STAR genome index for chr1, including the
+  annotated splice junctions from the GTF (sjdbOverhang 50, for 51-base reads).
+- 03_star_align_chr1.sh: aligns paired-end reads for five samples to the chr1
+  index, keeping uniquely mapped reads with few mismatches; writes a junction table
+  (SJ.out.tab) and a sorted, indexed BAM per sample.ts 02_star_index_chr.sh
+
+- Before aligning; check that the two junctions we care about are in STAR's list
+of annotated junctions.  Each line gives the intron, the gap between two exons:
+**Gm28040's own first exon -> shared exon 2:** intron chr1:133,251,787-133-254,872; and **Kiss1's first exon -> shared exon 2:** intron chr1:133,249,715-133,254,947
+
+### STAR chr1 run (2026-12-09)
+
+- Read length 51 (paired-end) → --sjdbOverhang 50
+- 01_get_chr1_ref.sh: chr1.fa md5 21a42872d05dde62db601f33b2be5135; chr1.gtf md5 50f5c3895392b3613e8cb6aae13f784e
+  (download md5 6a1f7e0a776fc02299427719c058289d)
+- 02_star_index_chr1.sh: job 12535909, COMPLETED in 2 min 07 s;
+  index at /scratch/caldwell.ja/final_project/star_chr1/index
+- Both key junctions present in the index (sjdbList.out.tab): 133249715–133254947 (+),
+  133251787–133254872 (+)
+- 03_star_align_chr1.sh: job 12537551 (5 samples; unique mappers only, ≤0.04 mismatches
+  per read length, annotated-junction overhang ≥ 8)
+
+Junctions counted (from SJ.out.tab, intron coordinates, chr1 +):
+
+| Label | Intron | What it shows |
+|---|---|---|
+| Gm28040_exon1_195286 | 133,251,787–133,254,872 | the Gm28040 form carrying the kallisto signal |
+| Kiss1_exon1_007433 | 133,249,715–133,254,947 | the long Kiss1 form |
+| Gm28040_exon1_193888 | 133,237,650–133,254,872 | Gm28040's far-upstream first exon |
+| Gm28040_exon1_194044 | 133,237,650–133,254,947 | same, other variant |
+| shared_exon2_exon3 | 133,255,079–133,257,093 | the shared junction (total signal at the locus) |
+
+- 04_junction_counts.sh: reads each sample's STAR SJ.out.tab and reports uniquely mapped
+  read counts for five junctions (Gm28040 first-exon junctions for transcripts 195286,
+  193888 and 194044; the Kiss1 first-exon junction for 007433; and the shared
+  exon 2→3 junction), with each sample's condition from samplekey.txt. Junctions not
+  seen in a sample are reported as 0. Output: results/jacque/gm28040_star/junction_counts.tsv.
+- Note: Kiss1 transcript 178033 has no junction of its own; its only junction is the
+  shared exon 2→3 one, so it cannot be separated from Gm28040-195286 this way either.
+ 
+### Change of approach: whole-genome STAR index (2026-12-09)
+
+- 03_star_align_chr1.sh, job 12537551: CANCELLED (scancel) during the first sample.
+  - Mapping speed ~9.6M reads/hour (Log.progress.out), i.e. ~3 h per sample; would not
+    finish 5 samples within the 4 h limit.
+  - Mapping itself looked correct: ~21% uniquely mapped, mismatch rate 0.3%.
+  - Cause: ~78% of reads "unmapped: too short". Reads from other chromosomes have no
+    true home on a chr1-only index, so STAR searches extensively before giving up.
+- Decision: build a whole-genome STAR index instead. Every read then maps to its true
+  location (removes the forced-onto-chr1 concern), and mapping should take ~10–15 min
+  per sample.
+  - courses partition: 62 GB nodes, 20 CPUs, 24 h limit → index job sized at 40 GB.
+- Reference: GENCODE M30 primary assembly (GRCm39.primary_assembly.genome.fa.gz),
+  whose chromosome names match the GENCODE vM30 GTF directly (no renaming needed).
+  Script: 01b_get_genome_ref.sh; work dir /scratch/caldwell.ja/final_project/star_genome/
+- The chr1 files (star_chr1/) are kept for the record but are not used further.
+
+- Download of 738M GRCm39.primary_assembly.genome.fa.gz started 2026-12-09 approx 16:55; completed at 2026-12-09 at 17:07
+
+- 01b_get_genome_ref.sh: download completed 17:07 after two transient TLS read errors
+  (wget resumed with 206 Partial Content); full size 773,873,008 bytes; 61 sequences
+  (>chr1, >chr2, …); md5 8db0c6a29c45130f3e96c3124b61478a (GENCODE MD5SUMS: <match?>)
+
+- 02b_star_index_genome.sh: job 12541909, submitted 17:11   (16CPUs, 40 GB; GENCODE M30 GRCm39 primary assembly + vM30 GTF; sjdbOverhang 50)
+
+- 03b_star_align_genome.sh created (whole-genome index, 16 CPUs, 40 GB); 04_junction_counts.sh now defaults to star_genome/align.
+
+- 02b_star_index_genome.sh: job 12541909, COMPLETED in 17 min 37 s; index 26 GB at
+  /scratch/caldwell.ja/final_project/star_genome/index; both key junctions present
+  (133249715–133254947 +, 133251787–133254872 +)
+- 03b_star_align_genome.sh: job 12544167, submitted 17:30
+
+- Whole-genome alignment speed ~1,300M reads/hour (vs ~10M/hour on chr1 alone).
+  SRR32153997: 73% uniquely mapped, 18.4% multimapped (excluded; unique mappers only),
+  8.5% unmapped (too short), mismatch rate 0.1%.
+
+- SRR32153997: 49,696,756 input reads, 72.96% uniquely mapped; finished 17:33.
+ 
+
+### All junctions into shared exon 2 (annotated and novel), from SJ.out.tab
+
+Exon 2 has two acceptor sites: 133,254,873 (Gm28040 annotation) and 133,254,948
+(Kiss1 annotation). Donor = end of the upstream exon.
+
+| Donor (upstream exon end) | Acceptor | Annotated? | Intact 54000 | Intact 54025 | 14 d 54023 | 14 d 54022 | 14 d 53997 |
+|---|---|---|---|---|---|---|---|
+| 133,251,786 (Gm28040 exon 1) | 133,254,873 | yes | 1 | 1 | 6 | 10 | 0 |
+| 133,251,786 (Gm28040 exon 1) | 133,254,948 | **no** | 1 | 0 | 8 | 10 | 1 |
+| 133,251,508 (novel) | 133,254,948 | no | 2 | 2 | 0 | 0 | 0 |
+| 133,253,474 (novel) | either | no | 0 | 0 | 2 | 1 | 0 |
+| 133,254,145 (novel) | 133,254,873 | no | 1 | 0 | 1 | 0 | 0 |
+| 133,249,714 (Kiss1 exon 1) | 133,254,948 | yes | 0 | 0 | 0 | 0 | 0 |
+
+Findings:
+- Gm28040's first exon splices into BOTH acceptor sites: the annotated Gm28040 one and
+  Kiss1's. Counting both: intact 2, 1 → 14 d 14, 20; SRR32153997 1.
+- Kiss1's annotated first exon has no junction reads in any sample.
+- A few novel upstream exons appear at low counts (1–2 reads); the 133,251,508 donor
+  appears only in the intact samples.
+- Interpretation: the expressed form at this locus starts at Gm28040's first exon and
+  joins Kiss1's downstream exons, using either acceptor. It rises after OVX, and
+  SRR32153997 again looks intact-like. Small counts; 2 samples per group.
+
+- SRR32153997's expression at the Gm28040/Kiss1 locus resembles the intact controls by two methods (kallisto estimates and STAR junction reads). This is consistent with, but does not show incomplete OVX; mislabeling or sample quality could produce the same pattern.
+
+- Scripts 04 and 05 regenerate both tables (junction-count table and all-junctions table and findings).  Output from both in Repo/results/jacque/gm28040_star.
+
+
+

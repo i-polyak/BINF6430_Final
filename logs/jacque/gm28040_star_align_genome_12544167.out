@@ -1,0 +1,64 @@
+== Run record
+Wed Dec  9 05:29:48 PM EST 2026
+host: d0135   job: 12544167
+git commit: 0e4b6bfaf58a733f9decb24c03bd098fc1ff662b
+uncommitted changes in scripts/jacque (blank = none):
+2.7.11b
+samtools 1.21
+samples: SRR32153997 SRR32154000 SRR32154025 SRR32154023 SRR32154022
+== End run record
+== SRR32153997
+	STAR --runThreadN 16 --genomeDir /scratch/caldwell.ja/final_project/star_genome/index --readFilesIn /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32153997_1.fastq.gz /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32153997_2.fastq.gz --readFilesCommand zcat --outFileNamePrefix /scratch/caldwell.ja/final_project/star_genome/align/SRR32153997/ --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNoverReadLmax 0.04 --alignSJDBoverhangMin 8
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 17:29:48 ..... started STAR run
+Dec 09 17:29:49 ..... loading genome
+Dec 09 17:30:39 ..... started mapping
+Dec 09 17:32:52 ..... finished mapping
+Dec 09 17:32:52 ..... started sorting BAM
+Dec 09 17:33:48 ..... finished successfully
+                          Number of input reads |	49696756
+                        Uniquely mapped reads % |	72.96%
+== SRR32154000
+	STAR --runThreadN 16 --genomeDir /scratch/caldwell.ja/final_project/star_genome/index --readFilesIn /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154000_1.fastq.gz /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154000_2.fastq.gz --readFilesCommand zcat --outFileNamePrefix /scratch/caldwell.ja/final_project/star_genome/align/SRR32154000/ --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNoverReadLmax 0.04 --alignSJDBoverhangMin 8
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 17:34:22 ..... started STAR run
+Dec 09 17:34:22 ..... loading genome
+Dec 09 17:34:28 ..... started mapping
+Dec 09 17:36:53 ..... finished mapping
+Dec 09 17:36:54 ..... started sorting BAM
+Dec 09 17:38:33 ..... finished successfully
+                          Number of input reads |	56830993
+                        Uniquely mapped reads % |	87.36%
+== SRR32154025
+	STAR --runThreadN 16 --genomeDir /scratch/caldwell.ja/final_project/star_genome/index --readFilesIn /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154025_1.fastq.gz /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154025_2.fastq.gz --readFilesCommand zcat --outFileNamePrefix /scratch/caldwell.ja/final_project/star_genome/align/SRR32154025/ --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNoverReadLmax 0.04 --alignSJDBoverhangMin 8
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 17:39:29 ..... started STAR run
+Dec 09 17:39:29 ..... loading genome
+Dec 09 17:39:34 ..... started mapping
+Dec 09 17:43:56 ..... finished mapping
+Dec 09 17:43:57 ..... started sorting BAM
+Dec 09 17:45:17 ..... finished successfully
+                          Number of input reads |	56738674
+                        Uniquely mapped reads % |	82.56%
+== SRR32154023
+	STAR --runThreadN 16 --genomeDir /scratch/caldwell.ja/final_project/star_genome/index --readFilesIn /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154023_1.fastq.gz /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154023_2.fastq.gz --readFilesCommand zcat --outFileNamePrefix /scratch/caldwell.ja/final_project/star_genome/align/SRR32154023/ --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNoverReadLmax 0.04 --alignSJDBoverhangMin 8
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 17:46:08 ..... started STAR run
+Dec 09 17:46:09 ..... loading genome
+Dec 09 17:46:14 ..... started mapping
+Dec 09 17:48:56 ..... finished mapping
+Dec 09 17:48:56 ..... started sorting BAM
+Dec 09 17:50:16 ..... finished successfully
+                          Number of input reads |	55814278
+                        Uniquely mapped reads % |	84.15%
+== SRR32154022
+	STAR --runThreadN 16 --genomeDir /scratch/caldwell.ja/final_project/star_genome/index --readFilesIn /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154022_1.fastq.gz /scratch/caldwell.ja/final_project/data/GSE288245/fastq/SRR32154022_2.fastq.gz --readFilesCommand zcat --outFileNamePrefix /scratch/caldwell.ja/final_project/star_genome/align/SRR32154022/ --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNoverReadLmax 0.04 --alignSJDBoverhangMin 8
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 17:51:04 ..... started STAR run
+Dec 09 17:51:04 ..... loading genome
+Dec 09 17:51:09 ..... started mapping
+Dec 09 17:53:41 ..... finished mapping
+Dec 09 17:53:42 ..... started sorting BAM
+Dec 09 17:55:18 ..... finished successfully
+                          Number of input reads |	56955851
+                        Uniquely mapped reads % |	85.16%

@@ -1,0 +1,42 @@
+== Run record
+Wed Dec  9 05:11:22 PM EST 2026
+host: d0135   job: 12541909
+git commit: 20fc8b160a792d75ec8a5a38b280a38c11130ed1
+uncommitted changes in scripts/jacque (blank = none):
+2.7.11b
+== End run record
+	STAR --runMode genomeGenerate --runThreadN 16 --genomeDir /scratch/caldwell.ja/final_project/star_genome/index --genomeFastaFiles /scratch/caldwell.ja/final_project/star_genome/ref/GRCm39.primary_assembly.genome.fa --sjdbGTFfile /scratch/caldwell.ja/final_project/star_genome/index/gencode.vM30.annotation.gtf --sjdbOverhang 50 --limitGenomeGenerateRAM 36000000000
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 17:11:28 ..... started STAR run
+Dec 09 17:11:28 ... starting to generate Genome files
+Dec 09 17:12:30 ..... processing annotations GTF
+Dec 09 17:13:03 ... starting to sort Suffix Array. This may take a long time...
+Dec 09 17:13:15 ... sorting Suffix Array chunks and saving them to disk...
+Dec 09 17:20:31 ... loading chunks from disk, packing SA...
+Dec 09 17:22:51 ... finished generating suffix array
+Dec 09 17:22:51 ... generating Suffix Array index
+Dec 09 17:25:56 ... completed Suffix Array index
+Dec 09 17:25:57 ..... inserting junctions into the genome indices
+Dec 09 17:27:37 ... writing Genome to disk ...
+Dec 09 17:27:45 ... writing Suffix Array to disk ...
+Dec 09 17:28:44 ... writing SAindex to disk
+Dec 09 17:28:50 ..... finished successfully
+== Index files
+total 26G
+-rw-r--r-- 1 caldwell.ja users  459 Dec  9 17:12 chrLength.txt
+-rw-r--r-- 1 caldwell.ja users 1008 Dec  9 17:12 chrNameLength.txt
+-rw-r--r-- 1 caldwell.ja users  549 Dec  9 17:12 chrName.txt
+-rw-r--r-- 1 caldwell.ja users  667 Dec  9 17:12 chrStart.txt
+-rw-r--r-- 1 caldwell.ja users  30M Dec  9 17:12 exonGeTrInfo.tab
+-rw-r--r-- 1 caldwell.ja users  12M Dec  9 17:12 exonInfo.tab
+-rw-r--r-- 1 caldwell.ja users 868M Dec  9 17:11 gencode.vM30.annotation.gtf
+-rw-r--r-- 1 caldwell.ja users 2.4M Dec  9 17:12 geneInfo.tab
+-rw-r--r-- 1 caldwell.ja users 2.6G Dec  9 17:27 Genome
+-rw-r--r-- 1 caldwell.ja users  968 Dec  9 17:27 genomeParameters.txt
+-rw-r--r-- 1 caldwell.ja users  21K Dec  9 17:28 Log.out
+-rw-r--r-- 1 caldwell.ja users  21G Dec  9 17:28 SA
+-rw-r--r-- 1 caldwell.ja users 1.5G Dec  9 17:28 SAindex
+-rw-r--r-- 1 caldwell.ja users 8.1M Dec  9 17:25 sjdbInfo.txt
+-rw-r--r-- 1 caldwell.ja users 8.8M Dec  9 17:12 sjdbList.fromGTF.out.tab
+-rw-r--r-- 1 caldwell.ja users 7.2M Dec  9 17:25 sjdbList.out.tab
+-rw-r--r-- 1 caldwell.ja users  10M Dec  9 17:12 transcriptInfo.tab

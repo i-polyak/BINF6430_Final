@@ -1,0 +1,41 @@
+== Run record
+Wed Dec  9 04:26:47 PM EST 2026
+host: c3014   job: 12535909
+git commit: ceef2f870f1aba51a352da84bae6c143182f8ec8
+uncommitted changes in scripts/jacque (blank = none):
+2.7.11b
+== End run record
+	STAR --runMode genomeGenerate --runThreadN 8 --genomeDir /scratch/caldwell.ja/final_project/star_chr1/index --genomeFastaFiles /scratch/caldwell.ja/final_project/star_chr1/ref/chr1.fa --sjdbGTFfile /scratch/caldwell.ja/final_project/star_chr1/ref/chr1.gtf --sjdbOverhang 50 --genomeSAindexNbases 12
+	STAR version: 2.7.11b   compiled: 2025-01-17T09:50:25-05:00 d0004:/shared/EL9/explorer/star/2.7.11b/src/STAR-2.7.11b/source
+Dec 09 16:26:48 ..... started STAR run
+Dec 09 16:26:48 ... starting to generate Genome files
+Dec 09 16:26:53 ..... processing annotations GTF
+Dec 09 16:26:55 ... starting to sort Suffix Array. This may take a long time...
+Dec 09 16:26:56 ... sorting Suffix Array chunks and saving them to disk...
+Dec 09 16:27:55 ... loading chunks from disk, packing SA...
+Dec 09 16:28:10 ... finished generating suffix array
+Dec 09 16:28:10 ... generating Suffix Array index
+Dec 09 16:28:22 ... completed Suffix Array index
+Dec 09 16:28:22 ..... inserting junctions into the genome indices
+Dec 09 16:28:29 ... writing Genome to disk ...
+Dec 09 16:28:30 ... writing Suffix Array to disk ...
+Dec 09 16:28:43 ... writing SAindex to disk
+Dec 09 16:28:44 ..... finished successfully
+== Index files
+total 1.8G
+-rw-r--r-- 1 caldwell.ja users   10 Dec  9 16:26 chrLength.txt
+-rw-r--r-- 1 caldwell.ja users   15 Dec  9 16:26 chrNameLength.txt
+-rw-r--r-- 1 caldwell.ja users    5 Dec  9 16:26 chrName.txt
+-rw-r--r-- 1 caldwell.ja users   12 Dec  9 16:26 chrStart.txt
+-rw-r--r-- 1 caldwell.ja users 1.7M Dec  9 16:26 exonGeTrInfo.tab
+-rw-r--r-- 1 caldwell.ja users 790K Dec  9 16:26 exonInfo.tab
+-rw-r--r-- 1 caldwell.ja users 146K Dec  9 16:26 geneInfo.tab
+-rw-r--r-- 1 caldwell.ja users 189M Dec  9 16:28 Genome
+-rw-r--r-- 1 caldwell.ja users  849 Dec  9 16:28 genomeParameters.txt
+-rw-r--r-- 1 caldwell.ja users 5.9K Dec  9 16:28 Log.out
+-rw-r--r-- 1 caldwell.ja users 1.5G Dec  9 16:28 SA
+-rw-r--r-- 1 caldwell.ja users  94M Dec  9 16:28 SAindex
+-rw-r--r-- 1 caldwell.ja users 484K Dec  9 16:28 sjdbInfo.txt
+-rw-r--r-- 1 caldwell.ja users 551K Dec  9 16:26 sjdbList.fromGTF.out.tab
+-rw-r--r-- 1 caldwell.ja users 466K Dec  9 16:28 sjdbList.out.tab
+-rw-r--r-- 1 caldwell.ja users 575K Dec  9 16:26 transcriptInfo.tab
